@@ -1306,12 +1306,32 @@ const productos = {};
 prestamos.forEach(function(p) {
 const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
 const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null;
-if (a) { if (!productos[a.nombre]) productos[a.nombre] = { cantidad: 0, unidades: [] }; productos[a.nombre].cantidad++; productos[a.nombre].unidades.push(u.identificador); }
+if (a) {
+if (!productos[a.nombre]) productos[a.nombre] = { cantidad: 0, unidades: [] };
+productos[a.nombre].cantidad++;
+let estadoUnidad = '';
+if (tipo === 'DEVOLUCIÓN' && p.estadoMaterial === 'averiado') {
+estadoUnidad = ' <span style="color:#d32f2f;">⚠️ ' + (p.incidencias || 'Con incidencia') + '</span>';
+}
+productos[a.nombre].unidades.push(u.identificador + estadoUnidad);
+}
 });
-let tablaHTML = '';
+let tablaHTML = '<tr><th style="padding:8px;border:1px solid #ddd;background:#f0f0f0;text-align:center;">CANT.</th><th style="padding:8px;border:1px solid #ddd;background:#f0f0f0;">ARTÍCULO</th><th style="padding:8px;border:1px solid #ddd;background:#f0f0f0;">ESTADO / UNIDADES</th></tr>';
 Object.keys(productos).forEach(function(nombre) {
-tablaHTML += '<tr><td style="padding:8px;text-align:center;border:1px solid #ddd;font-weight:bold;">' + productos[nombre].cantidad + '</td><td style="padding:8px;border:1px solid #ddd;">' + nombre + '</td><td style="padding:8px;border:1px solid #ddd;color:#6b7280;">' + productos[nombre].unidades.join(', ') + '</td></tr>';
+tablaHTML += '<tr>';
+tablaHTML += '<td style="padding: 8px; text-align: center; border: 1px solid #ddd; font-weight: bold;">' + productos[nombre].cantidad + '</td>';
+tablaHTML += '<td style="padding: 8px; border: 1px solid #ddd;">' + nombre + '</td>';
+tablaHTML += '<td style="padding: 8px; border: 1px solid #ddd; color: #6b7280;">' + productos[nombre].unidades.join('<br>') + '</td>';
+tablaHTML += '</tr>';
 });
+const incidencias = prestamos.filter(function(p) { return p.incidencias; });
+if (incidencias.length > 0) {
+tablaHTML += '<tr><td colspan="3" style="padding:8px;border:1px solid #ddd;background:#fef2f2;color:#d32f2f;"><strong>⚠️ Incidencias detectadas:</strong><br>' +
+incidencias.map(function(p) {
+const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
+return '• ' + (u ? u.identificador : '?') + ': ' + p.incidencias;
+}).join('<br>') + '</td></tr>';
+}
 const templateParams = { solicitante: solicitante, tipo: tipo, fecha: fechaFormateada, contacto: p0.contacto || '-', tabla_productos: tablaHTML, to_email: 'arturo.fernandez@dipuleon.es', name: 'Control de Préstamos - Diputación de León', email: p0.email || '' };
 emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, templateParams)
 .then(function() { console.log('✅ Email enviado: ' + tipo + ' - ' + solicitante); notificar('Email enviado correctamente.', 'exito', 'Email enviado'); })
