@@ -851,85 +851,114 @@ cont.innerHTML = html;
 
 // ===== GESTIÓN DEVOLUCIONES (filas expandibles) =====
 function renderGestionDevoluciones() {
-const cont = document.getElementById('gestListaAlbaranes');
-if (!cont) return;
-const fs = (document.getElementById('filtroSolicitanteDev').value || '').toLowerCase();
-const fe = document.getElementById('filtroEstadoDev').value;
-const grupos = {};
-datos.prestamos.forEach(function(p) {
-const clave = p.solicitante + '||' + p.fechaSalida;
-if (!grupos[clave]) grupos[clave] = [];
-grupos[clave].push(p);
-});
-let listaGrupos = Object.keys(grupos).map(function(clave) { return { clave: clave, prestamos: grupos[clave] }; });
-listaGrupos = listaGrupos.filter(function(grupo) {
-const p0 = grupo.prestamos[0];
-if (fs && p0.solicitante.toLowerCase().indexOf(fs) === -1) return false;
-if (fe === 'activo') { const todosActivos = grupo.prestamos.every(function(p) { return !p.fechaDevolucion && p.estado !== 'cedido'; }); if (!todosActivos) return false; }
-if (fe === 'cedido') { const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; }); if (!todosCedidos) return false; }
-if (fe === 'devuelto') { const todosDevueltos = grupo.prestamos.every(function(p) { return !!p.fechaDevolucion; }); if (!todosDevueltos) return false; }
-return true;
-});
-listaGrupos.sort(function(a, b) { return new Date(b.clave.split('||')[1]) - new Date(a.clave.split('||')[1]); });
-if (listaGrupos.length === 0) { cont.innerHTML = '<div class="vacio" style="padding:2rem;"><div class="icono">📭</div><div><strong>No hay albaranes que coincidan con los filtros</strong></div></div>'; return; }
-let html = '';
-listaGrupos.forEach(function(grupo, idx) {
-const p0 = grupo.prestamos[0];
-const prestamoIds = grupo.prestamos.map(function(p) { return p.id; });
-const filaId = 'gest-fila-' + idx;
-const detalleId = 'gest-detalle-' + idx;
-let badge = '<span class="badge prestado">EN CURSO</span>';
-const todosDevueltos = grupo.prestamos.every(function(p) { return p.fechaDevolucion; });
-const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; });
-if (todosCedidos) badge = '<span class="badge cedido">🔄 CEDIDO</span>';
-else if (todosDevueltos) badge = '<span class="badge ok">DEVUELTO</span>';
-html += '<div class="gest-albaran-row" id="' + filaId + '" onclick="toggleGestDetalle(\'' + filaId + '\', \'' + detalleId + '\')">';
-html += '<input type="checkbox" onclick="event.stopPropagation(); toggleSeleccionAlbaran(\'' + filaId + '\')" title="Seleccionar albarán">';
-html += '<span class="flecha-expandir">▶</span>';
-html += '<div class="gest-albaran-info">';
-html += '<div class="gest-albaran-solicitante">' + p0.solicitante + '</div>';
-html += '<div class="gest-albaran-fecha">📅 ' + formatFecha(p0.fechaSalida) + ' · ' + grupo.prestamos.length + ' unidad(es) · ' + badge + '</div>';
-html += '</div>';
-html += '<button class="btn small outline" onclick="event.stopPropagation(); generarAlbaranMultiple([' + prestamoIds.join(',') + '])" title="Ver albarán completo">📄</button>';
-html += '</div>';
-html += '<div class="gest-detalle-panel" id="' + detalleId + '">';
-html += '<div class="gest-detalle-header"><h4>📦 Unidades del albarán</h4><span style="font-size:0.85rem;color:var(--muted);">' + grupo.prestamos.length + ' unidad(es)</span></div>';
-grupo.prestamos.forEach(function(p, idxP) {
-const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
-const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null;
-const itemId = 'gest-item-' + idx + '-' + idxP;
-html += '<div class="gest-unidad-item" id="' + itemId + '" data-prestamo-id="' + p.id + '">';
-html += '<div class="gest-unidad-cabecera">';
-html += '<input type="checkbox" id="check-' + itemId + '" onchange="actualizarResumenGest(\'' + detalleId + '\')">';
-html += '<div style="flex:1;">';
-html += '<div class="gest-unidad-nombre">' + (u ? u.identificador : '?') + '</div>';
-html += '<div class="gest-unidad-articulo">' + (a ? a.nombre : '') + ' · Prestado hace ' + Math.floor((new Date() - new Date(p.fechaSalida)) / 86400000) + ' día(s)</div>';
-html += '</div></div>';
-html += '<div class="gest-unidad-acciones">';
-html += '<label><input type="radio" name="accion-' + itemId + '" value="mantener" checked onchange="actualizarResumenGest(\'' + detalleId + '\')"> ⏸️ Mantener</label>';
-html += '<label><input type="radio" name="accion-' + itemId + '" value="devolver" onchange="actualizarResumenGest(\'' + detalleId + '\')"> ↩️ Devolver</label>';
-html += '<label><input type="radio" name="accion-' + itemId + '" value="ceder" onchange="actualizarResumenGest(\'' + detalleId + '\')"> 🔄 Ceder</label>';
-html += '</div>';
-html += '<div class="gest-unidad-observaciones" id="obs-' + itemId + '" style="display:none;">';
-html += '<label style="font-size:0.82rem;">Estado del material:</label>';
-html += '<div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">';
-html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="bueno" checked> ✅ Bueno</label>';
-html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="defectuoso" onchange="toggleObsDefectuoso(\'' + itemId + '\')"> ⚠️ Defectuoso</label>';
-html += '</div>';
-html += '<div id="def-obs-' + itemId + '" style="display:none;">';
-html += '<label style="font-size:0.82rem;">Descripción del problema:</label>';
-html += '<textarea id="def-texto-' + itemId + '" placeholder="Describa el daño o incidencia..."></textarea>';
-html += '</div></div></div>';
-});
-html += '<div class="gest-resumen" id="resumen-' + detalleId + '"></div>';
-html += '<div class="gest-detalle-footer">';
-html += '<button class="btn secondary" onclick="event.stopPropagation(); cerrarDetalleGest(\'' + detalleId + '\')">Cancelar</button>';
-html += '<button class="btn success" onclick="event.stopPropagation(); procesarSeleccionGest(\'' + detalleId + '\', \'' + p0.solicitante.replace(/'/g,"\\'") + '\')">✅ Procesar selección</button>';
-html += '</div></div>';
-});
-cont.innerHTML = html;
-}
-function toggleGestDetalle(filaId, detalleId) {
+    const cont = document.getElementById('gestListaAlbaranes');
+    if (!cont) return;
+    const fs = (document.getElementById('filtroSolicitanteDev').value || '').toLowerCase();
+    const fe = document.getElementById('filtroEstadoDev').value;
+    
+    // Solo préstamos NO devueltos
+    const prestamosPendientes = datos.prestamos.filter(function(p) { 
+        return !p.fechaDevolucion; 
+    });
+    
+    const grupos = {};
+    prestamosPendientes.forEach(function(p) {
+        const clave = p.solicitante + '||' + p.fechaSalida;
+        if (!grupos[clave]) grupos[clave] = [];
+        grupos[clave].push(p);
+    });
+    
+    let listaGrupos = Object.keys(grupos).map(function(clave) { 
+        return { clave: clave, prestamos: grupos[clave] }; 
+    });
+    
+    listaGrupos = listaGrupos.filter(function(grupo) {
+        const p0 = grupo.prestamos[0];
+        if (fs && p0.solicitante.toLowerCase().indexOf(fs) === -1) return false;
+        if (fe === 'activo') { 
+            const todosActivos = grupo.prestamos.every(function(p) { return p.estado !== 'cedido'; }); 
+            if (!todosActivos) return false; 
+        }
+        if (fe === 'cedido') { 
+            const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; }); 
+            if (!todosCedidos) return false; 
+        }
+        return true;
+    });
+    
+    listaGrupos.sort(function(a, b) { 
+        return new Date(b.clave.split('||')[1]) - new Date(a.clave.split('||')[1]); 
+    });
+    
+    if (listaGrupos.length === 0) { 
+        cont.innerHTML = '<div class="vacio" style="padding:2rem;"><div class="icono">📭</div><div><strong>No hay material pendiente de devolución</strong></div><div style="font-size:0.9rem; margin-top:0.25rem;">Todos los albaranes están al día.</div></div>'; 
+        return; 
+    }
+    
+    let html = '';
+    listaGrupos.forEach(function(grupo, idx) {
+        const p0 = grupo.prestamos[0];
+        const prestamoIds = grupo.prestamos.map(function(p) { return p.id; });
+        const filaId = 'gest-fila-' + idx;
+        const detalleId = 'gest-detalle-' + idx;
+        
+        let badge = '<span class="badge prestado">EN CURSO</span>';
+        const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; });
+        if (todosCedidos) badge = '<span class="badge cedido">🔄 CEDIDO</span>';
+        
+        html += '<div class="gest-albaran-row" id="' + filaId + '" onclick="toggleGestDetalle(\'' + filaId + '\', \'' + detalleId + '\')">';
+        html += '<input type="checkbox" onclick="event.stopPropagation(); toggleSeleccionAlbaran(\'' + filaId + '\')" title="Seleccionar albarán">';
+        html += '<span class="flecha-expandir">▶</span>';
+        html += '<div class="gest-albaran-info">';
+        html += '<div class="gest-albaran-solicitante">' + p0.solicitante + '</div>';
+        html += '<div class="gest-albaran-fecha">📅 ' + formatFecha(p0.fechaSalida) + ' · ' + grupo.prestamos.length + ' unidad(es) pendiente(s) · ' + badge + '</div>';
+        html += '</div>';
+        html += '<button class="btn small outline" onclick="event.stopPropagation(); generarAlbaranMultiple([' + prestamoIds.join(',') + '])" title="Ver albarán completo">📄</button>';
+        html += '</div>';
+        
+        html += '<div class="gest-detalle-panel" id="' + detalleId + '">';
+        html += '<div class="gest-detalle-header"><h4>📦 Unidades pendientes de devolver</h4><span style="font-size:0.85rem;color:var(--muted);">' + grupo.prestamos.length + ' unidad(es)</span></div>';
+        
+        grupo.prestamos.forEach(function(p, idxP) {
+            const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
+            const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null;
+            const itemId = 'gest-item-' + idx + '-' + idxP;
+            
+            html += '<div class="gest-unidad-item" id="' + itemId + '" data-prestamo-id="' + p.id + '">';
+            html += '<div class="gest-unidad-cabecera">';
+            html += '<input type="checkbox" id="check-' + itemId + '" onchange="actualizarResumenGest(\'' + detalleId + '\')">';
+            html += '<div style="flex:1;">';
+            html += '<div class="gest-unidad-nombre">' + (u ? u.identificador : '?') + '</div>';
+            html += '<div class="gest-unidad-articulo">' + (a ? a.nombre : '') + ' · Prestado hace ' + Math.floor((new Date() - new Date(p.fechaSalida)) / 86400000) + ' día(s)</div>';
+            html += '</div></div>';
+            
+            html += '<div class="gest-unidad-acciones">';
+            html += '<label><input type="radio" name="accion-' + itemId + '" value="mantener" checked onchange="actualizarResumenGest(\'' + detalleId + '\')"> ⏸️ Mantener</label>';
+            html += '<label><input type="radio" name="accion-' + itemId + '" value="devolver" onchange="actualizarResumenGest(\'' + detalleId + '\')"> ↩️ Devolver</label>';
+            html += '<label><input type="radio" name="accion-' + itemId + '" value="ceder" onchange="actualizarResumenGest(\'' + detalleId + '\')"> 🔄 Ceder</label>';
+            html += '</div>';
+            
+            html += '<div class="gest-unidad-observaciones" id="obs-' + itemId + '" style="display:none;">';
+            html += '<label style="font-size:0.82rem;">Estado del material:</label>';
+            html += '<div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">';
+            html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="bueno" checked> ✅ Bueno</label>';
+            html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="defectuoso" onchange="toggleObsDefectuoso(\'' + itemId + '\')"> ⚠️ Defectuoso</label>';
+            html += '</div>';
+            html += '<div id="def-obs-' + itemId + '" style="display:none;">';
+            html += '<label style="font-size:0.82rem;">Descripción del problema:</label>';
+            html += '<textarea id="def-texto-' + itemId + '" placeholder="Describa el daño o incidencia..."></textarea>';
+            html += '</div></div></div>';
+        });
+        
+        html += '<div class="gest-resumen" id="resumen-' + detalleId + '"></div>';
+        html += '<div class="gest-detalle-footer">';
+        html += '<button class="btn secondary" onclick="event.stopPropagation(); cerrarDetalleGest(\'' + detalleId + '\')">Cancelar</button>';
+        html += '<button class="btn success" onclick="event.stopPropagation(); procesarSeleccionGest(\'' + detalleId + '\', \'' + p0.solicitante.replace(/'/g,"\\'") + '\')">✅ Procesar selección</button>';
+        html += '</div></div>';
+    });
+    
+    cont.innerHTML = html;
+}function toggleGestDetalle(filaId, detalleId) {
 const fila = document.getElementById(filaId);
 const detalle = document.getElementById(detalleId);
 if (!fila || !detalle) return;
