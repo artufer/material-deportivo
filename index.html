@@ -898,7 +898,7 @@ grupo.prestamos.forEach(function(p, idxP) {
 const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
 const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null;
 const itemId = 'gest-item-' + idx + '-' + idxP;
-html += '<div class="gest-unidad-item" id="' + itemId + '">';
+html += '<div class="gest-unidad-item" id="' + itemId + '" data-prestamo-id="' + p.id + '">';
 html += '<div class="gest-unidad-cabecera">';
 html += '<input type="checkbox" id="check-' + itemId + '" onchange="actualizarResumenGest(\'' + detalleId + '\')">';
 html += '<div style="flex:1;">';
@@ -973,17 +973,17 @@ const items = detalle.querySelectorAll('.gest-unidad-item');
 const idsDevolver = []; const idsCeder = []; const datosDevolucion = [];
 items.forEach(function(item) {
 const itemId = item.id;
+const pId = parseInt(item.dataset.prestamoId);
 const check = document.getElementById('check-' + itemId);
 const accion = document.querySelector('input[name="accion-' + itemId + '"]:checked');
 if (!check || !check.checked || !accion) return;
 if (accion.value === 'devolver') {
-const pId = parseInt(itemId.split('-')[2]);
 const p = datos.prestamos.find(function(x) { return x.id === pId; }); if (!p) return;
 const estado = document.querySelector('input[name="estado-' + itemId + '"]:checked');
 const esDefectuoso = estado && estado.value === 'defectuoso';
 const observaciones = esDefectuoso ? (document.getElementById('def-texto-' + itemId) || {}).value || '' : '';
 idsDevolver.push(pId); datosDevolucion.push({ id: pId, estado: esDefectuoso ? 'averiado' : 'correcto', observaciones: observaciones });
-} else if (accion.value === 'ceder') { const pId = parseInt(itemId.split('-')[2]); idsCeder.push(pId); }
+} else if (accion.value === 'ceder') { idsCeder.push(pId); }
 });
 if (idsDevolver.length === 0 && idsCeder.length === 0) { notificar('Seleccione al menos una unidad y marque una acción (devolver o ceder).', 'aviso', 'Selección requerida'); return; }
 if (idsDevolver.length > 0) {
