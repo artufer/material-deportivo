@@ -222,8 +222,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 .gest-detalle-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
 .gest-detalle-header h4 { color:var(--primary-dark); font-size:1rem; }
 .gest-unidad-item { background:#fff; border:1px solid var(--border); border-radius:8px; padding:1rem; margin-bottom:0.75rem; display:flex; flex-direction:column; gap:0.75rem; }
-.gest-unidad-item.defectuoso { border-left:4px solid var(--danger); background:#fef2f2; }
-.gest-unidad-item.cedido { border-left:4px solid #8b5cf6; background:#f5f3ff; }
 .gest-unidad-cabecera { display:flex; align-items:center; gap:0.75rem; }
 .gest-unidad-cabecera input[type="checkbox"] { width:18px; height:18px; cursor:pointer; }
 .gest-unidad-nombre { font-weight:600; font-size:0.95rem; flex:1; }
@@ -241,16 +239,15 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 .gest-resumen .resumen-devolver { color:var(--success); }
 .gest-resumen .resumen-ceder { color:#6d28d9; }
 .gest-resumen .resumen-defectuoso { color:var(--danger); }
-.flecha-expandir { transition:transform 0.2s; font-size:0.8rem; color:var(--muted); margin-right:0.5rem; }
+.flecha-expandir { transition:transform 0.2s; font-size:0.8rem; color:var(--muted); margin-right:0.5rem; display:inline-block; }
 .gest-albaran-row.expandido .flecha-expandir { transform:rotate(90deg); }
 
 /* ===== PESTAÑA INSTRUCCIONES ===== */
 .instrucciones-contenido { max-width: 800px; margin: 0 auto; }
 .instrucciones-contenido h3 { color: var(--primary-dark); margin: 1.5rem 0 0.75rem 0; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); font-size: 1.1rem; }
 .instrucciones-contenido h3:first-child { margin-top: 0; }
-.instrucciones-contenido h4 { color: var(--text); margin: 1rem 0 0.5rem 0; font-size: 1rem; }
 .instrucciones-contenido p { margin-bottom: 0.75rem; line-height: 1.6; }
-.instrucciones-contenido ul { margin: 0.5rem 0 1rem 1.5rem; }
+.instrucciones-contenido ul, .instrucciones-contenido ol { margin: 0.5rem 0 1rem 1.5rem; }
 .instrucciones-contenido li { margin-bottom: 0.5rem; line-height: 1.5; }
 .instrucciones-contenido .paso { background: #f0f9ff; border-left: 4px solid var(--primary); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
 .instrucciones-contenido .paso strong { color: var(--primary-dark); }
@@ -314,10 +311,12 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div class="row">
 <div><label>Persona de contacto *</label><input type="text" id="p_contacto" placeholder="Nombre y apellidos" required></div>
 <div>
+<div id="selector_tipo_doc">
 <label>Tipo de documento</label>
 <div style="display:flex; gap:1rem; margin-bottom:0.5rem;">
 <label style="display:flex; align-items:center; gap:0.3rem; cursor:pointer; font-size:0.9rem;"><input type="radio" name="tipo_doc" value="dni" checked onchange="cambiarTipoDocumento()"> <strong>DNI</strong></label>
 <label style="display:flex; align-items:center; gap:0.3rem; cursor:pointer; font-size:0.9rem;"><input type="radio" name="tipo_doc" value="nif" onchange="cambiarTipoDocumento()"> <strong>NIF</strong></label>
+</div>
 </div>
 <div id="campo_dni" style="display:flex; gap:0.5rem; align-items:flex-end;">
 <div style="flex:1;"><input type="text" id="p_dni_numero" placeholder="12345678" maxlength="8" inputmode="numeric" pattern="[0-9]*" oninput="calcularLetraDNI()" style="margin-bottom:0;"></div>
@@ -325,9 +324,9 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 </div>
 <div id="dni_error" style="font-size:0.78rem; color:var(--danger); margin-top:2px; display:none;">⚠️ Introduzca 8 números</div>
 <div id="campo_nif" class="campo-oculto" style="display:flex; gap:0.3rem; align-items:flex-end;">
-<div style="width:50px;"><input type="text" value="24" readonly title="Código de León" style="margin-bottom:0; text-align:center; font-weight:bold; background:#f0f9ff; border-color:var(--primary);"></div>
+<div style="width:60px;"><input type="text" id="p_nif_prefijo" value="24" readonly title="Prefijo del NIF (24 = León)" style="margin-bottom:0; text-align:center; font-weight:bold; background:#f0f9ff; border-color:var(--primary);"></div>
 <div style="flex:1;"><input type="text" id="p_nif_numero" placeholder="12345" maxlength="5" inputmode="numeric" pattern="[0-9]*" oninput="validarNIF()" style="margin-bottom:0;"></div>
-<div style="width:45px;"><input type="text" id="p_nif_letra" placeholder="A" maxlength="1" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')" style="margin-bottom:0; text-align:center; font-weight:bold; font-size:1.1rem; background:#f0f9ff; border-color:var(--primary);"></div>
+<div style="width:45px;"><input type="text" id="p_nif_letra" readonly placeholder="A" style="margin-bottom:0; text-align:center; font-weight:bold; font-size:1.1rem; background:#f0f9ff; border-color:var(--primary);"></div>
 </div>
 <div id="nif_error" style="font-size:0.78rem; color:var(--danger); margin-top:2px; display:none;">⚠️ Introduzca 5 números</div>
 </div>
@@ -354,7 +353,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 </div>
 </div>
 
-<!-- ===== PESTAÑA DEVOLUCIONES (GESTIÓN) ===== -->
 <div id="devoluciones" class="tab">
 <div class="card">
 <h2>↩️ Gestión de albaranes</h2>
@@ -485,7 +483,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 </div>
 </div>
 
-<!-- ===== PESTAÑA HISTÓRICO (SOLO LECTURA) ===== -->
 <div id="historico" class="tab">
 <div class="card">
 <h2>📜 Histórico de préstamos</h2>
@@ -583,159 +580,59 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div class="alert info">💡 <strong>Consejo:</strong> En la ventana de impresión puede elegir "Guardar como PDF".</div>
 </div>
 
-<!-- ===== PESTAÑA INSTRUCCIONES ===== -->
 <div id="instrucciones" class="tab">
 <div class="card">
 <div class="instrucciones-contenido">
 <h3>📖 Instrucciones de uso</h3>
-<p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León. Esta guía le ayudará a usar todas las funciones.</p>
-
-<div class="tip">💡 <strong>Consejo general:</strong> La aplicación guarda automáticamente todos los datos en su navegador. Si usa varios dispositivos, active la sincronización en la pestaña ⚙️ Ajustes.</div>
+<p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León.</p>
+<div class="tip">💡 La aplicación guarda automáticamente los datos en su navegador. Si usa varios dispositivos, active la sincronización en ⚙️ Ajustes.</div>
 
 <h3>1️⃣ Dashboard (📊)</h3>
-<p>La pantalla principal muestra el estado de todo el material:</p>
-<ul>
-<li><strong>🟢 Verde:</strong> Material disponible en almacén</li>
-<li><strong>🟡 Naranja:</strong> Material parcialmente prestado</li>
-<li><strong>🔴 Rojo:</strong> Material con incidencias/averías</li>
-</ul>
-<p>Pulse sobre cualquier artículo para ver el detalle de sus unidades. Desde aquí puede marcar unidades como averiadas o reparadas.</p>
+<p>Muestra el estado de todo el material: 🟢 disponible, 🟡 prestado, 🔴 averiado. Pulse sobre un artículo para ver sus unidades.</p>
 
-<h3>2️⃣ Registrar un préstamo (➕)</h3>
-<div class="paso"><strong>Paso a paso:</strong>
-<ol style="margin:0.5rem 0 0 1.5rem;">
-<li>Seleccione una unidad del desplegable (o escanee su código QR con el botón 📷).</li>
-<li>Pulse <strong>"➕ Añadir unidad al préstamo"</strong> para cada artículo que vaya a prestar.</li>
-<li>Seleccione el tipo de solicitante: <em>Ayuntamiento</em>, <em>Asociación</em> u <em>Otro</em>.</li>
-<li>Rellene los datos de contacto, DNI/NIF, teléfono y email.</li>
-<li>Indique la fecha de salida y la fecha prevista de devolución.</li>
-<li>Opcional: añada prueba/evento, localidad y notas.</li>
-<li>Firme con el dedo (móvil) o el ratón (PC).</li>
-<li>Pulse <strong>"✅ Registrar préstamo y generar albarán"</strong>.</li>
+<h3>2️⃣ Registrar préstamo (➕)</h3>
+<div class="paso"><strong>Pasos:</strong>
+<ol>
+<li>Seleccione una unidad (o escanee su QR con 📷).</li>
+<li>Pulse <strong>"➕ Añadir unidad al préstamo"</strong> por cada artículo.</li>
+<li>Elija el tipo de solicitante. <strong>Si es Ayuntamiento, el NIF se configura solo con prefijo P24 y la letra se calcula automáticamente.</strong></li>
+<li>Rellene contacto, fechas, prueba/evento y localidad.</li>
+<li>Firme y pulse <strong>"✅ Registrar préstamo"</strong>.</li>
 <li>Confirme si desea enviar el albarán por email.</li>
 </ol>
 </div>
 
-<h3>3️⃣ Gestionar devoluciones y cesiones (↩️)</h3>
-<p>Esta pestaña muestra <strong>solo los albaranes con material pendiente</strong>. Los ya devueltos no aparecen.</p>
-<div class="paso"><strong>Cómo devolver material:</strong>
-<ol style="margin:0.5rem 0 0 1.5rem;">
-<li>Haga clic en la fila del albarán para desplegar las unidades.</li>
-<li>Marque el checkbox de cada unidad que quiera gestionar.</li>
-<li>Para cada unidad, elija una acción:
+<h3>3️⃣ Devoluciones y cesiones (↩️)</h3>
+<p>Aquí solo aparecen <strong>albaranes con material pendiente</strong>. Despliegue la fila y por cada unidad elija:</p>
 <ul>
-<li><strong>⏸️ Mantener:</strong> sigue prestada (sin cambios)</li>
-<li><strong>↩️ Devolver:</strong> vuelve al almacén</li>
-<li><strong>🔄 Ceder:</strong> pasa a otro titular sin volver al almacén</li>
+<li><strong>⏸️ Mantener:</strong> sigue prestada.</li>
+<li><strong>↩️ Devolver:</strong> vuelve al almacén (indique ✅ Bueno o ⚠️ Defectuoso con descripción).</li>
+<li><strong>🔄 Ceder:</strong> pasa a otro titular sin volver al almacén.</li>
 </ul>
-</li>
-<li>Si marca <strong>"Defectuoso"</strong>, aparecerá un campo para describir el daño.</li>
-<li>Pulse <strong>"✅ Procesar selección"</strong> al final.</li>
-<li>El sistema le preguntará si enviar el email con el albarán actualizado.</li>
-</ol>
-</div>
+<div class="aviso">⚠️ Si marca una unidad como Defectuosa, debe describir el daño.</div>
+<p>Al pulsar <strong>"✅ Procesar selección"</strong> se generan los albaranes correspondientes y se envían los emails.</p>
 
-<div class="aviso">⚠️ <strong>Importante:</strong> Si marca una unidad como "Defectuoso", debe rellenar la descripción del daño. El sistema no le dejará continuar sin ella.</div>
+<h3>4️⃣ Histórico (📜)</h3>
+<p>Solo lectura: busque, filtre e imprima albaranes. El material aparece ordenado alfabéticamente. Para modificar, use ↩️ Devoluciones.</p>
 
-<h3>4️⃣ Ceder material a otro titular (🔄)</h3>
-<p>La cesión permite traspasar material de un titular a otro <strong>sin que vuelva al almacén</strong>. Útil cuando un ayuntamiento pasa material a otro directamente.</p>
-<div class="paso"><strong>Cómo hacer una cesión:</strong>
-<ol style="margin:0.5rem 0 0 1.5rem;">
-<li>En la pestaña ↩️ Devoluciones, despliegue el albarán.</li>
-<li>Marque las unidades a ceder y seleccione la acción <strong>"🔄 Ceder"</strong>.</li>
-<li>Pulse "✅ Procesar selección".</li>
-<li>Se abrirá un modal para rellenar los datos del <strong>nuevo titular</strong>.</li>
-<li>Añada el motivo de la cesión (recomendado).</li>
-<li>Confirme y el sistema generará un <strong>albarán de cesión</strong> imprimible.</li>
-</ol>
-</div>
+<h3>5️⃣ Inventario (📦)</h3>
+<p>Alta, edición y baja de artículos. El campo <strong>Tipo</strong> debe coincidir con los iconos: <code>arco</code>, <code>arco_muy_nuevo</code>, <code>carpa_hinchable</code>, <code>carpa_metalica</code>, <code>podio</code>, <code>pancarta</code>, <code>mesa_pingpon</code>, <code>tatami</code>, <code>motor_inflador</code>, <code>estaca</code>. Para tipos nuevos, suba la imagen a <code>img/</code> en GitHub.</p>
 
-<h3>5️⃣ Consultar el histórico (📜)</h3>
-<p>La pestaña Histórico es <strong>solo de consulta</strong>. Aquí puede:</p>
-<ul>
-<li>Buscar por solicitante, artículo o estado.</li>
-<li>Ver el material ordenado alfabéticamente en cada albarán.</li>
-<li>Imprimir cualquier albarán con el botón 📄.</li>
-<li>Ver el historial de cesiones de cada préstamo.</li>
-</ul>
-<div class="tip">💡 Para modificar un albarán (devolver, ceder), use la pestaña ↩️ Devoluciones, no esta.</div>
+<h3>6️⃣ QR (📱)</h3>
+<p>Genere e imprima etiquetas QR para pegar en cada unidad. Escanee con la cámara para identificar unidades al prestar.</p>
 
-<h3>6️⃣ Gestión del inventario (📦)</h3>
-<div class="paso"><strong>Dar de alta un artículo nuevo:</strong>
-<ol style="margin:0.5rem 0 0 1.5rem;">
-<li>Pulse <strong>"➕ Dar de alta un artículo"</strong>.</li>
-<li>Rellene el nombre, tipo, cantidad y descripción.</li>
-<li>El campo <strong>"Tipo"</strong> debe coincidir con los iconos disponibles: <code>arco</code>, <code>arco_muy_nuevo</code>, <code>carpa_hinchable</code>, <code>carpa_metalica</code>, <code>podio</code>, <code>pancarta</code>, <code>mesa_pingpon</code>, <code>tatami</code>, <code>motor_inflador</code>, <code>estaca</code>.</li>
-<li>Si usa un tipo nuevo, suba la imagen PNG a la carpeta <code>img/</code> de su repositorio GitHub.</li>
-</ol>
-</div>
-<p>También puede <strong>editar</strong> (✏️) o <strong>dar de baja</strong> (🗑️) artículos existentes desde la tabla de existencias.</p>
+<h3>7️⃣ Calendario (📅)</h3>
+<p>Vista mensual: 🟢 almacén, 🟡 prestado, 🔴 averiado, ⬜ fin de semana.</p>
 
-<h3>7️⃣ Códigos QR (📱)</h3>
-<ul>
-<li><strong>Generar QR:</strong> crea etiquetas para pegar en cada unidad física.</li>
-<li><strong>Imprimir QR:</strong> abre una ventana lista para imprimir en A4.</li>
-<li><strong>Escanear QR:</strong> use la cámara del móvil para identificar una unidad rápidamente al registrar un préstamo.</li>
-</ul>
+<h3>8️⃣ Listados (📄)</h3>
+<p>9 informes imprimibles o exportables a PDF, incluyendo el historial de cesiones.</p>
 
-<h3>8️⃣ Calendario (📅)</h3>
-<p>Vista mensual con código de colores:</p>
-<ul>
-<li>🟢 <strong>Verde:</strong> unidades en almacén</li>
-<li>🟡 <strong>Amarillo:</strong> unidades prestadas</li>
-<li>🔴 <strong>Rojo:</strong> unidades averiadas</li>
-<li>⬜ <strong>Gris:</strong> fines de semana</li>
-</ul>
-<p>Use las flechas ◀️ ▶️ para navegar entre meses.</p>
-
-<h3>9️⃣ Listados (📄)</h3>
-<p>9 tipos de informes imprimibles o exportables a PDF:</p>
-<ul>
-<li>📦 Inventario completo</li>
-<li>🏛️ Por solicitante</li>
-<li>🎯 Por material</li>
-<li>🔍 Por estado</li>
-<li>📜 Histórico por fechas</li>
-<li>👤 Material prestado</li>
-<li>🔧 Material averiado</li>
-<li>📍 Material en almacén</li>
-<li>🔄 Cesiones realizadas</li>
-</ul>
-
-<h3>🔟 Ajustes (⚙️)</h3>
-<ul>
-<li><strong>Sincronización:</strong> estado de la conexión con Firebase (nube).</li>
-<li><strong>Email:</strong> verifique que EmailJS está configurado correctamente.</li>
-<li><strong>Copia de seguridad:</strong> exporte sus datos a JSON periódicamente.</li>
-<li><strong>Borrar histórico:</strong> elimina solo los préstamos (el inventario se mantiene).</li>
-<li><strong>Borrar TODO:</strong> reinicia la aplicación como el primer día.</li>
-</ul>
-
-<div class="aviso">⚠️ <strong>Atención:</strong> Las acciones de borrado no se pueden deshacer. Haga siempre una copia de seguridad antes.</div>
+<h3>9️⃣ Ajustes (⚙️)</h3>
+<p>Estado de sincronización, prueba de email, copias de seguridad y borrado de datos.</p>
+<div class="aviso">⚠️ Las acciones de borrado no se pueden deshacer. Haga copia de seguridad antes.</div>
 
 <h3>🔑 Atajos de teclado</h3>
-<p>Cuando no esté escribiendo en un campo, puede usar:</p>
-<ul>
-<li><kbd>N</kbd> → Ir a Préstamo</li>
-<li><kbd>D</kbd> → Ir a Devoluciones</li>
-<li><kbd>H</kbd> → Ir a Histórico</li>
-<li><kbd>I</kbd> → Ir a Inventario</li>
-<li><kbd>Q</kbd> → Ir a QR</li>
-<li><kbd>C</kbd> → Ir a Calendario</li>
-<li><kbd>L</kbd> → Ir a Listados</li>
-<li><kbd>Esc</kbd> → Cerrar modales abiertos</li>
-</ul>
-
-<h3>📧 Configuración de email</h3>
-<p>Los emails se envían automáticamente a <strong>arturo.fernandez@dipuleon.es</strong> cuando:</p>
-<ul>
-<li>Se registra un nuevo préstamo</li>
-<li>Se procesa una devolución</li>
-<li>Se confirma una cesión</li>
-</ul>
-<p>En cada caso, el sistema le preguntará <strong>antes de enviar</strong> si desea hacerlo.</p>
-
-<div class="tip">💡 <strong>¿Problemas?</strong> Si algo no funciona, pruebe a recargar la página con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para forzar la actualización.</div>
+<p><kbd>N</kbd> Préstamo · <kbd>D</kbd> Devoluciones · <kbd>H</kbd> Histórico · <kbd>I</kbd> Inventario · <kbd>Q</kbd> QR · <kbd>C</kbd> Calendario · <kbd>L</kbd> Listados · <kbd>Esc</kbd> Cerrar modales</p>
 </div>
 </div>
 </div>
@@ -1029,7 +926,6 @@ function cargarAyuntamientos(selectId) {
     s.innerHTML = '<option value="">-- Seleccione --</option>';
     AYUNTAMIENTOS_LEON.forEach(function(a) { s.innerHTML += '<option value="'+a+'">'+a+'</option>'; });
 }
-
 function cargarAsociaciones(selectId) {
     const sel = document.getElementById(selectId);
     if (!sel) return;
@@ -1040,7 +936,6 @@ function cargarAsociaciones(selectId) {
     keys.forEach(function(k) { sel.innerHTML += '<option value="'+k+'">'+k+'</option>'; });
     sel.innerHTML += '<option value="__nueva__">➕ Otra (escribir nueva)...</option>';
 }
-
 function cambioAsociacion(selectId, inputId) {
     const sel = document.getElementById(selectId);
     const inputNueva = document.getElementById(inputId);
@@ -1049,7 +944,7 @@ function cambioAsociacion(selectId, inputId) {
 }
 // ===== FIN FUNCIONES UNIFICADAS =====
 
-// ===== GESTIÓN DEVOLUCIONES (filas expandibles) =====
+// ===== GESTIÓN DEVOLUCIONES =====
 function renderGestionDevoluciones() {
 const cont = document.getElementById('gestListaAlbaranes');
 if (!cont) return;
@@ -1519,6 +1414,8 @@ emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, templateParams)
 .then(function() { console.log('✅ Email enviado: ' + tipo + ' - ' + solicitante); notificar('Email enviado correctamente.', 'exito', 'Email enviado'); })
 .catch(function(err) { console.error('❌ Error enviando email:', err); notificar('Error al enviar el email.', 'error', 'Error de envío'); });
 }
+
+// ===== NUEVO: cambiarTipoSolicitante con NIF automático para ayuntamientos =====
 function cambiarTipoSolicitante() {
 const t = document.getElementById('p_tipo_solicitante').value;
 const ca = document.getElementById('campo_ayuntamiento');
@@ -1531,10 +1428,44 @@ document.getElementById('p_ayuntamiento').value = '';
 document.getElementById('p_asociacion').value = '';
 document.getElementById('p_asociacion_nueva').value = '';
 il.value = '';
-if (t === 'ayuntamiento') { ca.classList.remove('campo-oculto'); cargarAyuntamientos('p_ayuntamiento'); }
-else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociaciones('p_asociacion'); }
-else if (t === 'otro') { ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto'); }
+const selectorDoc = document.getElementById('selector_tipo_doc');
+const radioDni = document.querySelector('input[name="tipo_doc"][value="dni"]');
+const radioNif = document.querySelector('input[name="tipo_doc"][value="nif"]');
+const prefijoInput = document.getElementById('p_nif_prefijo');
+if (t === 'ayuntamiento') {
+    ca.classList.remove('campo-oculto'); cargarAyuntamientos('p_ayuntamiento');
+    if (selectorDoc) selectorDoc.style.display = 'none';
+    if (radioNif) radioNif.checked = true;
+    cambiarTipoDocumento();
+    if (prefijoInput) prefijoInput.value = 'P24';
+    document.getElementById('p_nif_numero').placeholder = '5 cifras';
+    document.getElementById('p_nif_numero').focus();
 }
+else if (t === 'asociacion') {
+    cas.classList.remove('campo-oculto'); cargarAsociaciones('p_asociacion');
+    restaurarSelectorDoc();
+}
+else if (t === 'otro') {
+    ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto');
+    restaurarSelectorDoc();
+}
+else {
+    restaurarSelectorDoc();
+}
+}
+function restaurarSelectorDoc() {
+const selectorDoc = document.getElementById('selector_tipo_doc');
+const radioDni = document.querySelector('input[name="tipo_doc"][value="dni"]');
+const prefijoInput = document.getElementById('p_nif_prefijo');
+if (selectorDoc) selectorDoc.style.display = 'block';
+if (radioDni) radioDni.checked = true;
+cambiarTipoDocumento();
+if (prefijoInput) prefijoInput.value = '24';
+const nifInput = document.getElementById('p_nif_numero');
+if (nifInput) nifInput.placeholder = '12345';
+}
+// ===== FIN NUEVO cambiarTipoSolicitante =====
+
 function obtenerSolicitante() {
 const t = document.getElementById('p_tipo_solicitante').value;
 if (t === 'ayuntamiento') return 'Ayto. de ' + document.getElementById('p_ayuntamiento').value;
@@ -1618,14 +1549,24 @@ if (valor.length === 8) { const letras = 'TRWAGMYFPDXBNJZSQVHLCKE'; letraInput.v
 else if (valor.length > 0 && valor.length < 8) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (8 - valor.length) + ' número' + (8 - valor.length !== 1 ? 's' : ''); }
 else { letraInput.value = ''; errorDiv.style.display = 'none'; }
 }
+// ===== NUEVO: validarNIF con cálculo automático de letra =====
 function validarNIF() {
 const input = document.getElementById('p_nif_numero');
+const letraInput = document.getElementById('p_nif_letra');
 const errorDiv = document.getElementById('nif_error');
+const prefijoInput = document.getElementById('p_nif_prefijo');
 let valor = input.value.replace(/[^0-9]/g, ''); input.value = valor;
-if (valor.length === 5) { errorDiv.style.display = 'none'; }
-else if (valor.length > 0 && valor.length < 5) { errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (5 - valor.length) + ' número' + (5 - valor.length !== 1 ? 's' : ''); }
-else { errorDiv.style.display = 'none'; }
+if (valor.length === 5) {
+    const digitosPrefijo = prefijoInput.value.replace(/[^0-9]/g, '');
+    const numeroCompleto = parseInt(digitosPrefijo + valor);
+    const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+    letraInput.value = letras.charAt(numeroCompleto % 23);
+    errorDiv.style.display = 'none';
 }
+else if (valor.length > 0 && valor.length < 5) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (5 - valor.length) + ' número' + (5 - valor.length !== 1 ? 's' : ''); }
+else { letraInput.value = ''; errorDiv.style.display = 'none'; }
+}
+// ===== FIN validarNIF =====
 function obtenerDNIfull() {
 const tipo = document.querySelector('input[name="tipo_doc"]:checked').value;
 if (tipo === 'dni') {
@@ -1635,10 +1576,11 @@ while (numero.length < 8 && numero.length > 0) { numero = '0' + numero; }
 if (numero.length === 8 && letra) return numero + letra;
 return numero;
 } else {
+const prefijo = document.getElementById('p_nif_prefijo').value;
 const numero = document.getElementById('p_nif_numero').value.trim();
 const letra = document.getElementById('p_nif_letra').value.trim().toUpperCase();
-if (numero.length === 5 && letra) return '24' + numero + letra;
-return '24' + numero;
+if (numero.length === 5 && letra) return prefijo + numero + letra;
+return prefijo + numero;
 }
 }
 function abrirModalCamaraQR(selectElement) {
@@ -1712,9 +1654,7 @@ document.getElementById('campo_asociacion').classList.add('campo-oculto');
 document.getElementById('campo_nombre_libre').classList.add('campo-oculto');
 document.getElementById('dni_error').style.display = 'none';
 document.getElementById('nif_error').style.display = 'none';
-const radioDni = document.querySelector('input[name="tipo_doc"][value="dni"]');
-if (radioDni) radioDni.checked = true;
-cambiarTipoDocumento(); limpiarFirma();
+restaurarSelectorDoc(); limpiarFirma();
 notificar('<strong>' + prestamoIds.length + ' unidad(es)</strong> registrada(s) correctamente.', 'exito', 'Préstamo registrado');
 setTimeout(function() { generarAlbaranMultiple(prestamoIds); }, 300);
 const fechaSalida = new Date(sal);
