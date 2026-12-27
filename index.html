@@ -243,6 +243,21 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 .gest-resumen .resumen-defectuoso { color:var(--danger); }
 .flecha-expandir { transition:transform 0.2s; font-size:0.8rem; color:var(--muted); margin-right:0.5rem; }
 .gest-albaran-row.expandido .flecha-expandir { transform:rotate(90deg); }
+
+/* ===== PESTAÑA INSTRUCCIONES ===== */
+.instrucciones-contenido { max-width: 800px; margin: 0 auto; }
+.instrucciones-contenido h3 { color: var(--primary-dark); margin: 1.5rem 0 0.75rem 0; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); font-size: 1.1rem; }
+.instrucciones-contenido h3:first-child { margin-top: 0; }
+.instrucciones-contenido h4 { color: var(--text); margin: 1rem 0 0.5rem 0; font-size: 1rem; }
+.instrucciones-contenido p { margin-bottom: 0.75rem; line-height: 1.6; }
+.instrucciones-contenido ul { margin: 0.5rem 0 1rem 1.5rem; }
+.instrucciones-contenido li { margin-bottom: 0.5rem; line-height: 1.5; }
+.instrucciones-contenido .paso { background: #f0f9ff; border-left: 4px solid var(--primary); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
+.instrucciones-contenido .paso strong { color: var(--primary-dark); }
+.instrucciones-contenido .tip { background: #f0fdf4; border-left: 4px solid var(--success); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
+.instrucciones-contenido .aviso { background: #fef3c7; border-left: 4px solid var(--warning); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
+.instrucciones-contenido code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+.instrucciones-contenido kbd { background: #f3f4f6; border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-size: 0.85em; font-family: monospace; }
 </style>
 </head>
 <body>
@@ -264,6 +279,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <button onclick="showTab('qr',this)">📱 QR</button>
 <button onclick="showTab('calendario',this)">📅 Calendario</button>
 <button onclick="showTab('listados',this)">📄 Listados</button>
+<button onclick="showTab('instrucciones',this)">📖 Instrucciones</button>
 <button onclick="showTab('ajustes',this)">⚙️ Ajustes</button>
 </nav>
 <main>
@@ -291,7 +307,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div id="campo_ayuntamiento" class="campo-oculto"><label>Ayuntamiento</label><select id="p_ayuntamiento"></select></div>
 <div id="campo_asociacion" class="campo-oculto">
 <label>Asociación</label>
-<select id="p_asociacion" onchange="cambioAsociacion()"><option value="">-- Selecciona asociación --</option></select>
+<select id="p_asociacion" onchange="cambioAsociacion('p_asociacion','p_asociacion_nueva')"><option value="">-- Selecciona asociación --</option></select>
 <input type="text" id="p_asociacion_nueva" placeholder="Nombre de la nueva asociación..." class="campo-oculto">
 </div>
 <div id="campo_nombre_libre" class="campo-oculto"><label id="label_nombre_libre">Nombre</label><input type="text" id="p_nombre_libre" placeholder=""></div>
@@ -349,7 +365,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <option value="">Todos los estados</option>
 <option value="activo">En curso</option>
 <option value="cedido">Cedidos</option>
-<option value="devuelto">Devueltos</option>
 </select>
 </div>
 <div id="gestListaAlbaranes" style="border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#fff;"></div>
@@ -438,7 +453,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div id="c_campo_ayuntamiento" class="campo-oculto"><label>Ayuntamiento</label><select id="c_ayuntamiento"></select></div>
 <div id="c_campo_asociacion" class="campo-oculto">
 <label>Asociación</label>
-<select id="c_asociacion" onchange="cambioAsociacionCesion()"><option value="">-- Seleccione --</option></select>
+<select id="c_asociacion" onchange="cambioAsociacion('c_asociacion','c_asociacion_nueva')"><option value="">-- Seleccione --</option></select>
 <input type="text" id="c_asociacion_nueva" placeholder="Nombre de la nueva asociación..." class="campo-oculto">
 </div>
 <div id="c_campo_nombre_libre" class="campo-oculto"><label id="c_label_nombre_libre">Nombre</label><input type="text" id="c_nombre_libre" placeholder=""></div>
@@ -567,6 +582,164 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 </div>
 <div class="alert info">💡 <strong>Consejo:</strong> En la ventana de impresión puede elegir "Guardar como PDF".</div>
 </div>
+
+<!-- ===== PESTAÑA INSTRUCCIONES ===== -->
+<div id="instrucciones" class="tab">
+<div class="card">
+<div class="instrucciones-contenido">
+<h3>📖 Instrucciones de uso</h3>
+<p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León. Esta guía le ayudará a usar todas las funciones.</p>
+
+<div class="tip">💡 <strong>Consejo general:</strong> La aplicación guarda automáticamente todos los datos en su navegador. Si usa varios dispositivos, active la sincronización en la pestaña ⚙️ Ajustes.</div>
+
+<h3>1️⃣ Dashboard (📊)</h3>
+<p>La pantalla principal muestra el estado de todo el material:</p>
+<ul>
+<li><strong>🟢 Verde:</strong> Material disponible en almacén</li>
+<li><strong>🟡 Naranja:</strong> Material parcialmente prestado</li>
+<li><strong>🔴 Rojo:</strong> Material con incidencias/averías</li>
+</ul>
+<p>Pulse sobre cualquier artículo para ver el detalle de sus unidades. Desde aquí puede marcar unidades como averiadas o reparadas.</p>
+
+<h3>2️⃣ Registrar un préstamo (➕)</h3>
+<div class="paso"><strong>Paso a paso:</strong>
+<ol style="margin:0.5rem 0 0 1.5rem;">
+<li>Seleccione una unidad del desplegable (o escanee su código QR con el botón 📷).</li>
+<li>Pulse <strong>"➕ Añadir unidad al préstamo"</strong> para cada artículo que vaya a prestar.</li>
+<li>Seleccione el tipo de solicitante: <em>Ayuntamiento</em>, <em>Asociación</em> u <em>Otro</em>.</li>
+<li>Rellene los datos de contacto, DNI/NIF, teléfono y email.</li>
+<li>Indique la fecha de salida y la fecha prevista de devolución.</li>
+<li>Opcional: añada prueba/evento, localidad y notas.</li>
+<li>Firme con el dedo (móvil) o el ratón (PC).</li>
+<li>Pulse <strong>"✅ Registrar préstamo y generar albarán"</strong>.</li>
+<li>Confirme si desea enviar el albarán por email.</li>
+</ol>
+</div>
+
+<h3>3️⃣ Gestionar devoluciones y cesiones (↩️)</h3>
+<p>Esta pestaña muestra <strong>solo los albaranes con material pendiente</strong>. Los ya devueltos no aparecen.</p>
+<div class="paso"><strong>Cómo devolver material:</strong>
+<ol style="margin:0.5rem 0 0 1.5rem;">
+<li>Haga clic en la fila del albarán para desplegar las unidades.</li>
+<li>Marque el checkbox de cada unidad que quiera gestionar.</li>
+<li>Para cada unidad, elija una acción:
+<ul>
+<li><strong>⏸️ Mantener:</strong> sigue prestada (sin cambios)</li>
+<li><strong>↩️ Devolver:</strong> vuelve al almacén</li>
+<li><strong>🔄 Ceder:</strong> pasa a otro titular sin volver al almacén</li>
+</ul>
+</li>
+<li>Si marca <strong>"Defectuoso"</strong>, aparecerá un campo para describir el daño.</li>
+<li>Pulse <strong>"✅ Procesar selección"</strong> al final.</li>
+<li>El sistema le preguntará si enviar el email con el albarán actualizado.</li>
+</ol>
+</div>
+
+<div class="aviso">⚠️ <strong>Importante:</strong> Si marca una unidad como "Defectuoso", debe rellenar la descripción del daño. El sistema no le dejará continuar sin ella.</div>
+
+<h3>4️⃣ Ceder material a otro titular (🔄)</h3>
+<p>La cesión permite traspasar material de un titular a otro <strong>sin que vuelva al almacén</strong>. Útil cuando un ayuntamiento pasa material a otro directamente.</p>
+<div class="paso"><strong>Cómo hacer una cesión:</strong>
+<ol style="margin:0.5rem 0 0 1.5rem;">
+<li>En la pestaña ↩️ Devoluciones, despliegue el albarán.</li>
+<li>Marque las unidades a ceder y seleccione la acción <strong>"🔄 Ceder"</strong>.</li>
+<li>Pulse "✅ Procesar selección".</li>
+<li>Se abrirá un modal para rellenar los datos del <strong>nuevo titular</strong>.</li>
+<li>Añada el motivo de la cesión (recomendado).</li>
+<li>Confirme y el sistema generará un <strong>albarán de cesión</strong> imprimible.</li>
+</ol>
+</div>
+
+<h3>5️⃣ Consultar el histórico (📜)</h3>
+<p>La pestaña Histórico es <strong>solo de consulta</strong>. Aquí puede:</p>
+<ul>
+<li>Buscar por solicitante, artículo o estado.</li>
+<li>Ver el material ordenado alfabéticamente en cada albarán.</li>
+<li>Imprimir cualquier albarán con el botón 📄.</li>
+<li>Ver el historial de cesiones de cada préstamo.</li>
+</ul>
+<div class="tip">💡 Para modificar un albarán (devolver, ceder), use la pestaña ↩️ Devoluciones, no esta.</div>
+
+<h3>6️⃣ Gestión del inventario (📦)</h3>
+<div class="paso"><strong>Dar de alta un artículo nuevo:</strong>
+<ol style="margin:0.5rem 0 0 1.5rem;">
+<li>Pulse <strong>"➕ Dar de alta un artículo"</strong>.</li>
+<li>Rellene el nombre, tipo, cantidad y descripción.</li>
+<li>El campo <strong>"Tipo"</strong> debe coincidir con los iconos disponibles: <code>arco</code>, <code>arco_muy_nuevo</code>, <code>carpa_hinchable</code>, <code>carpa_metalica</code>, <code>podio</code>, <code>pancarta</code>, <code>mesa_pingpon</code>, <code>tatami</code>, <code>motor_inflador</code>, <code>estaca</code>.</li>
+<li>Si usa un tipo nuevo, suba la imagen PNG a la carpeta <code>img/</code> de su repositorio GitHub.</li>
+</ol>
+</div>
+<p>También puede <strong>editar</strong> (✏️) o <strong>dar de baja</strong> (🗑️) artículos existentes desde la tabla de existencias.</p>
+
+<h3>7️⃣ Códigos QR (📱)</h3>
+<ul>
+<li><strong>Generar QR:</strong> crea etiquetas para pegar en cada unidad física.</li>
+<li><strong>Imprimir QR:</strong> abre una ventana lista para imprimir en A4.</li>
+<li><strong>Escanear QR:</strong> use la cámara del móvil para identificar una unidad rápidamente al registrar un préstamo.</li>
+</ul>
+
+<h3>8️⃣ Calendario (📅)</h3>
+<p>Vista mensual con código de colores:</p>
+<ul>
+<li>🟢 <strong>Verde:</strong> unidades en almacén</li>
+<li>🟡 <strong>Amarillo:</strong> unidades prestadas</li>
+<li>🔴 <strong>Rojo:</strong> unidades averiadas</li>
+<li>⬜ <strong>Gris:</strong> fines de semana</li>
+</ul>
+<p>Use las flechas ◀️ ▶️ para navegar entre meses.</p>
+
+<h3>9️⃣ Listados (📄)</h3>
+<p>9 tipos de informes imprimibles o exportables a PDF:</p>
+<ul>
+<li>📦 Inventario completo</li>
+<li>🏛️ Por solicitante</li>
+<li>🎯 Por material</li>
+<li>🔍 Por estado</li>
+<li>📜 Histórico por fechas</li>
+<li>👤 Material prestado</li>
+<li>🔧 Material averiado</li>
+<li>📍 Material en almacén</li>
+<li>🔄 Cesiones realizadas</li>
+</ul>
+
+<h3>🔟 Ajustes (⚙️)</h3>
+<ul>
+<li><strong>Sincronización:</strong> estado de la conexión con Firebase (nube).</li>
+<li><strong>Email:</strong> verifique que EmailJS está configurado correctamente.</li>
+<li><strong>Copia de seguridad:</strong> exporte sus datos a JSON periódicamente.</li>
+<li><strong>Borrar histórico:</strong> elimina solo los préstamos (el inventario se mantiene).</li>
+<li><strong>Borrar TODO:</strong> reinicia la aplicación como el primer día.</li>
+</ul>
+
+<div class="aviso">⚠️ <strong>Atención:</strong> Las acciones de borrado no se pueden deshacer. Haga siempre una copia de seguridad antes.</div>
+
+<h3>🔑 Atajos de teclado</h3>
+<p>Cuando no esté escribiendo en un campo, puede usar:</p>
+<ul>
+<li><kbd>N</kbd> → Ir a Préstamo</li>
+<li><kbd>D</kbd> → Ir a Devoluciones</li>
+<li><kbd>H</kbd> → Ir a Histórico</li>
+<li><kbd>I</kbd> → Ir a Inventario</li>
+<li><kbd>Q</kbd> → Ir a QR</li>
+<li><kbd>C</kbd> → Ir a Calendario</li>
+<li><kbd>L</kbd> → Ir a Listados</li>
+<li><kbd>Esc</kbd> → Cerrar modales abiertos</li>
+</ul>
+
+<h3>📧 Configuración de email</h3>
+<p>Los emails se envían automáticamente a <strong>arturo.fernandez@dipuleon.es</strong> cuando:</p>
+<ul>
+<li>Se registra un nuevo préstamo</li>
+<li>Se procesa una devolución</li>
+<li>Se confirma una cesión</li>
+</ul>
+<p>En cada caso, el sistema le preguntará <strong>antes de enviar</strong> si desea hacerlo.</p>
+
+<div class="tip">💡 <strong>¿Problemas?</strong> Si algo no funciona, pruebe a recargar la página con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para forzar la actualización.</div>
+</div>
+</div>
+</div>
+
 <div id="ajustes" class="tab">
 <div class="card"><h2>🌐 Sincronización en la nube</h2><div id="estadoFirebaseInfo"></div></div>
 <div class="card">
@@ -731,10 +904,10 @@ btn.classList.add('active');
 renderTodo();
 if (id === 'qr') generarTodosQR();
 if (id === 'calendario') renderCalendario();
-if (id === 'prestamo') { setTimeout(initCanvasFirma, 100); cargarAsociaciones(); }
+if (id === 'prestamo') { setTimeout(initCanvasFirma, 100); cargarAsociaciones('p_asociacion'); }
 if (id === 'ajustes') renderEstadoEmail();
 }
-function renderTodo() { renderDashboard(); renderSelectUnidades(); renderGestionDevoluciones(); renderHistorico(); renderInventario(); cargarAyuntamientos(); renderEstadoFirebase(); }
+function renderTodo() { renderDashboard(); renderSelectUnidades(); renderGestionDevoluciones(); renderHistorico(); renderInventario(); cargarAyuntamientos('p_ayuntamiento'); renderEstadoFirebase(); }
 function getPrestamoActivo(uId) { return datos.prestamos.find(function(p) { return p.unidadId === uId && !p.fechaDevolucion && p.estado !== 'cedido'; }); }
 function toggleGrupo(id, btn) { const c = document.getElementById(id); const a = c.classList.toggle('abierto'); btn.classList.toggle('abierto', a); }
 function renderDashboard() {
@@ -849,116 +1022,112 @@ html += '<button class="btn outline" onclick="generarAlbaran(' + p.id + ')" styl
 cont.innerHTML = html;
 }
 
+// ===== FUNCIONES UNIFICADAS DE AYUNTAMIENTOS Y ASOCIACIONES =====
+function cargarAyuntamientos(selectId) {
+    const s = document.getElementById(selectId);
+    if (!s || s.options.length > 1) return;
+    s.innerHTML = '<option value="">-- Seleccione --</option>';
+    AYUNTAMIENTOS_LEON.forEach(function(a) { s.innerHTML += '<option value="'+a+'">'+a+'</option>'; });
+}
+
+function cargarAsociaciones(selectId) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    const asociaciones = {};
+    datos.prestamos.forEach(function(p) { if (p.tipoSolicitante === 'asociacion' && p.solicitante) asociaciones[p.solicitante] = true; });
+    const keys = Object.keys(asociaciones).sort();
+    sel.innerHTML = '<option value="">-- Seleccione --</option>';
+    keys.forEach(function(k) { sel.innerHTML += '<option value="'+k+'">'+k+'</option>'; });
+    sel.innerHTML += '<option value="__nueva__">➕ Otra (escribir nueva)...</option>';
+}
+
+function cambioAsociacion(selectId, inputId) {
+    const sel = document.getElementById(selectId);
+    const inputNueva = document.getElementById(inputId);
+    if (sel.value === '__nueva__') { inputNueva.classList.remove('campo-oculto'); inputNueva.value = ''; inputNueva.focus(); }
+    else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
+}
+// ===== FIN FUNCIONES UNIFICADAS =====
+
 // ===== GESTIÓN DEVOLUCIONES (filas expandibles) =====
 function renderGestionDevoluciones() {
-    const cont = document.getElementById('gestListaAlbaranes');
-    if (!cont) return;
-    const fs = (document.getElementById('filtroSolicitanteDev').value || '').toLowerCase();
-    const fe = document.getElementById('filtroEstadoDev').value;
-    
-    // Solo préstamos NO devueltos
-    const prestamosPendientes = datos.prestamos.filter(function(p) { 
-        return !p.fechaDevolucion; 
-    });
-    
-    const grupos = {};
-    prestamosPendientes.forEach(function(p) {
-        const clave = p.solicitante + '||' + p.fechaSalida;
-        if (!grupos[clave]) grupos[clave] = [];
-        grupos[clave].push(p);
-    });
-    
-    let listaGrupos = Object.keys(grupos).map(function(clave) { 
-        return { clave: clave, prestamos: grupos[clave] }; 
-    });
-    
-    listaGrupos = listaGrupos.filter(function(grupo) {
-        const p0 = grupo.prestamos[0];
-        if (fs && p0.solicitante.toLowerCase().indexOf(fs) === -1) return false;
-        if (fe === 'activo') { 
-            const todosActivos = grupo.prestamos.every(function(p) { return p.estado !== 'cedido'; }); 
-            if (!todosActivos) return false; 
-        }
-        if (fe === 'cedido') { 
-            const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; }); 
-            if (!todosCedidos) return false; 
-        }
-        return true;
-    });
-    
-    listaGrupos.sort(function(a, b) { 
-        return new Date(b.clave.split('||')[1]) - new Date(a.clave.split('||')[1]); 
-    });
-    
-    if (listaGrupos.length === 0) { 
-        cont.innerHTML = '<div class="vacio" style="padding:2rem;"><div class="icono">📭</div><div><strong>No hay material pendiente de devolución</strong></div><div style="font-size:0.9rem; margin-top:0.25rem;">Todos los albaranes están al día.</div></div>'; 
-        return; 
-    }
-    
-    let html = '';
-    listaGrupos.forEach(function(grupo, idx) {
-        const p0 = grupo.prestamos[0];
-        const prestamoIds = grupo.prestamos.map(function(p) { return p.id; });
-        const filaId = 'gest-fila-' + idx;
-        const detalleId = 'gest-detalle-' + idx;
-        
-        let badge = '<span class="badge prestado">EN CURSO</span>';
-        const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; });
-        if (todosCedidos) badge = '<span class="badge cedido">🔄 CEDIDO</span>';
-        
-        html += '<div class="gest-albaran-row" id="' + filaId + '" onclick="toggleGestDetalle(\'' + filaId + '\', \'' + detalleId + '\')">';
-        html += '<input type="checkbox" onclick="event.stopPropagation(); toggleSeleccionAlbaran(\'' + filaId + '\')" title="Seleccionar albarán">';
-        html += '<span class="flecha-expandir">▶</span>';
-        html += '<div class="gest-albaran-info">';
-        html += '<div class="gest-albaran-solicitante">' + p0.solicitante + '</div>';
-        html += '<div class="gest-albaran-fecha">📅 ' + formatFecha(p0.fechaSalida) + ' · ' + grupo.prestamos.length + ' unidad(es) pendiente(s) · ' + badge + '</div>';
-        html += '</div>';
-        html += '<button class="btn small outline" onclick="event.stopPropagation(); generarAlbaranMultiple([' + prestamoIds.join(',') + '])" title="Ver albarán completo">📄</button>';
-        html += '</div>';
-        
-        html += '<div class="gest-detalle-panel" id="' + detalleId + '">';
-        html += '<div class="gest-detalle-header"><h4>📦 Unidades pendientes de devolver</h4><span style="font-size:0.85rem;color:var(--muted);">' + grupo.prestamos.length + ' unidad(es)</span></div>';
-        
-        grupo.prestamos.forEach(function(p, idxP) {
-            const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
-            const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null;
-            const itemId = 'gest-item-' + idx + '-' + idxP;
-            
-            html += '<div class="gest-unidad-item" id="' + itemId + '" data-prestamo-id="' + p.id + '">';
-            html += '<div class="gest-unidad-cabecera">';
-            html += '<input type="checkbox" id="check-' + itemId + '" onchange="actualizarResumenGest(\'' + detalleId + '\')">';
-            html += '<div style="flex:1;">';
-            html += '<div class="gest-unidad-nombre">' + (u ? u.identificador : '?') + '</div>';
-            html += '<div class="gest-unidad-articulo">' + (a ? a.nombre : '') + ' · Prestado hace ' + Math.floor((new Date() - new Date(p.fechaSalida)) / 86400000) + ' día(s)</div>';
-            html += '</div></div>';
-            
-            html += '<div class="gest-unidad-acciones">';
-            html += '<label><input type="radio" name="accion-' + itemId + '" value="mantener" checked onchange="actualizarResumenGest(\'' + detalleId + '\')"> ⏸️ Mantener</label>';
-            html += '<label><input type="radio" name="accion-' + itemId + '" value="devolver" onchange="actualizarResumenGest(\'' + detalleId + '\')"> ↩️ Devolver</label>';
-            html += '<label><input type="radio" name="accion-' + itemId + '" value="ceder" onchange="actualizarResumenGest(\'' + detalleId + '\')"> 🔄 Ceder</label>';
-            html += '</div>';
-            
-            html += '<div class="gest-unidad-observaciones" id="obs-' + itemId + '" style="display:none;">';
-            html += '<label style="font-size:0.82rem;">Estado del material:</label>';
-            html += '<div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">';
-            html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="bueno" checked> ✅ Bueno</label>';
-            html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="defectuoso" onchange="toggleObsDefectuoso(\'' + itemId + '\')"> ⚠️ Defectuoso</label>';
-            html += '</div>';
-            html += '<div id="def-obs-' + itemId + '" style="display:none;">';
-            html += '<label style="font-size:0.82rem;">Descripción del problema:</label>';
-            html += '<textarea id="def-texto-' + itemId + '" placeholder="Describa el daño o incidencia..."></textarea>';
-            html += '</div></div></div>';
-        });
-        
-        html += '<div class="gest-resumen" id="resumen-' + detalleId + '"></div>';
-        html += '<div class="gest-detalle-footer">';
-        html += '<button class="btn secondary" onclick="event.stopPropagation(); cerrarDetalleGest(\'' + detalleId + '\')">Cancelar</button>';
-        html += '<button class="btn success" onclick="event.stopPropagation(); procesarSeleccionGest(\'' + detalleId + '\', \'' + p0.solicitante.replace(/'/g,"\\'") + '\')">✅ Procesar selección</button>';
-        html += '</div></div>';
-    });
-    
-    cont.innerHTML = html;
-}function toggleGestDetalle(filaId, detalleId) {
+const cont = document.getElementById('gestListaAlbaranes');
+if (!cont) return;
+const fs = (document.getElementById('filtroSolicitanteDev').value || '').toLowerCase();
+const fe = document.getElementById('filtroEstadoDev').value;
+const prestamosPendientes = datos.prestamos.filter(function(p) { return !p.fechaDevolucion; });
+const grupos = {};
+prestamosPendientes.forEach(function(p) {
+const clave = p.solicitante + '||' + p.fechaSalida;
+if (!grupos[clave]) grupos[clave] = [];
+grupos[clave].push(p);
+});
+let listaGrupos = Object.keys(grupos).map(function(clave) { return { clave: clave, prestamos: grupos[clave] }; });
+listaGrupos = listaGrupos.filter(function(grupo) {
+const p0 = grupo.prestamos[0];
+if (fs && p0.solicitante.toLowerCase().indexOf(fs) === -1) return false;
+if (fe === 'activo') { const todosActivos = grupo.prestamos.every(function(p) { return p.estado !== 'cedido'; }); if (!todosActivos) return false; }
+if (fe === 'cedido') { const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; }); if (!todosCedidos) return false; }
+return true;
+});
+listaGrupos.sort(function(a, b) { return new Date(b.clave.split('||')[1]) - new Date(a.clave.split('||')[1]); });
+if (listaGrupos.length === 0) { cont.innerHTML = '<div class="vacio" style="padding:2rem;"><div class="icono">📭</div><div><strong>No hay material pendiente de devolución</strong></div><div style="font-size:0.9rem; margin-top:0.25rem;">Todos los albaranes están al día.</div></div>'; return; }
+let html = '';
+listaGrupos.forEach(function(grupo, idx) {
+const p0 = grupo.prestamos[0];
+const prestamoIds = grupo.prestamos.map(function(p) { return p.id; });
+const filaId = 'gest-fila-' + idx;
+const detalleId = 'gest-detalle-' + idx;
+let badge = '<span class="badge prestado">EN CURSO</span>';
+const todosCedidos = grupo.prestamos.every(function(p) { return p.estado === 'cedido'; });
+if (todosCedidos) badge = '<span class="badge cedido">🔄 CEDIDO</span>';
+html += '<div class="gest-albaran-row" id="' + filaId + '" onclick="toggleGestDetalle(\'' + filaId + '\', \'' + detalleId + '\')">';
+html += '<input type="checkbox" onclick="event.stopPropagation(); toggleSeleccionAlbaran(\'' + filaId + '\')" title="Seleccionar albarán">';
+html += '<span class="flecha-expandir">▶</span>';
+html += '<div class="gest-albaran-info">';
+html += '<div class="gest-albaran-solicitante">' + p0.solicitante + '</div>';
+html += '<div class="gest-albaran-fecha">📅 ' + formatFecha(p0.fechaSalida) + ' · ' + grupo.prestamos.length + ' unidad(es) pendiente(s) · ' + badge + '</div>';
+html += '</div>';
+html += '<button class="btn small outline" onclick="event.stopPropagation(); generarAlbaranMultiple([' + prestamoIds.join(',') + '])" title="Ver albarán completo">📄</button>';
+html += '</div>';
+html += '<div class="gest-detalle-panel" id="' + detalleId + '">';
+html += '<div class="gest-detalle-header"><h4>📦 Unidades pendientes de devolver</h4><span style="font-size:0.85rem;color:var(--muted);">' + grupo.prestamos.length + ' unidad(es)</span></div>';
+grupo.prestamos.forEach(function(p, idxP) {
+const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
+const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null;
+const itemId = 'gest-item-' + idx + '-' + idxP;
+html += '<div class="gest-unidad-item" id="' + itemId + '" data-prestamo-id="' + p.id + '">';
+html += '<div class="gest-unidad-cabecera">';
+html += '<input type="checkbox" id="check-' + itemId + '" onchange="actualizarResumenGest(\'' + detalleId + '\')">';
+html += '<div style="flex:1;">';
+html += '<div class="gest-unidad-nombre">' + (u ? u.identificador : '?') + '</div>';
+html += '<div class="gest-unidad-articulo">' + (a ? a.nombre : '') + ' · Prestado hace ' + Math.floor((new Date() - new Date(p.fechaSalida)) / 86400000) + ' día(s)</div>';
+html += '</div></div>';
+html += '<div class="gest-unidad-acciones">';
+html += '<label><input type="radio" name="accion-' + itemId + '" value="mantener" checked onchange="actualizarResumenGest(\'' + detalleId + '\')"> ⏸️ Mantener</label>';
+html += '<label><input type="radio" name="accion-' + itemId + '" value="devolver" onchange="actualizarResumenGest(\'' + detalleId + '\')"> ↩️ Devolver</label>';
+html += '<label><input type="radio" name="accion-' + itemId + '" value="ceder" onchange="actualizarResumenGest(\'' + detalleId + '\')"> 🔄 Ceder</label>';
+html += '</div>';
+html += '<div class="gest-unidad-observaciones" id="obs-' + itemId + '" style="display:none;">';
+html += '<label style="font-size:0.82rem;">Estado del material:</label>';
+html += '<div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">';
+html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="bueno" checked> ✅ Bueno</label>';
+html += '<label style="font-size:0.82rem;"><input type="radio" name="estado-' + itemId + '" value="defectuoso" onchange="toggleObsDefectuoso(\'' + itemId + '\')"> ⚠️ Defectuoso</label>';
+html += '</div>';
+html += '<div id="def-obs-' + itemId + '" style="display:none;">';
+html += '<label style="font-size:0.82rem;">Descripción del problema:</label>';
+html += '<textarea id="def-texto-' + itemId + '" placeholder="Describa el daño o incidencia..."></textarea>';
+html += '</div></div></div>';
+});
+html += '<div class="gest-resumen" id="resumen-' + detalleId + '"></div>';
+html += '<div class="gest-detalle-footer">';
+html += '<button class="btn secondary" onclick="event.stopPropagation(); cerrarDetalleGest(\'' + detalleId + '\')">Cancelar</button>';
+html += '<button class="btn success" onclick="event.stopPropagation(); procesarSeleccionGest(\'' + detalleId + '\', \'' + p0.solicitante.replace(/'/g,"\\'") + '\')">✅ Procesar selección</button>';
+html += '</div></div>';
+});
+cont.innerHTML = html;
+}
+function toggleGestDetalle(filaId, detalleId) {
 const fila = document.getElementById(filaId);
 const detalle = document.getElementById(detalleId);
 if (!fila || !detalle) return;
@@ -1120,25 +1289,9 @@ const il = document.getElementById('c_nombre_libre');
 ca.classList.add('campo-oculto'); cas.classList.add('campo-oculto'); cl.classList.add('campo-oculto');
 document.getElementById('c_ayuntamiento').value = ''; document.getElementById('c_asociacion').value = '';
 document.getElementById('c_asociacion_nueva').value = ''; il.value = '';
-if (t === 'ayuntamiento') { ca.classList.remove('campo-oculto'); cargarAyuntamientosCesion(); }
-else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociacionesCesion(); }
+if (t === 'ayuntamiento') { ca.classList.remove('campo-oculto'); cargarAyuntamientos('c_ayuntamiento'); }
+else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociaciones('c_asociacion'); }
 else if (t === 'otro') { ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto'); }
-}
-function cargarAyuntamientosCesion() { const s = document.getElementById('c_ayuntamiento'); if (!s) return; s.innerHTML = '<option value="">-- Seleccione --</option>'; AYUNTAMIENTOS_LEON.forEach(function(a) { s.innerHTML += '<option value="'+a+'">'+a+'</option>'; }); }
-function cargarAsociacionesCesion() {
-const sel = document.getElementById('c_asociacion'); if (!sel) return;
-const asociaciones = {};
-datos.prestamos.forEach(function(p) { if (p.tipoSolicitante === 'asociacion' && p.solicitante) asociaciones[p.solicitante] = true; });
-const keys = Object.keys(asociaciones).sort();
-sel.innerHTML = '<option value="">-- Seleccione --</option>';
-keys.forEach(function(k) { sel.innerHTML += '<option value="'+k+'">'+k+'</option>'; });
-sel.innerHTML += '<option value="__nueva__">➕ Otra (escribir nueva)...</option>';
-}
-function cambioAsociacionCesion() {
-const sel = document.getElementById('c_asociacion');
-const inputNueva = document.getElementById('c_asociacion_nueva');
-if (sel.value === '__nueva__') { inputNueva.classList.remove('campo-oculto'); inputNueva.value = ''; inputNueva.focus(); }
-else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
 }
 function obtenerSolicitanteCesion() {
 const t = document.getElementById('c_tipo_solicitante').value;
@@ -1366,22 +1519,6 @@ emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, templateParams)
 .then(function() { console.log('✅ Email enviado: ' + tipo + ' - ' + solicitante); notificar('Email enviado correctamente.', 'exito', 'Email enviado'); })
 .catch(function(err) { console.error('❌ Error enviando email:', err); notificar('Error al enviar el email.', 'error', 'Error de envío'); });
 }
-function cargarAyuntamientos() { const s = document.getElementById('p_ayuntamiento'); if (!s || s.options.length > 1) return; s.innerHTML = '<option value="">-- Seleccione --</option>'; AYUNTAMIENTOS_LEON.forEach(function(a) { s.innerHTML += '<option value="'+a+'">'+a+'</option>'; }); }
-function cargarAsociaciones() {
-const sel = document.getElementById('p_asociacion'); if (!sel) return;
-const asociaciones = {};
-datos.prestamos.forEach(function(p) { if (p.tipoSolicitante === 'asociacion' && p.solicitante) asociaciones[p.solicitante] = true; });
-const keys = Object.keys(asociaciones).sort();
-sel.innerHTML = '<option value="">-- Seleccione asociación --</option>';
-keys.forEach(function(k) { sel.innerHTML += '<option value="'+k+'">'+k+'</option>'; });
-sel.innerHTML += '<option value="__nueva__">➕ Otra (escribir nueva)...</option>';
-}
-function cambioAsociacion() {
-const sel = document.getElementById('p_asociacion');
-const inputNueva = document.getElementById('p_asociacion_nueva');
-if (sel.value === '__nueva__') { inputNueva.classList.remove('campo-oculto'); inputNueva.value = ''; inputNueva.focus(); }
-else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
-}
 function cambiarTipoSolicitante() {
 const t = document.getElementById('p_tipo_solicitante').value;
 const ca = document.getElementById('campo_ayuntamiento');
@@ -1394,8 +1531,8 @@ document.getElementById('p_ayuntamiento').value = '';
 document.getElementById('p_asociacion').value = '';
 document.getElementById('p_asociacion_nueva').value = '';
 il.value = '';
-if (t === 'ayuntamiento') { ca.classList.remove('campo-oculto'); cargarAyuntamientos(); }
-else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociaciones(); }
+if (t === 'ayuntamiento') { ca.classList.remove('campo-oculto'); cargarAyuntamientos('p_ayuntamiento'); }
+else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociaciones('p_asociacion'); }
 else if (t === 'otro') { ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto'); }
 }
 function obtenerSolicitante() {
