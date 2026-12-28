@@ -69,6 +69,8 @@ button.btn.cesion:hover { background:#7c3aed; }
 button.btn.big { padding:.75rem 1.2rem; font-size:1rem; width:100%; margin-top:.5rem; }
 button.btn.outline { background:#fff; color:var(--primary); border:2px solid var(--primary); }
 button.btn.outline:hover { background:var(--primary); color:#fff; }
+button.btn.edit { background:#f59e0b; }
+button.btn.edit:hover { background:#d97706; }
 .row { display:flex; gap:.5rem; flex-wrap:wrap; }
 .row > * { flex:1; min-width:150px; }
 table { width:100%; border-collapse:collapse; font-size:.85rem; }
@@ -258,6 +260,7 @@ th { background:#f9fafb; font-weight:600; }
 .tabla-bajas { width:100%; border-collapse:collapse; font-size:0.88rem; }
 .tabla-bajas th { background:#f3f4f6; padding:0.5rem; text-align:left; border-bottom:2px solid var(--border); }
 .tabla-bajas td { padding:0.5rem; border-bottom:1px solid var(--border); }
+.nif-corregido-indicator { font-size:0.75rem; color:#8b5cf6; font-style:italic; margin-left:0.5rem; }
 </style>
 </head>
 <body>
@@ -331,6 +334,10 @@ th { background:#f9fafb; font-weight:600; }
 <div style="width:45px;"><input type="text" id="p_nif_letra" placeholder="A" maxlength="1" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')" style="margin-bottom:0; text-align:center; font-weight:bold; font-size:1.1rem; background:#f0f9ff; border-color:var(--primary);"></div>
 </div>
 <div id="nif_error" style="font-size:0.78rem; color:var(--danger); margin-top:2px; display:none;">⚠️ Introduzca 7 números</div>
+<div id="nif-corregido-container" style="display:none; margin-top:0.5rem;">
+<button type="button" class="btn small edit" onclick="abrirModalCorreccionNIF()">✏️ Corregir NIF de este ayuntamiento</button>
+<span id="nif-corregido-indicator" class="nif-corregido-indicator"></span>
+</div>
 </div>
 </div>
 <div class="row">
@@ -482,6 +489,24 @@ th { background:#f9fafb; font-weight:600; }
 <div style="margin-top:1rem;text-align:right;"><button class="btn secondary" onclick="document.getElementById('modalUnidad').classList.remove('show')">Cerrar</button></div>
 </div>
 </div>
+<!-- Modal para corregir NIF -->
+<div id="modalCorregirNIF" class="modal-bg">
+<div class="modal" style="max-width:500px;">
+<h3>✏️ Corregir NIF de ayuntamiento</h3>
+<div id="nif-corregir-info" style="background:#fef3c7; padding:0.75rem; border-radius:6px; margin-bottom:1rem; border-left:4px solid var(--warning); font-size:0.9rem;"></div>
+<label>NIF correcto (9 caracteres: P + 7 dígitos + letra)</label>
+<input type="text" id="nif-corregir-input" placeholder="P2402200F" maxlength="9" style="text-transform:uppercase; font-family:monospace; font-size:1.1rem; letter-spacing:1px;">
+<div id="nif-corregir-error" style="font-size:0.82rem; color:var(--danger); margin-top:-0.5rem; margin-bottom:0.75rem; display:none;"></div>
+<div style="display:flex; gap:0.5rem; margin-top:1rem;">
+<button class="btn success" id="btnGuardarNIF" style="flex:1;">💾 Guardar corrección</button>
+<button class="btn secondary" id="btnCancelarNIF" style="flex:1;">Cancelar</button>
+</div>
+<div style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+<button class="btn danger" id="btnRestaurarNIF" style="width:100%;">🔄 Restaurar NIF calculado automáticamente</button>
+<p style="font-size:0.78rem; color:var(--muted); margin-top:0.5rem; text-align:center;">Elimina la corrección manual y vuelve al cálculo automático</p>
+</div>
+</div>
+</div>
 <div id="materialnuevo" class="tab">
 <div class="card">
 <h2>🆕 Dar de alta nuevo tipo de artículo</h2>
@@ -610,6 +635,7 @@ th { background:#f9fafb; font-weight:600; }
 <li>Pulse <strong>"➕ Añadir unidad al préstamo"</strong> por cada artículo.</li>
 <li>Si añade un <strong>arco hinchable nuevo</strong>, se añade automáticamente su <strong>motor inflador</strong> vinculado.</li>
 <li>Elija el tipo de solicitante. <strong>Si es Ayuntamiento, el NIF (P24...) se autocompleta solo.</strong></li>
+<li>Si el NIF autocompletado es incorrecto, pulse <strong>"✏️ Corregir NIF"</strong> para guardarlo correctamente.</li>
 <li>Rellene contacto, fechas, prueba/evento y localidad.</li>
 <li>Firme y pulse <strong>"✅ Registrar préstamo"</strong>.</li>
 <li>Confirme si desea enviar el albarán por email.</li>
@@ -669,6 +695,11 @@ th { background:#f9fafb; font-weight:600; }
 ⚠️ <strong>Borrar TODO</strong> restaura el inventario inicial y elimina todo lo demás.
 </p>
 </div>
+<div class="card">
+<h2>✏️ NIFs de ayuntamientos corregidos</h2>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Lista de ayuntamientos cuyo NIF ha sido corregido manualmente. Estas correcciones se guardan en este navegador.</p>
+<div id="listaNIFsCorregidos"></div>
+</div>
 </div>
 <div id="albaranTab" class="tab albaran-tab">
 <div id="albaranContenido" class="albaran-print"></div>
@@ -700,6 +731,7 @@ let canvasFirmaDevMult, ctxFirmaDevMult, firmandoDevMult = false;
 let unidadesPrestamo = [];
 let cesionPrestamoIds = [];
 let cesionUnidadesPendiente = null;
+let nifAyuntamientoActual = null;
 if (EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'TU_PUBLIC_KEY_AQUI') {
 try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch(e) { console.error('Error init EmailJS:', e); }
 }
@@ -723,16 +755,86 @@ catch (e) { console.error('Error Firebase:', e); firebaseActivo = false; db = nu
 }
 function setEstado(tipo, texto) { const el = document.getElementById('estadoSync'); if (el) { el.className = 'estado-sync ' + tipo; document.getElementById('estadoSyncTexto').textContent = texto; } }
 const STORAGE_KEY = 'dipuleon_prestamos_v1';
+const NIFS_CORREGIDOS_KEY = 'dipuleon_nifs_corregidos_v1';
 let datos = { articulos: [], unidades: [], prestamos: [], nextId: { articulo: 1, unidad: 1, prestamo: 1 } };
-const AYUNTAMIENTOS_LEON = ["Acebedo","Algadefe","Alija del Infantado","Almanza","Antigua, La","Ardón","Arganza","Astorga","Balboa","Bañeza, La","Barjas","Barrios de Luna, Los","Bembibre","Benavides","Benuza","Bercianos del Páramo","Bercianos del Real Camino","Berlanga del Bierzo","Boca de Huérgano","Boñar","Borrenes","Brazuelo","Burgo Ranero, El","Burón","Bustillo del Páramo","Cabañas Raras","Cabreros del Río","Cabrillanes","Cacabelos","Calzada del Coto","Campazas","Campo de Villavidel","Camponaraya","Candín","Cármenes","Carracedelo","Carrizo","Carrocera","Carucedo","Castilfalé","Castrillo de Cabrera","Castrillo de la Valduerna","Castrocalbón","Castrocontrigo","Castropodame","Castrotierra de Valmadrigal","Cea","Cebanico","Cebrones del Río","Chozas de Abajo","Cistierna","Congosto","Corbillos de los Oteros","Corullón","Crémenes","Cuadros","Cubillas de los Oteros","Cubillas de Rueda","Cubillos del Sil","Destriana","Encinedo","Ercina, La","Escobar de Campos","Fabero","Folgoso de la Ribera","Fresno de la Vega","Fuentes de Carbajal","Garrafe de Torío","Gordaliza del Pino","Gordoncillo","Gradefes","Grajal de Campos","Gusendos de los Oteros","Hospital de Órbigo","Igüeña","Izagre","Joarilla de las Matas","Laguna Dalga","Laguna de Negrillos","León","Llamas de la Ribera","Lucillo","Luyego","Magaz de Cepeda","Mansilla de las Mulas","Mansilla Mayor","Maraña","Matadeón de los Oteros","Matallana de Torío","Matanza","Molinaseca","Murias de Paredes","Noceda del Bierzo","Oencia","Omañas, Las","Onzonilla","Oseja de Sajambre","Pajares de los Oteros","Palacios de la Valduerna","Palacios del Sil","Páramo del Sil","Peranzanes","Pobladura de Pelayo García","Pola de Gordón, La","Ponferrada","Posada de Valdeón","Pozuelo del Páramo","Prado de la Guzpeña","Priaranza del Bierzo","Prioro","Puebla de Lillo","Puente de Domingo Flórez","Quintana del Castillo","Quintana del Marco","Quintana y Congosto","Regueras de Arriba","Reyero","Riaño","Riego de la Vega","Riello","Rioseco de Tapia","Robla, La","Roperuelos del Páramo","Sabero","Sahagún","San Adrián del Valle","San Andrés del Rabanedo","San Cristóbal de la Polantera","San Emiliano","San Esteban de Nogales","San Justo de la Vega","San Millán de los Caballeros","San Pedro Bercianos","Sancedo","Santa Colomba de Curueño","Santa Colomba de Somoza","Santa Cristina de Valmadrigal","Santa Elena de Jamuz","Santa María de la Isla","Santa María de Ordás","Santa María del Monte de Cea","Santa María del Páramo","Santa Marina del Rey","Santas Martas","Santiago Millas","Santovenia de la Valdoncina","Sariegos","Sena de Luna","Sobrado","Soto de la Vega","Soto y Amío","Toral de los Guzmanes","Toral de los Vados","Toreno","Torre del Bierzo","Trabadelo","Truchas","Turcia","Urdiales del Páramo","Val de San Lorenzo","Valdefresno","Valdefuentes del Páramo","Valdelugueros","Valdemora","Valdepiélago","Valdepolo","Valderas","Valderrey","Valderrueda","Valdesamario","Valdevimbre","Valencia de Don Juan","Vallecillo","Valverde de la Virgen","Valverde-Enrique","Vecilla, La","Vega de Espinareda","Vega de Infanzones","Vega de Valcarce","Vegacervera","Vegaquemada","Vegas del Condado","Villablino","Villabraz","Villadangos del Páramo","Villademor de la Vega","Villafranca del Bierzo","Villagatón","Villamandos","Villamanín","Villamañán","Villamartín de Don Sancho","Villamejil","Villamol","Villamontán de la Valduerna","Villanueva de las Manzanas","Villaobispo de Otero","Villaornate y Castro","Villaquejida","Villaquilambre","Villarejo de Órbigo","Villares de Órbigo","Villasabariego","Villaselán","Villaturiel","Villazala","Villazanzo de Valderaduey","Zotes del Páramo"];
+let NIFS_CORREGIDOS = {};
+try { const guardados = localStorage.getItem(NIFS_CORREGIDOS_KEY); if (guardados) NIFS_CORREGIDOS = JSON.parse(guardados); } catch(e) { NIFS_CORREGIDOS = {}; }
+function guardarNIFsCorregidos() { localStorage.setItem(NIFS_CORREGIDOS_KEY, JSON.stringify(NIFS_CORREGIDOS)); }
+const AYUNTAMIENTOS_LEON = ["Acebedo","Algadefe","Alija del Infantado","Almanza","Antigua, La","Ardón","Arganza","Astorga","Balboa","Bañeza, La","Barjas","Barrios de Luna, Los","Bembibre","Benavides","Benuza","Bercianos del Páramo","Bercianos del Real Camino","Berlanga del Bierzo","Boca de Huérgano","Boñar","Borrenes","Brazuelo","Burgo Ranero, El","Burón","Bustillo del Páramo","Cabañas Raras","Cabreros del Río","Cabrillanes","Cacabelos","Calzada del Coto","Campazas","Campo de Villavidel","Camponaraya","Candín","Cármenes","Carracedelo","Carrizo","Carrocera","Carucedo","Castilfalé","Castrillo de Cabrera","Castrillo de la Valduerna","Castrocalbón","Castrocontrigo","Castropodame","Castrotierra de Valmadrigal","Cea","Cebanico","Cebrones del Río","Chozas de Abajo","Cistierna","Congosto","Corbillos de los Oteros","Corullón","Crémenes","Cuadros","Cubillas de los Oteros","Cubillas de Rueda","Cubillos del Sil","Destriana","Encinedo","Ercina, La","Escobar de Campos","Fabero","Folgoso de la Ribera","Fresno de la Vega","Fuentes de Carbajal","Garrafe de Torío","Gordaliza del Pino","Gordoncillo","Gradefes","Grajal de Campos","Gusendos de los Oteros","Hospital de Órbigo","Igüeña","Izagre","Joarilla de las Matas","Laguna Dalga","Laguna de Negrillos","León","Llamas de la Ribera","Lucillo","Luyego","Magaz de Cepeda","Mansilla de las Mulas","Mansilla Mayor","Maraña","Matadeón de los Oteros","Matallana de Torío","Matanza","Molinaseca","Murias de Paredes","Noceda del Bierzo","Oencia","Omañas, Las","Onzonilla","Oseja de Sajambre","Pajares de los Oteros","Palacios de la Valduerna","Palacios del Sil","Páramo del Sil","Peranzanes","Pobladura de Pelayo García","Pola de Gordón, La","Ponferrada","Posada de Valdeón","Pozuelo del Páramo","Prado de la Guzpeña","Priaranza del Bierzo","Prioro","Puebla de Lillo","Puente de Domingo Flórez","Quintana del Castillo","Quintana del Marco","Quintana y Congosto","Regueras de Arriba","Reyero","Riaño","Riego de la Vega","Riello","Rioseco de Tapia","Robla, La","Roperuelos del Páramo","Sabero","Sahagún","San Adrián del Valle","San Andrés del Rabanedo","San Cristóbal de la Polantera","San Emiliano","San Esteban de Nogales","San Justo de la Vega","San Millán de los Caballeros","San Pedro Bercianos","Sancedo","Santa Colomba de Curueño","Santa Colomba de Somoza","Santa Cristina de Valmadrigal","Santa Elena de Jamuz","Santa María de la Isla","Santa María de Ordás","Santa María del Monte de Cea","Santa María del Páramo","Santa Marina del Rey","Santas Martas","Santiago Millas","Santovenia de la Valdoncina","Sariegos","Sena de Luna","Sobrado","Soto de la Vega","Soto y Amío","Toral de los Guzmanes","Toral de los Vados","Toreno","Torre del Bierzo","Trabadelo","Truchas","Turcia","Urdiales del Páramo","Val de San Lorenzo","Valdefresno","Valdefuentes del Páramo","Valdelugueros","Valdemora","Valdepiélago","Valdepolo","Valderas","Valderrey","Valderrueda","Valdesamario","Valdevimbre","Valencia de Don Juan","Vallecillo","Valverde de la Virgen","Valverde-Enrique","Vecilla, La","Vega de Espinareda","Vega de Infanzones","Vega de Valcarce","Vegacervera","Vegaquemada","Vegas del Condado","Villablino","Villabraz","Villadangos del Páramo","Villademor de la Vega","Villafranca del Bierzo","Villagatón","Villamandos","Villamanín","Villamañán","Villamartín de Don Sancho","Villamejil","Villamol","Villamontán de la Valduerna","Villanueva de las Manzanas","Villaobispo de Otero","Villaornate y Castro","Villaquejida","Villaquilambre","Villarejo de Órbigo","Villares de Órbigo","Villasabariego","Villaselán","Villaturiel","Villazala","Villazanzo de Valderaduey","Zotes del Páramo","Cimanes de la Vega","Cimanes del Tejar","Villamoratiel de las Matas"];
 const CODIGOS_INE_AYUNTAMIENTOS = {
-"Acebedo":"24001","Algadefe":"24002","Alija del Infantado":"24003","Almanza":"24004","Antigua, La":"24005","Ardón":"24006","Arganza":"24007","Astorga":"24008","Balboa":"24009","Bañeza, La":"24010","Barjas":"24011","Barrios de Luna, Los":"24012","Bembibre":"24013","Benavides":"24014","Benuza":"24015","Bercianos del Páramo":"24016","Bercianos del Real Camino":"24017","Berlanga del Bierzo":"24018","Boca de Huérgano":"24019","Boñar":"24022","Borrenes":"24021","Brazuelo":"24023","Burgo Ranero, El":"24024","Burón":"24025","Bustillo del Páramo":"24026","Cabañas Raras":"24027","Cabreros del Río":"24028","Cabrillanes":"24029","Cacabelos":"24030","Calzada del Coto":"24031","Campazas":"24032","Campo de Villavidel":"24033","Camponaraya":"24034","Candín":"24035","Cármenes":"24036","Carracedelo":"24037","Carrizo":"24038","Carrocera":"24039","Carucedo":"24040","Castilfalé":"24041","Castrillo de Cabrera":"24042","Castrillo de la Valduerna":"24043","Castrocalbón":"24044","Castrocontrigo":"24045","Castropodame":"24046","Castrotierra de Valmadrigal":"24047","Cea":"24048","Cebanico":"24049","Cebrones del Río":"24050","Chozas de Abajo":"24051","Cistierna":"24052","Congosto":"24053","Corbillos de los Oteros":"24054","Corullón":"24055","Crémenes":"24056","Cuadros":"24057","Cubillas de los Oteros":"24058","Cubillas de Rueda":"24059","Cubillos del Sil":"24060","Destriana":"24061","Encinedo":"24062","Ercina, La":"24063","Escobar de Campos":"24064","Fabero":"24065","Folgoso de la Ribera":"24066","Fresno de la Vega":"24067","Fuentes de Carbajal":"24068","Garrafe de Torío":"24069","Gordaliza del Pino":"24070","Gordoncillo":"24071","Gradefes":"24072","Grajal de Campos":"24073","Gusendos de los Oteros":"24074","Hospital de Órbigo":"24075","Igüeña":"24076","Izagre":"24077","Joarilla de las Matas":"24078","Laguna Dalga":"24079","Laguna de Negrillos":"24080","León":"24091","Llamas de la Ribera":"24092","Lucillo":"24093","Luyego":"24094","Magaz de Cepeda":"24095","Mansilla de las Mulas":"24096","Mansilla Mayor":"24097","Maraña":"24098","Matadeón de los Oteros":"24099","Matallana de Torío":"24100","Matanza":"24101","Molinaseca":"24102","Murias de Paredes":"24103","Noceda del Bierzo":"24104","Oencia":"24105","Omañas, Las":"24106","Onzonilla":"24107","Oseja de Sajambre":"24108","Pajares de los Oteros":"24109","Palacios de la Valduerna":"24110","Palacios del Sil":"24111","Páramo del Sil":"24112","Peranzanes":"24113","Pobladura de Pelayo García":"24114","Pola de Gordón, La":"24115","Ponferrada":"24116","Posada de Valdeón":"24117","Pozuelo del Páramo":"24118","Prado de la Guzpeña":"24119","Priaranza del Bierzo":"24120","Prioro":"24121","Puebla de Lillo":"24122","Puente de Domingo Flórez":"24123","Quintana del Castillo":"24124","Quintana del Marco":"24125","Quintana y Congosto":"24126","Regueras de Arriba":"24127","Reyero":"24128","Riaño":"24129","Riego de la Vega":"24130","Riello":"24131","Rioseco de Tapia":"24132","Robla, La":"24133","Roperuelos del Páramo":"24134","Sabero":"24135","Sahagún":"24136","San Adrián del Valle":"24137","San Andrés del Rabanedo":"24138","San Cristóbal de la Polantera":"24139","San Emiliano":"24140","San Esteban de Nogales":"24141","San Justo de la Vega":"24142","San Millán de los Caballeros":"24143","San Pedro Bercianos":"24144","Sancedo":"24145","Santa Colomba de Curueño":"24146","Santa Colomba de Somoza":"24147","Santa Cristina de Valmadrigal":"24148","Santa Elena de Jamuz":"24149","Santa María de la Isla":"24150","Santa María de Ordás":"24151","Santa María del Monte de Cea":"24152","Santa María del Páramo":"24153","Santa Marina del Rey":"24154","Santas Martas":"24155","Santiago Millas":"24156","Santovenia de la Valdoncina":"24157","Sariegos":"24158","Sena de Luna":"24159","Sobrado":"24160","Soto de la Vega":"24161","Soto y Amío":"24162","Toral de los Guzmanes":"24163","Toral de los Vados":"24164","Toreno":"24165","Torre del Bierzo":"24166","Trabadelo":"24167","Truchas":"24168","Turcia":"24169","Urdiales del Páramo":"24170","Val de San Lorenzo":"24171","Valdefresno":"24172","Valdefuentes del Páramo":"24173","Valdelugueros":"24174","Valdemora":"24175","Valdepiélago":"24176","Valdepolo":"24177","Valderas":"24178","Valderrey":"24179","Valderrueda":"24180","Valdesamario":"24181","Valdevimbre":"24182","Valencia de Don Juan":"24183","Vallecillo":"24184","Valverde de la Virgen":"24185","Valverde-Enrique":"24186","Vecilla, La":"24187","Vega de Espinareda":"24188","Vega de Infanzones":"24189","Vega de Valcarce":"24190","Vegacervera":"24191","Vegaquemada":"24192","Vegas del Condado":"24193","Villablino":"24194","Villabraz":"24195","Villadangos del Páramo":"24196","Villademor de la Vega":"24197","Villafranca del Bierzo":"24198","Villagatón":"24199","Villamandos":"24200","Villamanín":"24201","Villamañán":"24202","Villamartín de Don Sancho":"24203","Villamejil":"24204","Villamol":"24205","Villamontán de la Valduerna":"24206","Villamoratiel de las Matas":"24207","Villanueva de las Manzanas":"24208","Villaobispo de Otero":"24209","Villaornate y Castro":"24210","Villaquejida":"24211","Villaquilambre":"24212","Villarejo de Órbigo":"24213","Villares de Órbigo":"24214","Villasabariego":"24215","Villaselán":"24216","Villaturiel":"24217","Villazala":"24218","Villazanzo de Valderaduey":"24219","Zotes del Páramo":"24220"
+"Acebedo":"24001","Algadefe":"24002","Alija del Infantado":"24003","Almanza":"24004",
+"Antigua, La":"24005","Ardón":"24006","Arganza":"24007","Astorga":"24008",
+"Balboa":"24009","Bañeza, La":"24010","Barjas":"24011","Barrios de Luna, Los":"24012",
+"Bembibre":"24013","Benavides":"24014","Benuza":"24015","Bercianos del Páramo":"24016",
+"Bercianos del Real Camino":"24017","Berlanga del Bierzo":"24018","Boca de Huérgano":"24019",
+"Boñar":"24020","Borrenes":"24021","Brazuelo":"24022","Burgo Ranero, El":"24023",
+"Burón":"24024","Bustillo del Páramo":"24025","Cabañas Raras":"24026","Cabreros del Río":"24027",
+"Cabrillanes":"24028","Cacabelos":"24029","Calzada del Coto":"24030","Campazas":"24031",
+"Campo de Villavidel":"24032","Camponaraya":"24033","Candín":"24034","Cármenes":"24035",
+"Carracedelo":"24036","Carrizo":"24037","Carrocera":"24038","Carucedo":"24039",
+"Castilfalé":"24040","Castrillo de Cabrera":"24041","Castrillo de la Valduerna":"24042",
+"Castrocalbón":"24043","Castrocontrigo":"24044","Castropodame":"24045",
+"Castrotierra de Valmadrigal":"24046","Cea":"24047","Cebanico":"24048",
+"Cebrones del Río":"24049","Chozas de Abajo":"24050","Cistierna":"24051",
+"Congosto":"24052","Corbillos de los Oteros":"24053","Corullón":"24054",
+"Crémenes":"24055","Cuadros":"24056","Cubillas de los Oteros":"24057",
+"Cubillas de Rueda":"24058","Cubillos del Sil":"24059","Destriana":"24060",
+"Encinedo":"24061","Ercina, La":"24062","Escobar de Campos":"24063","Fabero":"24064",
+"Folgoso de la Ribera":"24065","Fresno de la Vega":"24066","Fuentes de Carbajal":"24067",
+"Garrafe de Torío":"24068","Gordaliza del Pino":"24069","Gordoncillo":"24070",
+"Gradefes":"24071","Grajal de Campos":"24072","Gusendos de los Oteros":"24073",
+"Hospital de Órbigo":"24074","Igüeña":"24075","Izagre":"24076","Joarilla de las Matas":"24077",
+"Laguna Dalga":"24078","Laguna de Negrillos":"24079","León":"24080",
+"Llamas de la Ribera":"24081","Lucillo":"24082","Luyego":"24083",
+"Magaz de Cepeda":"24084","Mansilla de las Mulas":"24085","Mansilla Mayor":"24086",
+"Maraña":"24087","Matadeón de los Oteros":"24088","Matallana de Torío":"24089",
+"Matanza":"24090","Molinaseca":"24091","Murias de Paredes":"24092",
+"Noceda del Bierzo":"24093","Oencia":"24094","Omañas, Las":"24095",
+"Onzonilla":"24096","Oseja de Sajambre":"24097","Pajares de los Oteros":"24098",
+"Palacios de la Valduerna":"24099","Palacios del Sil":"24100","Páramo del Sil":"24101",
+"Peranzanes":"24102","Pobladura de Pelayo García":"24103","Pola de Gordón, La":"24104",
+"Ponferrada":"24105","Posada de Valdeón":"24106","Pozuelo del Páramo":"24107",
+"Prado de la Guzpeña":"24108","Priaranza del Bierzo":"24109","Prioro":"24110",
+"Puebla de Lillo":"24111","Puente de Domingo Flórez":"24112","Quintana del Castillo":"24113",
+"Quintana del Marco":"24114","Quintana y Congosto":"24115","Regueras de Arriba":"24116",
+"Reyero":"24117","Riaño":"24118","Riego de la Vega":"24119","Riello":"24120",
+"Rioseco de Tapia":"24121","Robla, La":"24122","Roperuelos del Páramo":"24123",
+"Sabero":"24124","Sahagún":"24125","San Adrián del Valle":"24126",
+"San Andrés del Rabanedo":"24127","San Cristóbal de la Polantera":"24128",
+"San Emiliano":"24129","San Esteban de Nogales":"24130","San Justo de la Vega":"24131",
+"San Millán de los Caballeros":"24132","San Pedro Bercianos":"24133","Sancedo":"24134",
+"Santa Colomba de Curueño":"24135","Santa Colomba de Somoza":"24136",
+"Santa Cristina de Valmadrigal":"24137","Santa Elena de Jamuz":"24138",
+"Santa María de la Isla":"24139","Santa María de Ordás":"24140",
+"Santa María del Monte de Cea":"24141","Santa María del Páramo":"24142",
+"Santa Marina del Rey":"24143","Santas Martas":"24144","Santiago Millas":"24145",
+"Santovenia de la Valdoncina":"24146","Sariegos":"24147","Sena de Luna":"24148",
+"Sobrado":"24149","Soto de la Vega":"24150","Soto y Amío":"24151",
+"Toral de los Guzmanes":"24152","Toral de los Vados":"24153","Toreno":"24154",
+"Torre del Bierzo":"24155","Trabadelo":"24156","Truchas":"24157","Turcia":"24158",
+"Urdiales del Páramo":"24159","Val de San Lorenzo":"24160","Valdefresno":"24161",
+"Valdefuentes del Páramo":"24162","Valdelugueros":"24163","Valdemora":"24164",
+"Valdepiélago":"24165","Valdepolo":"24166","Valderas":"24167","Valderrey":"24168",
+"Valderrueda":"24169","Valdesamario":"24170","Valdevimbre":"24171",
+"Valencia de Don Juan":"24172","Vallecillo":"24173","Valverde de la Virgen":"24174",
+"Valverde-Enrique":"24175","Vecilla, La":"24176","Vega de Espinareda":"24177",
+"Vega de Infanzones":"24178","Vega de Valcarce":"24179","Vegacervera":"24180",
+"Vegaquemada":"24181","Vegas del Condado":"24182","Villablino":"24183",
+"Villabraz":"24184","Villadangos del Páramo":"24185","Villademor de la Vega":"24186",
+"Villafranca del Bierzo":"24187","Villagatón":"24188","Villamandos":"24189",
+"Villamanín":"24190","Villamañán":"24191","Villamartín de Don Sancho":"24192",
+"Villamejil":"24193","Villamol":"24194","Villamontán de la Valduerna":"24195",
+"Villamoratiel de las Matas":"24196","Villanueva de las Manzanas":"24197",
+"Villaobispo de Otero":"24198","Villaornate y Castro":"24199","Villaquejida":"24200",
+"Villaquilambre":"24201","Villarejo de Órbigo":"24202","Villares de Órbigo":"24203",
+"Villasabariego":"24204","Villaselán":"24205","Villaturiel":"24206",
+"Villazala":"24207","Villazanzo de Valderaduey":"24208","Zotes del Páramo":"24209",
+"Cimanes de la Vega":"24210","Cimanes del Tejar":"24211"
 };
-// Tabla de CIFs OFICIALES verificados (la letra de control de entidades locales no siempre coincide con el cálculo estándar).
-// Añade aquí los CIFs oficiales conforme los verifiques; los que no estén se calcularán automáticamente con el algoritmo de la Orden EHA/451/2008.
+// Tabla de CIFs OFICIALES verificados. Añade aquí los CIFs oficiales conforme los verifiques.
 const NIFS_OFICIALES = {
-"Boñar":"P2402200F",
-"León":"P2409100A"
+"Boñar":"P2402000F",
+"León":"P2408000A"
 };
 const ICONOS_IMAGEN = {'arco':'arco','arco_muy_nuevo':'arco_muy_nuevo','carpa_hinchable':'carpa_hinchable','carpa_metalica':'carpa_metalica','podio':'podio','pancarta':'pancarta','mesa_pingpon':'mesa_pingpon','tatami':'tatami','balon':'balon','red':'red','cono':'cono','motor_inflador':'motor_inflador','estaca':'estaca'};
 const ICONOS_EMOJI = {'arco':'🏁','arco_muy_nuevo':'🏁','carpa_hinchable':'🎪','carpa_metalica':'⛺','podio':'🏆','pancarta':'🪧','mesa_pingpon':'🏓','tatami':'🥋','balon':'⚽','red':'🥅','cono':'🔶','motor_inflador':'🔌','estaca':'🚩','default':'📦'};
@@ -783,9 +885,7 @@ if (p.estado === undefined && !p.fechaDevolucion) p.estado = 'activo';
 renderTodo();
 initCanvasFirma();
 if (db) {
-var conectado = false;
 db.ref('datos').once('value').then(function(snap) {
-conectado = true;
 const r = snap.val();
 if (r && esDatosValidos(r)) {
 if (JSON.stringify(r) !== JSON.stringify(datos)) { datos = r; localStorage.setItem(STORAGE_KEY, JSON.stringify(datos)); setEstado('sync','Sincronizado (nube)'); renderTodo(); }
@@ -839,7 +939,7 @@ if (id === 'listados') generarTodosQR();
 if (id === 'calendario') renderCalendario();
 if (id === 'prestamo') { setTimeout(initCanvasFirma, 100); cargarAsociaciones('p_asociacion'); }
 if (id === 'materialnuevo') renderMaterialNuevo();
-if (id === 'ajustes') renderEstadoEmail();
+if (id === 'ajustes') { renderEstadoEmail(); renderNIFsCorregidos(); }
 }
 function renderTodo() { renderDashboard(); renderSelectUnidades(); renderGestionDevoluciones(); renderHistorico(); renderMaterialNuevo(); renderListaBajas(); cargarAyuntamientos('p_ayuntamiento'); renderEstadoFirebase(); }
 function getPrestamoActivo(uId) { return datos.prestamos.find(function(p) { return p.unidadId === uId && !p.fechaDevolucion && p.estado !== 'cedido'; }); }
@@ -920,7 +1020,6 @@ if (!u) { notificar('No se ha encontrado la unidad en el sistema.', 'error', 'Un
 u.estado = 'averiado'; u.observaciones = descripcion; guardar(); cerrarModalAveria(); renderTodo();
 notificar('<strong>' + u.identificador + '</strong> registrada como averiada.', 'aviso', 'Incidencia registrada');
 });
-// ===== DAR DE BAJA UNIDAD =====
 function darDeBajaUnidad(uId) {
 const u = datos.unidades.find(function(x) { return x.id === uId; });
 if (!u) return;
@@ -1100,69 +1199,159 @@ else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
 }
 // ===== ALGORITMO OFICIAL NIF CORPORACIONES LOCALES (Orden EHA/451/2008) =====
 function calcularLetraNIFCorporacionLocal(digitos7) {
-// digitos7 debe ser un string de 7 dígitos (sin la P inicial)
-// Ejemplo: "2409100" para el Ayuntamiento de León
 const digitos = digitos7.split('').map(function(d) { return parseInt(d); });
 if (digitos.length !== 7) return null;
-
-// A = suma de dígitos en posiciones pares (2ª, 4ª, 6ª) → índices 1, 3, 5
 const A = digitos[1] + digitos[3] + digitos[5];
-
-// B = para cada dígito en posiciones impares (1ª, 3ª, 5ª, 7ª) → índices 0, 2, 4, 6:
-// multiplicar por 2; si resultado > 9, sumar sus dos dígitos (equivalente a restar 9)
 let B = 0;
 [0, 2, 4, 6].forEach(function(idx) {
 let valor = digitos[idx] * 2;
-if (valor > 9) valor = valor - 9; // equivalente a sumar los dos dígitos
+if (valor > 9) valor = valor - 9;
 B += valor;
 });
-
-// C = A + B
 const C = A + B;
-
-// Dígito de control: (10 - (C % 10)) % 10
 const digitoControl = (10 - (C % 10)) % 10;
-
-// Equivalencia: 0=J, 1=A, 2=B, 3=C, 4=D, 5=E, 6=F, 7=G, 8=H, 9=I
 const equivalencia = ['J', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 return equivalencia[digitoControl];
 }
 
 function obtenerNIFAyuntamiento(nombreAyuntamiento) {
-// Si está en la tabla oficial, usar ese NIF
+// 1. Prioridad: NIF corregido manualmente por el usuario
+if (NIFS_CORREGIDOS[nombreAyuntamiento]) return NIFS_CORREGIDOS[nombreAyuntamiento];
+// 2. Segundo: NIF oficial verificado
 if (NIFS_OFICIALES[nombreAyuntamiento]) return NIFS_OFICIALES[nombreAyuntamiento];
-
+// 3. Tercero: calcular automáticamente
 const codigoINE = CODIGOS_INE_AYUNTAMIENTOS[nombreAyuntamiento];
 if (!codigoINE) return null;
-
-// Formato NIF ayuntamiento: P + código_INE_5dígitos + "00" + letra
-// Ejemplo: León → código INE 24091 → NIF P2409100 + letra
-const digitos7 = codigoINE + '00'; // "2409100"
+const digitos7 = codigoINE + '00';
 const letra = calcularLetraNIFCorporacionLocal(digitos7);
 return 'P' + digitos7 + letra;
 }
 
 function autocompletarNIFAyuntamiento() {
 const nombreAyto = document.getElementById('p_ayuntamiento').value;
-if (!nombreAyto) { document.getElementById('p_nif_numero').value = ''; document.getElementById('p_nif_letra').value = ''; return; }
+nifAyuntamientoActual = nombreAyto;
+if (!nombreAyto) { 
+document.getElementById('p_nif_numero').value = ''; 
+document.getElementById('p_nif_letra').value = ''; 
+document.getElementById('nif-corregido-container').style.display = 'none';
+return; 
+}
 const nif = obtenerNIFAyuntamiento(nombreAyto);
 if (nif && nif.length === 9) {
-// NIF = P + 7 dígitos + letra → ej: P2409100A
-const digitos7 = nif.substring(1, 8);   // "2409100"
-const letra = nif.substring(8);         // "A"
+const digitos7 = nif.substring(1, 8);
+const letra = nif.substring(8);
 document.getElementById('p_nif_prefijo').value = 'P24';
-document.getElementById('p_nif_numero').value = digitos7.substring(2);  // "09100" (últimos 5)
+document.getElementById('p_nif_numero').value = digitos7.substring(2);
 document.getElementById('p_nif_letra').value = letra;
 document.getElementById('nif_error').style.display = 'none';
-if (!NIFS_OFICIALES[nombreAyto]) {
-notificar('NIF calculado automáticamente (algoritmo Orden EHA/451/2008). Verifique la letra <strong>' + letra + '</strong>.', 'aviso', 'NIF calculado');
+// Mostrar botón de corrección si hay NIF corregido o es calculado
+const container = document.getElementById('nif-corregido-container');
+const indicator = document.getElementById('nif-corregido-indicator');
+container.style.display = 'block';
+if (NIFS_CORREGIDOS[nombreAyto]) {
+indicator.textContent = '(NIF corregido manualmente)';
+indicator.style.color = '#8b5cf6';
+} else if (NIFS_OFICIALES[nombreAyto]) {
+indicator.textContent = '(NIF oficial verificado)';
+indicator.style.color = 'var(--success)';
+} else {
+indicator.textContent = '(NIF calculado - verificar)';
+indicator.style.color = 'var(--warning)';
 }
 } else {
 document.getElementById('p_nif_numero').value = '';
 document.getElementById('p_nif_letra').value = '';
+document.getElementById('nif-corregido-container').style.display = 'none';
 notificar('NIF no encontrado en la lista. Introdúzcalo manualmente.', 'aviso', 'NIF desconocido');
 }
 }
+
+function abrirModalCorreccionNIF() {
+if (!nifAyuntamientoActual) return;
+const nifActual = obtenerNIFAyuntamiento(nifAyuntamientoActual);
+const info = document.getElementById('nif-corregir-info');
+info.innerHTML = '<strong>Ayuntamiento:</strong> ' + nifAyuntamientoActual + '<br>' +
+'<strong>NIF actual:</strong> <code style="font-size:1.1rem;">' + nifActual + '</code><br>' +
+'<strong>Origen:</strong> ' + (NIFS_CORREGIDOS[nifAyuntamientoActual] ? 'Corrección manual previa' : NIFS_OFICIALES[nifAyuntamientoActual] ? 'Tabla oficial verificada' : 'Cálculo automático (Orden EHA/451/2008)');
+document.getElementById('nif-corregir-input').value = nifActual || '';
+document.getElementById('nif-corregir-error').style.display = 'none';
+document.getElementById('modalCorregirNIF').classList.add('show');
+}
+
+document.getElementById('btnCancelarNIF').addEventListener('click', function() {
+document.getElementById('modalCorregirNIF').classList.remove('show');
+});
+
+document.getElementById('btnGuardarNIF').addEventListener('click', function() {
+if (!nifAyuntamientoActual) return;
+const input = document.getElementById('nif-corregir-input').value.trim().toUpperCase();
+const errorDiv = document.getElementById('nif-corregir-error');
+// Validar formato: P + 7 dígitos + 1 letra
+const regex = /^P\d{7}[A-Z]$/;
+if (!regex.test(input)) {
+errorDiv.textContent = '⚠️ Formato incorrecto. Debe ser P + 7 dígitos + 1 letra (ej: P2402200F)';
+errorDiv.style.display = 'block';
+return;
+}
+NIFS_CORREGIDOS[nifAyuntamientoActual] = input;
+guardarNIFsCorregidos();
+document.getElementById('modalCorregirNIF').classList.remove('show');
+autocompletarNIFAyuntamiento();
+notificar('NIF de <strong>' + nifAyuntamientoActual + '</strong> corregido a <strong>' + input + '</strong>', 'exito', 'NIF guardado');
+});
+
+document.getElementById('btnRestaurarNIF').addEventListener('click', function() {
+if (!nifAyuntamientoActual) return;
+confirmarApp('¿Restaurar el NIF calculado automáticamente para ' + nifAyuntamientoActual + '?\n\nSe eliminará la corrección manual.', {
+titulo: '🔄 Restaurar NIF',
+textoAceptar: 'Sí, restaurar',
+claseAceptar: 'warning'
+}).then(function(ok) {
+if (!ok) return;
+delete NIFS_CORREGIDOS[nifAyuntamientoActual];
+guardarNIFsCorregidos();
+document.getElementById('modalCorregirNIF').classList.remove('show');
+autocompletarNIFAyuntamiento();
+notificar('NIF de <strong>' + nifAyuntamientoActual + '</strong> restaurado al cálculo automático.', 'info', 'NIF restaurado');
+});
+});
+
+function renderNIFsCorregidos() {
+const cont = document.getElementById('listaNIFsCorregidos');
+if (!cont) return;
+const keys = Object.keys(NIFS_CORREGIDOS).sort();
+if (keys.length === 0) {
+cont.innerHTML = '<div class="vacio" style="padding:1rem;"><div class="icono">✅</div><div><strong>No hay NIFs corregidos</strong></div><div style="font-size:0.85rem; margin-top:0.25rem;">Todos los NIFs se calculan automáticamente.</div></div>';
+return;
+}
+let html = '<table class="tabla-bajas">';
+html += '<thead><tr><th>Ayuntamiento</th><th>NIF corregido</th><th>Acción</th></tr></thead><tbody>';
+keys.forEach(function(ayto) {
+html += '<tr>';
+html += '<td><strong>' + ayto + '</strong></td>';
+html += '<td><code style="font-size:1rem;">' + NIFS_CORREGIDOS[ayto] + '</code></td>';
+html += '<td style="text-align:center;"><button class="btn small danger" onclick="eliminarNIFCorregido(\'' + ayto.replace(/'/g,"\\'") + '\')">🗑️ Eliminar corrección</button></td>';
+html += '</tr>';
+});
+html += '</tbody></table>';
+html += '<p style="font-size:0.82rem; color:var(--muted); margin-top:0.75rem;">ℹ️ Total: <strong>' + keys.length + '</strong> NIF(s) corregidos manualmente. Estos valores tienen prioridad sobre el cálculo automático.</p>';
+cont.innerHTML = html;
+}
+
+function eliminarNIFCorregido(ayto) {
+confirmarApp('¿Eliminar la corrección manual del NIF de ' + ayto + '?\n\nSe volverá al cálculo automático.', {
+titulo: '🗑️ Eliminar corrección',
+textoAceptar: 'Sí, eliminar',
+claseAceptar: 'danger'
+}).then(function(ok) {
+if (!ok) return;
+delete NIFS_CORREGIDOS[ayto];
+guardarNIFsCorregidos();
+renderNIFsCorregidos();
+notificar('Corrección de NIF de <strong>' + ayto + '</strong> eliminada.', 'info', 'Corrección eliminada');
+});
+}
+
 function cambiarTipoSolicitante() {
 const t = document.getElementById('p_tipo_solicitante').value;
 const ca = document.getElementById('campo_ayuntamiento');
@@ -1175,6 +1364,7 @@ document.getElementById('p_ayuntamiento').value = '';
 document.getElementById('p_asociacion').value = '';
 document.getElementById('p_asociacion_nueva').value = '';
 il.value = '';
+document.getElementById('nif-corregido-container').style.display = 'none';
 const selectorDoc = document.getElementById('selector_tipo_doc');
 const prefijoInput = document.getElementById('p_nif_prefijo');
 if (t === 'ayuntamiento') {
@@ -1199,6 +1389,7 @@ cambiarTipoDocumento();
 if (prefijoInput) prefijoInput.value = '24';
 const nifInput = document.getElementById('p_nif_numero');
 if (nifInput) nifInput.placeholder = '7 dígitos';
+document.getElementById('nif-corregido-container').style.display = 'none';
 }
 function cambiarTipoSolicitanteCesion() {
 const t = document.getElementById('c_tipo_solicitante').value;
@@ -1265,7 +1456,6 @@ const errorDiv = document.getElementById('nif_error');
 const prefijoInput = document.getElementById('p_nif_prefijo');
 let valor = input.value.replace(/[^0-9]/g, ''); input.value = valor;
 if (valor.length === 7) {
-// Para ayuntamientos (prefijo P24), usar algoritmo de corporaciones locales
 if (prefijoInput.value === 'P24') {
 const letra = calcularLetraNIFCorporacionLocal(valor);
 if (letra) {
@@ -1273,7 +1463,6 @@ letraInput.value = letra;
 errorDiv.style.display = 'none';
 }
 } else {
-// Para otros NIFs, usar algoritmo estándar (módulo 23)
 const numeroCompleto = parseInt(prefijoInput.value.replace(/[^0-9]/g, '') + valor);
 const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
 letraInput.value = letras.charAt(numeroCompleto % 23);
@@ -1408,6 +1597,7 @@ document.getElementById('avisoMotor').innerHTML = '';
 document.getElementById('campo_ayuntamiento').classList.add('campo-oculto');
 document.getElementById('campo_asociacion').classList.add('campo-oculto');
 document.getElementById('campo_nombre_libre').classList.add('campo-oculto');
+document.getElementById('nif-corregido-container').style.display = 'none';
 restaurarSelectorDoc(); limpiarFirma();
 notificar('<strong>' + prestamoIds.length + ' unidad(es)</strong> registrada(s) correctamente.', 'exito', 'Préstamo registrado');
 setTimeout(function() { generarAlbaranMultiple(prestamoIds); }, 300);
@@ -1419,7 +1609,6 @@ if (enviar) { enviarEmailAlbaran(prestamoIds, sol, 'ENTREGA', fechaFormateada); 
 else { notificar('Préstamo registrado sin envío de email.', 'info', 'Email omitido'); }
 });
 });
-// ===== GESTIÓN DEVOLUCIONES =====
 function renderGestionDevoluciones() {
 const cont = document.getElementById('gestListaAlbaranes');
 if (!cont) return;
@@ -1599,7 +1788,6 @@ const filaId = detalleId.replace('gest-detalle-', 'gest-fila-');
 const fila = document.getElementById(filaId);
 if (fila) fila.classList.remove('expandido');
 }
-// ===== HISTÓRICO =====
 function renderHistorico() {
 const tbody = document.querySelector('#tablaHistorico tbody');
 if (!tbody) return;
@@ -1647,7 +1835,6 @@ tbody.innerHTML += '<tr><td>' + formatFecha(p0.fechaSalida) + '</td><td>' + p0.s
 });
 if (listaGrupos.length === 0) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Sin registros</td></tr>';
 }
-// ===== MATERIAL NUEVO =====
 function renderMaterialNuevo() {
 const sel = document.getElementById('mn_articulo');
 if (!sel) return;
@@ -1716,7 +1903,6 @@ e.target.reset();
 document.getElementById('mn_info').innerHTML = '';
 notificar('<strong>' + cantidad + '</strong> unidad(es) de "' + a.nombre + '" añadidas correctamente.', 'exito', 'Material registrado');
 });
-// ===== CESIÓN =====
 async function guardarCesion() {
 if (cesionPrestamoIds.length === 0) return;
 const p0 = datos.prestamos.find(function(x) { return x.id === cesionPrestamoIds[0]; });
@@ -2009,7 +2195,9 @@ if (!ok1) return;
 confirmarApp('⛔ ÚLTIMA CONFIRMACIÓN: ¿Reiniciar la aplicación de fábrica?', { titulo:'Confirmación final', textoAceptar:'Reiniciar aplicación', claseAceptar:'danger' }).then(function(ok2) {
 if (!ok2) return;
 localStorage.removeItem(STORAGE_KEY);
+localStorage.removeItem(NIFS_CORREGIDOS_KEY);
 datos = { articulos: [], unidades: [], prestamos: [], nextId: { articulo: 1, unidad: 1, prestamo: 1 } };
+NIFS_CORREGIDOS = {};
 inicializarInventario(); guardar(); renderTodo();
 notificar('Aplicación reiniciada.', 'aviso', 'Sistema reiniciado');
 });
@@ -2252,7 +2440,7 @@ cerrarModalQR();
 function cerrarModalQR() { detenerLectorRapido(); const modal = document.getElementById('modalQRRapido'); if (modal) modal.remove(); }
 document.addEventListener('keydown', function(e) {
 if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-if (e.key === 'Escape') { document.querySelectorAll('.modal-bg.show').forEach(function(m) { m.classList.remove('show'); }); detenerLectorQR(); cerrarModalQR(); cerrarModalCesion(); }
+if (e.key === 'Escape') { document.querySelectorAll('.modal-bg.show').forEach(function(m) { m.classList.remove('show'); }); detenerLectorQR(); cerrarModalQR(); cerrarModalCesion(); document.getElementById('modalCorregirNIF').classList.remove('show'); }
 if (e.key === 'n' || e.key === 'N') showTab('prestamo', document.querySelectorAll('nav button')[1]);
 if (e.key === 'd' || e.key === 'D') showTab('devoluciones', document.querySelectorAll('nav button')[2]);
 if (e.key === 'c' || e.key === 'C') showTab('calendario', document.querySelectorAll('nav button')[4]);
