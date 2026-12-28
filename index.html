@@ -38,6 +38,7 @@ main { padding:1rem; max-width:1200px; margin:0 auto; }
 .grupo-btn.estado-almacen { border-left:5px solid var(--success); }
 .grupo-btn.estado-parcial { border-left:5px solid var(--warning); }
 .grupo-btn.estado-averiado { border-left:5px solid var(--danger); }
+.grupo-btn.estado-baja { border-left:5px solid #9ca3af; }
 .grupo-contenido { display:none; background:#fff; border-top:1px solid var(--border); padding:.5rem; }
 .grupo-contenido.abierto { display:block; }
 .unidad-row { display:flex; justify-content:space-between; align-items:center; padding:.5rem .75rem; border-radius:6px; margin-bottom:.35rem; font-size:.88rem; gap:.5rem; flex-wrap:wrap; }
@@ -45,7 +46,9 @@ main { padding:1rem; max-width:1200px; margin:0 auto; }
 .unidad-row.almacen { background:#f0fdf4; }
 .unidad-row.prestado { background:#fffbeb; }
 .unidad-row.avariado { background:#fef2f2; }
+.unidad-row.baja { background:#f3f4f6; opacity:0.75; }
 .unidad-row .meta { font-size:.78rem; color:var(--muted); margin-top:2px; }
+.unidad-row.baja .meta { text-decoration:line-through; color:var(--danger); }
 .contador { font-size:.8rem; color:var(--muted); font-weight:400; margin-left:.5rem; }
 label { display:block; font-size:.85rem; margin-bottom:.25rem; color:var(--text); font-weight:500; }
 input,select,textarea { width:100%; padding:.55rem; border:1px solid var(--border); border-radius:6px; font-size:.9rem; margin-bottom:.75rem; font-family:inherit; }
@@ -80,6 +83,7 @@ th { background:#f9fafb; font-weight:600; }
 .badge.danio { background:#f8d7da; color:var(--danger); }
 .badge.vencido { background:#f8d7da; color:var(--danger); font-weight:700; animation:parp 1.5s infinite; }
 .badge.cedido { background:#ede9fe; color:#6d28d9; }
+.badge.baja { background:#e5e7eb; color:#6b7280; }
 .modal-bg { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.5); z-index:100; align-items:center; justify-content:center; padding:1rem; }
 .modal-bg.show { display:flex; }
 .modal { background:#fff; border-radius:8px; padding:1.25rem; max-width:600px; width:100%; max-height:90vh; overflow-y:auto; }
@@ -110,6 +114,7 @@ th { background:#f9fafb; font-weight:600; }
 .inv-tabla .stat.ok { background:#d4edda; color:var(--success); }
 .inv-tabla .stat.prest { background:#fff3cd; color:#856404; }
 .inv-tabla .stat.av { background:#f8d7da; color:var(--danger); }
+.inv-tabla .stat.baja { background:#e5e7eb; color:#6b7280; }
 .inv-tabla .stat.total { background:#e0e7ff; color:var(--primary-dark); }
 .inv-tabla .acciones-celda { display:flex; gap:.3rem; flex-wrap:nowrap; justify-content:center; }
 .icono-articulo { display:inline-block; width:28px; height:28px; vertical-align:middle; margin-right:6px; object-fit:contain; border-radius:4px; cursor:pointer; transition:transform .15s ease; }
@@ -158,9 +163,11 @@ th { background:#f9fafb; font-weight:600; }
 .calendario td.dia-prestado { background:#fff3cd; cursor:pointer; }
 .calendario td.dia-averiado { background:#f8d7da; }
 .calendario td.dia-cedido { background:#ede9fe; }
+.calendario td.dia-baja { background:#e5e7eb; }
 .calendario td.dia-vacio { background:#fff; }
 .calendario .fila-articulo { font-weight:600; text-align:left; min-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
 .calendario .fila-articulo.motor { background:#fef3c7; }
+.calendario .fila-articulo.baja { background:#f3f4f6; opacity:0.6; }
 .calendario-leyenda { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; font-size:.85rem; }
 .calendario-leyenda span { display:flex; align-items:center; gap:.4rem; }
 .calendario-leyenda .box { width:16px; height:16px; border-radius:3px; border:1px solid var(--border); }
@@ -248,6 +255,10 @@ th { background:#f9fafb; font-weight:600; }
 .seccion-listados { margin-bottom:1.5rem; }
 .seccion-listados h3 { color:var(--primary-dark); font-size:1rem; margin-bottom:.75rem; padding-bottom:.5rem; border-bottom:1px solid var(--border); }
 .aviso-motor { background:#fef3c7; border:1px solid #fbbf24; border-radius:6px; padding:0.5rem 0.75rem; margin-top:0.5rem; font-size:0.82rem; color:#92400e; }
+.baja-motivo { font-size:0.78rem; color:var(--danger); font-style:italic; margin-top:2px; }
+.tabla-bajas { width:100%; border-collapse:collapse; font-size:0.88rem; }
+.tabla-bajas th { background:#f3f4f6; padding:0.5rem; text-align:left; border-bottom:2px solid var(--border); }
+.tabla-bajas td { padding:0.5rem; border-bottom:1px solid var(--border); }
 </style>
 </head>
 <body>
@@ -503,16 +514,22 @@ th { background:#f9fafb; font-weight:600; }
 <h2>📋 Artículos existentes</h2>
 <div id="listaArticulosMN" style="font-size:0.9rem;"></div>
 </div>
+<div class="card">
+<h2>⬇️ Unidades dadas de baja</h2>
+<p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Unidades retiradas del almacén por avería u otros motivos. Su histórico de préstamos se conserva.</p>
+<div id="listaBajas"></div>
+</div>
 </div>
 <div id="calendario" class="tab">
 <div class="card">
 <h2>📅 Calendario de préstamos (por unidad)</h2>
-<p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Cada fila es una unidad individual. Los motores infladores vinculados a arcos nuevos aparecen resaltados.</p>
+<p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Cada fila es una unidad individual. Las unidades dadas de baja aparecen en gris.</p>
 <div class="calendario-leyenda">
 <span><div class="box" style="background:#d4edda;"></div> En almacén</span>
 <span><div class="box" style="background:#fff3cd;"></div> Prestado</span>
 <span><div class="box" style="background:#f8d7da;"></div> Averiado</span>
 <span><div class="box" style="background:#ede9fe;"></div> Cedido</span>
+<span><div class="box" style="background:#e5e7eb;"></div> De baja</span>
 <span><div class="box" style="background:#f3f4f6;"></div> Fin de semana</span>
 </div>
 <div class="calendario-nav">
@@ -557,6 +574,7 @@ th { background:#f9fafb; font-weight:600; }
 <div class="listado-opcion" onclick="seleccionarListado('prestado',this)"><div class="op-icono">👤</div><div class="op-titulo">Material prestado</div><div class="op-desc">Lo que está fuera del almacén</div></div>
 <div class="listado-opcion" onclick="seleccionarListado('averiado',this)"><div class="op-icono">🔧</div><div class="op-titulo">Material averiado</div><div class="op-desc">Unidades con incidencias</div></div>
 <div class="listado-opcion" onclick="seleccionarListado('almacen',this)"><div class="op-icono">📍</div><div class="op-titulo">Material en almacén</div><div class="op-desc">Unidades disponibles</div></div>
+<div class="listado-opcion" onclick="seleccionarListado('bajas',this)"><div class="op-icono">⬇️</div><div class="op-titulo">Unidades dadas de baja</div><div class="op-desc">Fuera de servicio con motivo</div></div>
 <div class="listado-opcion" onclick="seleccionarListado('cesiones',this)"><div class="op-icono">🔄</div><div class="op-titulo">Cesiones realizadas</div><div class="op-desc">Historial de traspasos</div></div>
 </div>
 <div id="listadoConfig" class="listado-config campo-oculto">
@@ -586,7 +604,7 @@ th { background:#f9fafb; font-weight:600; }
 <p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León.</p>
 <div class="tip">💡 La aplicación guarda automáticamente los datos en su navegador. Si usa varios dispositivos, active la sincronización en ⚙️ Ajustes.</div>
 <h3>1️⃣ Dashboard (📊)</h3>
-<p>Muestra el estado de todo el material: 🟢 disponible, 🟡 prestado, 🔴 averiado. Pulse sobre un artículo para ver sus unidades.</p>
+<p>Muestra el estado de todo el material: 🟢 disponible, 🟡 prestado, 🔴 averiado, ⚫ de baja. Pulse sobre un artículo para ver sus unidades. Use el botón ⬇️ para dar de baja una unidad.</p>
 <h3>2️⃣ Registrar préstamo (➕)</h3>
 <div class="paso"><strong>Pasos:</strong>
 <ol>
@@ -607,12 +625,22 @@ th { background:#f9fafb; font-weight:600; }
 <li><strong>Crear nuevo tipo:</strong> para materiales que no existen (ej: "Balones de baloncesto").</li>
 <li><strong>Añadir unidades:</strong> para comprar más unidades de un tipo existente.</li>
 <li><strong>Lista de artículos:</strong> ve todos los tipos con sus unidades actuales.</li>
+<li><strong>Unidades dadas de baja:</strong> consulta y reactiva unidades retiradas del servicio.</li>
 </ul>
-<h3>5️⃣ Calendario (📅)</h3>
-<p>Vista mensual con <strong>cada unidad individual</strong> como fila. 🟢 almacén, 🟡 prestado, 🔴 averiado, 🟣 cedido. Los motores vinculados aparecen resaltados.</p>
-<h3>6️⃣ Listados (📄)</h3>
-<p>Incluye: histórico de préstamos, 9 informes imprimibles, generación de códigos QR y escáner de QR.</p>
-<h3>7️⃣ Ajustes (⚙️)</h3>
+<h3>5️⃣ Dar de baja una unidad (⬇️)</h3>
+<p>Cuando una unidad se estropea sin arreglo o se pierde:</p>
+<ol>
+<li>Ve al <strong>Dashboard</strong> y despliega el artículo.</li>
+<li>Pulsa el botón <strong>⬇️</strong> junto a la unidad.</li>
+<li>Indica el <strong>motivo</strong> de la baja (obligatorio).</li>
+<li>La unidad queda fuera de servicio pero <strong>su histórico de préstamos se conserva</strong>.</li>
+<li>Si te equivocas, puedes <strong>reactivarla</strong> desde la sección "Unidades dadas de baja" en la pestaña Material.</li>
+</ol>
+<h3>6️⃣ Calendario (📅)</h3>
+<p>Vista mensual con <strong>cada unidad individual</strong> como fila. 🟢 almacén, 🟡 prestado, 🔴 averiado, 🟣 cedido, ⚫ de baja. Los motores vinculados aparecen resaltados.</p>
+<h3>7️⃣ Listados (📄)</h3>
+<p>Incluye: histórico de préstamos, 10 informes imprimibles (incluido bajas), generación de códigos QR y escáner de QR.</p>
+<h3>8️⃣ Ajustes (⚙️)</h3>
 <p>Sincronización, prueba de email, copias de seguridad y borrado de datos.</p>
 <div class="aviso">⚠️ Las acciones de borrado no se pueden deshacer. Haga copia de seguridad antes.</div>
 <h3>🔑 Atajos de teclado</h3>
@@ -809,7 +837,7 @@ if (id === 'prestamo') { setTimeout(initCanvasFirma, 100); cargarAsociaciones('p
 if (id === 'materialnuevo') renderMaterialNuevo();
 if (id === 'ajustes') renderEstadoEmail();
 }
-function renderTodo() { renderDashboard(); renderSelectUnidades(); renderGestionDevoluciones(); renderHistorico(); renderMaterialNuevo(); cargarAyuntamientos('p_ayuntamiento'); renderEstadoFirebase(); }
+function renderTodo() { renderDashboard(); renderSelectUnidades(); renderGestionDevoluciones(); renderHistorico(); renderMaterialNuevo(); renderListaBajas(); cargarAyuntamientos('p_ayuntamiento'); renderEstadoFirebase(); }
 function getPrestamoActivo(uId) { return datos.prestamos.find(function(p) { return p.unidadId === uId && !p.fechaDevolucion && p.estado !== 'cedido'; }); }
 function toggleGrupo(id, btn) { const c = document.getElementById(id); const a = c.classList.toggle('abierto'); btn.classList.toggle('abierto', a); }
 function renderDashboard() {
@@ -823,24 +851,36 @@ if (unidades.length === 0) return;
 const disp = unidades.filter(function(u) { return u.estado === 'almacen'; }).length;
 const prest = unidades.filter(function(u) { return u.estado === 'prestado'; }).length;
 const av = unidades.filter(function(u) { return u.estado === 'averiado'; }).length;
+const bj = unidades.filter(function(u) { return u.estado === 'baja'; }).length;
 let ec = 'estado-almacen';
-if (av > 0) ec = 'estado-averiado'; else if (prest > 0) ec = 'estado-parcial';
+if (bj > 0 && disp === 0 && prest === 0 && av === 0) ec = 'estado-baja';
+else if (av > 0) ec = 'estado-averiado'; else if (prest > 0) ec = 'estado-parcial';
 const idG = 'grupo-' + a.id;
 let htmlU = '';
 unidades.forEach(function(u) {
 const pr = getPrestamoActivo(u.id);
-let meta = '📍 En almacén', badge = '<span class="badge ok">DISPONIBLE</span> <button class="btn small warning" onclick="event.stopPropagation(); abrirModalAveria(' + u.id + ')" title="Marcar como averiada">⚠️ Averiada</button>';
-if (u.estado === 'prestado' && pr) {
+let meta, badge;
+if (u.estado === 'baja') {
+const motivo = (u.observaciones || '').match(/BAJA:\s*(.*)/i);
+meta = '⬇️ BAJA' + (motivo ? ': ' + motivo[1].substring(0, 60) : '');
+badge = '<span class="badge baja">FUERA DE SERVICIO</span> <button class="btn small success" onclick="event.stopPropagation(); reactivarUnidad(' + u.id + ')" title="Reactivar">🔄</button>';
+} else if (u.estado === 'prestado' && pr) {
 const vencido = pr.fechaPrevista && new Date() > new Date(pr.fechaPrevista);
 meta = '👤 ' + pr.solicitante + ' · 📅 ' + formatFecha(pr.fechaSalida);
 badge = vencido ? '<span class="badge vencido">VENCIDO</span>' : '<span class="badge prestado">PRESTADO</span>';
 } else if (u.estado === 'averiado') {
 meta = '🔧 ' + (u.observaciones || 'Con incidencias');
-badge = '<span class="badge danio">AVERIADA</span> <button class="btn small success" onclick="event.stopPropagation(); marcarReparada(' + u.id + ')" title="Marcar como reparada">🔧 Reparada</button>';
+badge = '<span class="badge danio">AVERIADA</span> <button class="btn small success" onclick="event.stopPropagation(); marcarReparada(' + u.id + ')" title="Marcar como reparada">🔧</button> <button class="btn small danger" onclick="event.stopPropagation(); darDeBajaUnidad(' + u.id + ')" title="Dar de baja">⬇️</button>';
+} else if (u.estado === 'almacen') {
+meta = '📍 En almacén';
+badge = '<span class="badge ok">DISPONIBLE</span> <button class="btn small warning" onclick="event.stopPropagation(); abrirModalAveria(' + u.id + ')" title="Marcar como averiada">⚠️</button> <button class="btn small danger" onclick="event.stopPropagation(); darDeBajaUnidad(' + u.id + ')" title="Dar de baja">⬇️</button>';
+} else {
+meta = '❓ Estado desconocido';
+badge = '<span class="badge">' + u.estado + '</span>';
 }
 htmlU += '<div class="unidad-row ' + u.estado + '"><div><strong>' + u.identificador + '</strong><div class="meta">' + meta + '</div></div>' + badge + '</div>';
 });
-const contadorTexto = prest > 0 || av > 0 ? ' · <span style="color:var(--warning);">' + prest + ' prest.</span>' + (av > 0 ? '<span style="color:var(--danger);"> · ' + av + ' av.</span>' : '') : '';
+const contadorTexto = prest > 0 || av > 0 || bj > 0 ? ' · <span style="color:var(--warning);">' + prest + ' prest.</span>' + (av > 0 ? '<span style="color:var(--danger);"> · ' + av + ' av.</span>' : '') + (bj > 0 ? '<span style="color:#6b7280;"> · ' + bj + ' baja</span>' : '') : '';
 grid.innerHTML += '<div class="grupo-articulo"><button class="grupo-btn ' + ec + '" onclick="toggleGrupo(\'' + idG + '\', this)"><span>' + getIconoHTML(a.tipo) + ' ' + a.nombre + ' <span class="contador">(' + disp + ' disp.' + contadorTexto + ')</span></span><span class="flecha">▼</span></button><div class="grupo-contenido" id="' + idG + '">' + htmlU + '</div></div>';
 });
 }
@@ -876,6 +916,86 @@ if (!u) { notificar('No se ha encontrado la unidad en el sistema.', 'error', 'Un
 u.estado = 'averiado'; u.observaciones = descripcion; guardar(); cerrarModalAveria(); renderTodo();
 notificar('<strong>' + u.identificador + '</strong> registrada como averiada.', 'aviso', 'Incidencia registrada');
 });
+// ===== DAR DE BAJA UNIDAD =====
+function darDeBajaUnidad(uId) {
+const u = datos.unidades.find(function(x) { return x.id === uId; });
+if (!u) return;
+if (u.estado === 'prestado') { notificar('No se puede dar de baja una unidad que está prestada. Devuélvala primero.', 'aviso', 'Unidad prestada'); return; }
+const a = datos.articulos.find(function(x) { return x.id === u.articuloId; });
+const modal = document.createElement('div');
+modal.className = 'modal-bg show';
+modal.id = 'modalBajaUnidad';
+modal.innerHTML = '<div class="modal" style="max-width:500px;">' +
+'<h3>⬇️ Dar de baja unidad</h3>' +
+'<div style="background:#fef2f2; padding:0.75rem; border-radius:6px; margin-bottom:1rem; border-left:4px solid var(--danger);">' +
+'<strong>Unidad:</strong> ' + u.identificador + '<br>' +
+'<strong>Artículo:</strong> ' + (a ? a.nombre : '?') + '<br>' +
+'<strong>Estado actual:</strong> ' + (u.estado === 'almacen' ? '📍 En almacén' : u.estado === 'averiado' ? '🔧 Averiado' : u.estado) +
+'</div>' +
+'<label>Motivo de la baja *</label>' +
+'<textarea id="baja_motivo" placeholder="Ej: Lona rasgada irreparable, varilla doblada, pérdida durante transporte, robo, etc." style="min-height:80px;"></textarea>' +
+'<div style="display:flex; gap:0.5rem; margin-top:1rem;">' +
+'<button class="btn danger" id="btnConfirmarBaja" style="flex:1;">⬇️ Confirmar baja</button>' +
+'<button class="btn secondary" id="btnCancelarBaja" style="flex:1;">Cancelar</button>' +
+'</div></div>';
+document.body.appendChild(modal);
+document.getElementById('btnCancelarBaja').addEventListener('click', function() { modal.remove(); });
+document.getElementById('btnConfirmarBaja').addEventListener('click', function() {
+const motivo = document.getElementById('baja_motivo').value.trim();
+if (!motivo) { alert('Debe indicar un motivo para dar de baja la unidad.'); return; }
+u.estado = 'baja';
+u.observaciones = (u.observaciones ? u.observaciones + ' | ' : '') + 'BAJA: ' + motivo;
+u.fechaBaja = new Date().toISOString();
+guardar();
+modal.remove();
+renderTodo();
+notificar('<strong>' + u.identificador + '</strong> dada de baja del almacén.', 'aviso', 'Baja registrada');
+});
+}
+function reactivarUnidad(uId) {
+const u = datos.unidades.find(function(x) { return x.id === uId; });
+if (!u || u.estado !== 'baja') return;
+confirmarApp('¿Quiere reactivar "' + u.identificador + '" y devolverla al almacén?', {
+titulo: '🔄 Reactivar unidad',
+textoAceptar: 'Sí, reactivar',
+claseAceptar: 'success'
+}).then(function(ok) {
+if (!ok) return;
+u.estado = 'almacen';
+u.observaciones = (u.observaciones || '').replace(/BAJA:\s*[^|]*/i, '').replace(/\|\s*$/,'').trim();
+delete u.fechaBaja;
+guardar();
+renderTodo();
+notificar('<strong>' + u.identificador + '</strong> reactivada y devuelta al almacén.', 'exito', 'Unidad reactivada');
+});
+}
+function renderListaBajas() {
+const cont = document.getElementById('listaBajas');
+if (!cont) return;
+const bajas = datos.unidades.filter(function(u) { return u.estado === 'baja'; });
+if (bajas.length === 0) {
+cont.innerHTML = '<div class="vacio" style="padding:1rem;"><div class="icono">✅</div><div><strong>No hay unidades dadas de baja</strong></div><div style="font-size:0.85rem; margin-top:0.25rem;">Todas las unidades están en servicio.</div></div>';
+return;
+}
+let html = '<table class="tabla-bajas">';
+html += '<thead><tr><th>Unidad</th><th>Artículo</th><th>Motivo</th><th>Fecha baja</th><th>Acción</th></tr></thead><tbody>';
+bajas.forEach(function(u) {
+const a = datos.articulos.find(function(x) { return x.id === u.articuloId; });
+const motivo = (u.observaciones || '').match(/BAJA:\s*(.*)/i);
+const motivoTexto = motivo ? motivo[1].trim() : 'Sin motivo registrado';
+const fechaBaja = u.fechaBaja ? formatFecha(u.fechaBaja) : '-';
+html += '<tr>';
+html += '<td><strong>' + u.identificador + '</strong></td>';
+html += '<td>' + (a ? a.nombre : '?') + '</td>';
+html += '<td style="font-size:0.82rem; color:var(--danger);">' + motivoTexto + '</td>';
+html += '<td style="font-size:0.82rem;">' + fechaBaja + '</td>';
+html += '<td style="text-align:center;"><button class="btn small success" onclick="reactivarUnidad(' + u.id + ')">🔄 Reactivar</button></td>';
+html += '</tr>';
+});
+html += '</tbody></table>';
+html += '<p style="font-size:0.82rem; color:var(--muted); margin-top:0.75rem;">ℹ️ Total: <strong>' + bajas.length + '</strong> unidad(es) fuera de servicio. Su histórico de préstamos se conserva.</p>';
+cont.innerHTML = html;
+}
 function renderSelectUnidades() {
 const sel = document.getElementById('p_unidad');
 if (!sel) return;
@@ -912,7 +1032,7 @@ if (motor.estado === 'almacen' && !unidadesPrestamo.find(function(x) { return x.
 unidadesPrestamo.push(motor);
 if (avisoMotor) avisoMotor.innerHTML = '<div class="aviso-motor">🔌 Se ha añadido automáticamente el <strong>' + motor.identificador + '</strong> vinculado a este arco nuevo.</div>';
 } else if (motor.estado !== 'almacen') {
-if (avisoMotor) avisoMotor.innerHTML = '<div class="aviso-motor">⚠️ El motor vinculado <strong>' + motor.identificador + '</strong> no está disponible (' + (motor.estado === 'prestado' ? 'ya prestado' : 'averiado') + ').</div>';
+if (avisoMotor) avisoMotor.innerHTML = '<div class="aviso-motor">⚠️ El motor vinculado <strong>' + motor.identificador + '</strong> no está disponible (' + (motor.estado === 'prestado' ? 'ya prestado' : motor.estado === 'baja' ? 'dado de baja' : 'averiado') + ').</div>';
 }
 } else {
 if (avisoMotor) avisoMotor.innerHTML = '';
@@ -1486,11 +1606,20 @@ datos.articulos.forEach(function(a) { if (a.activo) sel.innerHTML += '<option va
 if (va) sel.value = va;
 const lista = document.getElementById('listaArticulosMN');
 if (lista) {
-let html = '<table style="width:100%;"><thead><tr><th>Artículo</th><th>Tipo</th><th>Unidades actuales</th><th>Descripción</th></tr></thead><tbody>';
+let html = '<table style="width:100%;"><thead><tr><th>Artículo</th><th>Tipo</th><th>En almacén</th><th>Prestadas</th><th>Averiadas</th><th>De baja</th><th>Total</th></tr></thead><tbody>';
 datos.articulos.forEach(function(a) {
 if (!a.activo) return;
-const total = datos.unidades.filter(function(u) { return u.articuloId === a.id; }).length;
-html += '<tr><td>' + getIconoHTML(a.tipo) + ' ' + a.nombre + '</td><td>' + (a.tipo||'-') + '</td><td style="text-align:center;"><strong>' + total + '</strong></td><td>' + (a.descripcion||'-') + '</td></tr>';
+const un = datos.unidades.filter(function(u) { return u.articuloId === a.id; });
+const d = un.filter(function(u) { return u.estado==='almacen'; }).length;
+const pr = un.filter(function(u) { return u.estado==='prestado'; }).length;
+const av = un.filter(function(u) { return u.estado==='averiado'; }).length;
+const bj = un.filter(function(u) { return u.estado==='baja'; }).length;
+html += '<tr><td>' + getIconoHTML(a.tipo) + ' ' + a.nombre + '</td><td>' + (a.tipo||'-') + '</td>';
+html += '<td style="text-align:center;color:green;"><strong>'+d+'</strong></td>';
+html += '<td style="text-align:center;color:orange;"><strong>'+pr+'</strong></td>';
+html += '<td style="text-align:center;color:red;"><strong>'+av+'</strong></td>';
+html += '<td style="text-align:center;color:#6b7280;"><strong>'+bj+'</strong></td>';
+html += '<td style="text-align:center;"><strong>'+un.length+'</strong></td></tr>';
 });
 html += '</tbody></table>';
 lista.innerHTML = html;
@@ -1502,7 +1631,8 @@ const info = document.getElementById('mn_info');
 const a = datos.articulos.find(function(x) { return x.id === parseInt(sel.value); });
 if (!a) { info.innerHTML = ''; return; }
 const total = datos.unidades.filter(function(u) { return u.articuloId === a.id; }).length;
-info.innerHTML = '<strong>' + getIconoHTML(a.tipo) + ' ' + a.nombre + '</strong><br>Tipo: <code>' + (a.tipo||'-') + '</code> · Actualmente tiene <strong>' + total + '</strong> unidad(es).';
+const disp = datos.unidades.filter(function(u) { return u.articuloId === a.id && u.estado === 'almacen'; }).length;
+info.innerHTML = '<strong>' + getIconoHTML(a.tipo) + ' ' + a.nombre + '</strong><br>Tipo: <code>' + (a.tipo||'-') + '</code> · Total: <strong>' + total + '</strong> unidad(es) · Disponibles: <strong>' + disp + '</strong>';
 }
 function toggleFormAlta() { const c = document.getElementById('formAltaContainer'), b = document.getElementById('btnToggleAlta'); c.classList.toggle('campo-oculto'); b.textContent = c.classList.contains('campo-oculto') ? '➕ Crear nuevo tipo de artículo' : '➖ Ocultar formulario'; }
 document.getElementById('formArticulo').addEventListener('submit', function(e) {
@@ -1842,7 +1972,7 @@ document.addEventListener('mouseover', function(e) { const i = e.target.closest(
 document.addEventListener('mouseout', function(e) { const i = e.target.closest('.icono-articulo'); if (i) p.style.display = 'none'; });
 document.addEventListener('mousemove', function(e) { if (p.style.display === 'block') { let x = e.clientX + 15, y = e.clientY + 15; if (x + 180 > window.innerWidth) x = e.clientX - 195; if (y + 180 > window.innerHeight) y = e.clientY - 195; p.style.left = x + 'px'; p.style.top = y + 'px'; } });
 })();
-function seleccionarListado(tipo, el) { listadoSeleccionado = tipo; document.querySelectorAll('.listado-opcion').forEach(function(e) { e.classList.remove('seleccionada'); }); el.classList.add('seleccionada'); const c = document.getElementById('listadoConfig'), ch = document.getElementById('configHistorico'); c.classList.remove('campo-oculto'); ch.classList.toggle('campo-oculto', tipo !== 'historico'); }
+function seleccionarListado(tipo, el) { listadoSeleccionado = tipo; document.querySelectorAll('.listado-opcion').forEach(function(e) { e.classList.remove('seleccionada'); }); el.classList.add('seleccionada'); const c = document.getElementById('listadoConfig'), ch = document.getElementById('configHistorico'); c.classList.remove('campo-oculto'); ch.classList.toggle('campo-oculto', tipo !== 'historico' && tipo !== 'cesiones' && tipo !== 'bajas'); }
 function generarListado() {
 if (!listadoSeleccionado) { notificar('Seleccione un tipo de listado.', 'aviso', 'Selección requerida'); return; }
 let contenido = '', titulo = '';
@@ -1854,8 +1984,31 @@ else if (listadoSeleccionado === 'historico') { titulo = 'Histórico por fechas'
 else if (listadoSeleccionado === 'prestado') { titulo = 'Material actualmente prestado'; contenido = genListadoPrestado(); }
 else if (listadoSeleccionado === 'averiado') { titulo = 'Material averiado'; contenido = genListadoAveriado(); }
 else if (listadoSeleccionado === 'almacen') { titulo = 'Material en almacén'; contenido = genListadoAlmacen(); }
+else if (listadoSeleccionado === 'bajas') { titulo = 'UNIDADES DADAS DE BAJA'; contenido = genListadoBajas(); }
 else if (listadoSeleccionado === 'cesiones') { titulo = 'HISTORIAL DE CESIONES'; contenido = genListadoCesiones(); }
 abrirVentanaListado(titulo, contenido);
+}
+function genListadoBajas() {
+const bajas = datos.unidades.filter(function(u) { return u.estado === 'baja'; });
+if (bajas.length === 0) return '<p style="text-align:center;padding:2rem;color:var(--muted)">No hay unidades dadas de baja.</p>';
+let h = '<p style="font-size:10pt;color:#666;margin-bottom:1rem">Total de unidades fuera de servicio: <strong>' + bajas.length + '</strong></p>';
+h += '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:9pt"><thead><tr style="background:#e5e7eb;"><th style="padding:6px;text-align:left">#</th><th style="padding:6px;text-align:left">Unidad</th><th style="padding:6px;text-align:left">Artículo</th><th style="padding:6px;text-align:left">Motivo</th><th style="padding:6px;text-align:left">Fecha baja</th><th style="padding:6px;text-align:left">Préstamos históricos</th></tr></thead><tbody>';
+bajas.forEach(function(u, idx) {
+const a = datos.articulos.find(function(x) { return x.id === u.articuloId; });
+const motivo = (u.observaciones || '').match(/BAJA:\s*(.*)/i);
+const motivoTexto = motivo ? motivo[1].trim() : 'Sin motivo';
+const fechaBaja = u.fechaBaja ? formatFecha(u.fechaBaja) : '-';
+const prestamosHist = datos.prestamos.filter(function(p) { return p.unidadId === u.id; }).length;
+const fila = idx % 2 === 0 ? ' style="background:#f9fafb"' : '';
+h += '<tr' + fila + '><td style="padding:5px 6px;border:1px solid #ccc">' + (idx + 1) + '</td>';
+h += '<td style="padding:5px 6px;border:1px solid #ccc"><strong>' + u.identificador + '</strong></td>';
+h += '<td style="padding:5px 6px;border:1px solid #ccc">' + (a ? a.nombre : '?') + '</td>';
+h += '<td style="padding:5px 6px;border:1px solid #ccc;color:#d32f2f;">' + motivoTexto + '</td>';
+h += '<td style="padding:5px 6px;border:1px solid #ccc">' + fechaBaja + '</td>';
+h += '<td style="padding:5px 6px;border:1px solid #ccc;text-align:center;">' + prestamosHist + '</td></tr>';
+});
+h += '</tbody></table>';
+return h;
 }
 function genListadoCesiones() {
 const cesiones = [];
@@ -1881,16 +2034,17 @@ h += '<td style="padding:5px 6px;border:1px solid #ccc">' + c.motivo + '</td></t
 h += '</tbody></table>';
 return h;
 }
-function genListadoInventario() { let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#f0f0f0;"><th style="text-align:left;">Artículo</th><th>Tipo</th><th>Total</th><th>Disp.</th><th>Prest.</th><th>Aver.</th></tr></thead><tbody>'; datos.articulos.forEach(function(a) { if (!a.activo) return; const u = datos.unidades.filter(function(x) { return x.articuloId === a.id; }); const d = u.filter(function(x) { return x.estado==='almacen'; }).length, p = u.filter(function(x) { return x.estado==='prestado'; }).length, av = u.filter(function(x) { return x.estado==='averiado'; }).length; h += '<tr><td style="text-align:left;"><strong>'+a.nombre+'</strong></td><td>'+(a.tipo||'-')+'</td><td style="text-align:center;">'+u.length+'</td><td style="text-align:center;color:green;">'+d+'</td><td style="text-align:center;color:orange;">'+p+'</td><td style="text-align:center;color:red;">'+av+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoInventario() { let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#f0f0f0;"><th style="text-align:left;">Artículo</th><th>Tipo</th><th>Almacén</th><th>Prest.</th><th>Aver.</th><th>Baja</th><th>Total</th></tr></thead><tbody>'; datos.articulos.forEach(function(a) { if (!a.activo) return; const u = datos.unidades.filter(function(x) { return x.articuloId === a.id; }); const d = u.filter(function(x) { return x.estado==='almacen'; }).length, p = u.filter(function(x) { return x.estado==='prestado'; }).length, av = u.filter(function(x) { return x.estado==='averiado'; }).length, bj = u.filter(function(x) { return x.estado==='baja'; }).length; h += '<tr><td style="text-align:left;"><strong>'+a.nombre+'</strong></td><td>'+(a.tipo||'-')+'</td><td style="text-align:center;color:green;">'+d+'</td><td style="text-align:center;color:orange;">'+p+'</td><td style="text-align:center;color:red;">'+av+'</td><td style="text-align:center;color:#6b7280;">'+bj+'</td><td style="text-align:center;"><strong>'+u.length+'</strong></td></tr>'; }); h += '</tbody></table>'; return h; }
 function genListadoSolicitante() { const agrupado = {}; datos.prestamos.forEach(function(p) { const k = p.solicitante; if (!agrupado[k]) agrupado[k] = []; agrupado[k].push(p); }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#e0e7ff;"><th style="text-align:left;">Solicitante</th><th>Nº préstamos</th><th>En curso</th><th>Devueltos</th><th>Cedidos</th></tr></thead><tbody>'; const keys = Object.keys(agrupado).sort(); keys.forEach(function(k) { const ps = agrupado[k]; const enCurso = ps.filter(function(p) { return !p.fechaDevolucion && p.estado !== 'cedido'; }).length; const devueltos = ps.filter(function(p) { return p.fechaDevolucion; }).length; const cedidos = ps.filter(function(p) { return p.estado === 'cedido'; }).length; h += '<tr><td style="text-align:left;"><strong>'+k+'</strong></td><td style="text-align:center;">'+ps.length+'</td><td style="text-align:center;color:orange;">'+enCurso+'</td><td style="text-align:center;color:green;">'+devueltos+'</td><td style="text-align:center;color:#6d28d9;">'+cedidos+'</td></tr>'; }); h += '</tbody></table>'; return h; }
 function genListadoMaterial() { const agrupado = {}; datos.prestamos.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null; const key = a ? a.nombre : 'Desconocido'; if (!agrupado[key]) agrupado[key] = { total: 0, enCurso: 0, devueltos: 0, cedidos: 0 }; agrupado[key].total++; if (p.estado === 'cedido') agrupado[key].cedidos++; else if (!p.fechaDevolucion) agrupado[key].enCurso++; else agrupado[key].devueltos++; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#dbeafe;"><th style="text-align:left;">Material</th><th>Total</th><th>En curso</th><th>Cedidos</th><th>Devueltos</th></tr></thead><tbody>'; const keys = Object.keys(agrupado).sort(); keys.forEach(function(k) { const d = agrupado[k]; h += '<tr><td style="text-align:left;"><strong>'+k+'</strong></td><td style="text-align:center;">'+d.total+'</td><td style="text-align:center;color:orange;">'+d.enCurso+'</td><td style="text-align:center;color:#6d28d9;">'+d.cedidos+'</td><td style="text-align:center;color:green;">'+d.devueltos+'</td></tr>'; }); h += '</tbody></table>'; return h; }
-function genListadoEstado() { const almacen = datos.unidades.filter(function(u) { return u.estado === 'almacen'; }); const prestados = datos.unidades.filter(function(u) { return u.estado === 'prestado'; }); const averiados = datos.unidades.filter(function(u) { return u.estado === 'averiado'; }); let h = ''; h += '<h3 style="color:green;">📍 En almacén (' + almacen.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#d4edda;"><th>Unidad</th><th>Artículo</th></tr></thead><tbody>'; almacen.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td></tr>'; }); h += '</tbody></table>'; h += '<h3 style="color:orange;margin-top:15px;">👤 Prestados (' + prestados.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#fff3cd;"><th>Unidad</th><th>Solicitante</th><th>Desde</th></tr></thead><tbody>'; prestados.forEach(function(u) { const p = getPrestamoActivo(u.id); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(p?p.solicitante:'?')+'</td><td>'+(p?formatFecha(p.fechaSalida):'-')+'</td></tr>'; }); h += '</tbody></table>'; h += '<h3 style="color:red;margin-top:15px;">🔧 Averiados (' + averiados.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#f8d7da;"><th>Unidad</th><th>Incidencia</th></tr></thead><tbody>'; averiados.forEach(function(u) { h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(u.observaciones||'-')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoEstado() { const almacen = datos.unidades.filter(function(u) { return u.estado === 'almacen'; }); const prestados = datos.unidades.filter(function(u) { return u.estado === 'prestado'; }); const averiados = datos.unidades.filter(function(u) { return u.estado === 'averiado'; }); const bajas = datos.unidades.filter(function(u) { return u.estado === 'baja'; }); let h = ''; h += '<h3 style="color:green;">📍 En almacén (' + almacen.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#d4edda;"><th>Unidad</th><th>Artículo</th></tr></thead><tbody>'; almacen.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td></tr>'; }); h += '</tbody></table>'; h += '<h3 style="color:orange;margin-top:15px;">👤 Prestados (' + prestados.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#fff3cd;"><th>Unidad</th><th>Solicitante</th><th>Desde</th></tr></thead><tbody>'; prestados.forEach(function(u) { const p = getPrestamoActivo(u.id); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(p?p.solicitante:'?')+'</td><td>'+(p?formatFecha(p.fechaSalida):'-')+'</td></tr>'; }); h += '</tbody></table>'; h += '<h3 style="color:red;margin-top:15px;">🔧 Averiados (' + averiados.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#f8d7da;"><th>Unidad</th><th>Incidencia</th></tr></thead><tbody>'; averiados.forEach(function(u) { h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(u.observaciones||'-')+'</td></tr>'; }); h += '</tbody></table>'; if (bajas.length > 0) { h += '<h3 style="color:#6b7280;margin-top:15px;">⬇️ Dados de baja (' + bajas.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#e5e7eb;"><th>Unidad</th><th>Motivo</th></tr></thead><tbody>'; bajas.forEach(function(u) { const motivo = (u.observaciones || '').match(/BAJA:\s*(.*)/i); const motivoTexto = motivo ? motivo[1].trim() : '-'; h += '<tr><td><strong>'+u.identificador+'</strong></td><td style="color:var(--danger);">'+motivoTexto+'</td></tr>'; }); h += '</tbody></table>'; }
+return h; }
 function genListadoHistorico(fd, fh) { let f = datos.prestamos.slice(); if (fd) { const d = new Date(fd); f = f.filter(function(p) { return new Date(p.fechaSalida) >= d; }); } if (fh) { const h = new Date(fh); h.setHours(23,59,59); f = f.filter(function(p) { return new Date(p.fechaSalida) <= h; }); } f.sort(function(a,b) { return new Date(b.fechaSalida) - new Date(a.fechaSalida); }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#f0f0f0;"><th>Artículo</th><th>Solicitante</th><th>Salida</th><th>Devuelto</th><th>Estado</th><th>Incidencias</th></tr></thead><tbody>'; f.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); let et = 'EN CURSO'; if (p.estado === 'cedido') et = '🔄 CEDIDO'; else if (p.fechaDevolucion) et = p.estadoMaterial==='correcto'?'OK':'INCIDENCIA'; h += '<tr><td>'+(u?u.identificador:'?')+'</td><td>'+p.solicitante+'</td><td>'+formatFecha(p.fechaSalida)+'</td><td>'+(p.fechaDevolucion?formatFecha(p.fechaDevolucion):'-')+'</td><td style="text-align:center;">'+et+'</td><td>'+(p.incidencias||'-')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
 function genListadoPrestado() { const a = datos.prestamos.filter(function(p) { return !p.fechaDevolucion && p.estado !== 'cedido'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#fff3cd;"><th>Artículo</th><th>Solicitante</th><th>Contacto</th><th>Salida</th><th>Prevista</th></tr></thead><tbody>'; a.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); h += '<tr><td><strong>'+(u?u.identificador:'?')+'</strong></td><td>'+p.solicitante+'</td><td>'+(p.contacto||'-')+'</td><td>'+formatFecha(p.fechaSalida)+'</td><td>'+(p.fechaPrevista?formatFecha(p.fechaPrevista):'-')+'</td></tr>'; }); h += '</tbody></table><p><strong>Total: ' + a.length + '</strong></p>'; return h; }
 function genListadoAveriado() { const av = datos.unidades.filter(function(u) { return u.estado === 'averiado'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#f8d7da;"><th>Unidad</th><th>Artículo</th><th>Incidencia</th></tr></thead><tbody>'; av.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td><td>'+(u.observaciones||'-')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
 function genListadoAlmacen() { const al = datos.unidades.filter(function(u) { return u.estado === 'almacen'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#d4edda;"><th>Unidad</th><th>Artículo</th></tr></thead><tbody>'; al.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
 function abrirVentanaListado(titulo, contenido) { const ahora = new Date(); const fg = ahora.toLocaleString('es-ES'); const v = window.open('', '_blank', 'width=900,height=700'); if (!v) { notificar('Permita las ventanas emergentes en su navegador.', 'error', 'Ventana bloqueada'); return; } v.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+titulo+'</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#1f2937;}h1{color:#15407a;border-bottom:2px solid #1e5aa8;padding-bottom:10px;font-size:18pt;}h2{color:#1e5aa8;font-size:14pt;margin-top:5px;}.meta{color:#6b7280;font-size:10pt;margin-bottom:20px;}table{width:100%;border-collapse:collapse;margin-top:15px;}th{background:#f0f0f0;padding:8px;text-align:left;border:1px solid #ccc;font-size:10pt;}td{padding:6px 8px;border:1px solid #ccc;font-size:10pt;}tr:nth-child(even){background:#f9fafb;}@media print{body{padding:10px;}.no-print{display:none;}}</style></head><body><h1>🏛️ Control de Préstamos - Diputación de León</h1><h2>'+titulo+'</h2><p class="meta">Generado el '+fg+'</p>'+contenido+'<div class="no-print" style="margin-top:20px;text-align:center;"><button onclick="window.print()" style="padding:10px 20px;font-size:12pt;background:#1e5aa8;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Imprimir / PDF</button> <button onclick="window.close()" style="padding:10px 20px;font-size:12pt;background:#6b7280;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-left:10px;">Cerrar</button></div></body></html>'); v.document.close(); }
-function generarTodosQR() { const grid = document.getElementById('qrGrid'); if (!grid) return; grid.innerHTML = ''; const urlBase = window.location.href.split('?')[0]; datos.unidades.forEach(function(u) { const card = document.createElement('div'); card.className = 'qr-card'; const qrDiv = document.createElement('div'); qrDiv.className = 'qr-img'; const urlUnidad = urlBase + '?unidad=' + u.id; try { new QRCode(qrDiv, { text: urlUnidad, width: 140, height: 140, colorDark: '#15407a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch(e) { qrDiv.innerHTML = '<p style="color:red;">Error QR</p>'; } card.innerHTML = '<div class="qr-nombre">' + u.identificador + '</div>'; card.insertBefore(qrDiv, card.firstChild); grid.appendChild(card); }); if (datos.unidades.length === 0) grid.innerHTML = '<div class="vacio"><div class="icono">📦</div><div>No hay unidades</div></div>'; }
+function generarTodosQR() { const grid = document.getElementById('qrGrid'); if (!grid) return; grid.innerHTML = ''; const urlBase = window.location.href.split('?')[0]; datos.unidades.forEach(function(u) { if (u.estado === 'baja') return; const card = document.createElement('div'); card.className = 'qr-card'; const qrDiv = document.createElement('div'); qrDiv.className = 'qr-img'; const urlUnidad = urlBase + '?unidad=' + u.id; try { new QRCode(qrDiv, { text: urlUnidad, width: 140, height: 140, colorDark: '#15407a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch(e) { qrDiv.innerHTML = '<p style="color:red;">Error QR</p>'; } card.innerHTML = '<div class="qr-nombre">' + u.identificador + '</div>'; card.insertBefore(qrDiv, card.firstChild); grid.appendChild(card); }); if (datos.unidades.filter(function(u) { return u.estado !== 'baja'; }).length === 0) grid.innerHTML = '<div class="vacio"><div class="icono">📦</div><div>No hay unidades activas</div></div>'; }
 function imprimirQR() {
 const tarjetas = document.querySelectorAll('#qrGrid .qr-card');
 if (tarjetas.length === 0) { notificar('Primero debe generar los códigos QR.', 'aviso', 'Sin códigos QR'); return; }
@@ -1924,11 +2078,19 @@ if (!u) { notificar('No se ha encontrado la unidad en el sistema.', 'error', 'Un
 const a = datos.articulos.find(function(x) { return x.id === u.articuloId; });
 const prestamoActivo = getPrestamoActivo(u.id);
 const historial = datos.prestamos.filter(function(p) { return p.unidadId === uId; }).sort(function(x,y) { return new Date(y.fechaSalida) - new Date(x.fechaSalida); });
-let estadoTexto = u.estado === 'almacen' ? '📍 En almacén (disponible)' : u.estado === 'prestado' ? '👤 Prestado' : '🔧 Averiado';
-let estadoColor = u.estado === 'almacen' ? 'var(--success)' : u.estado === 'prestado' ? 'var(--warning)' : 'var(--danger)';
+let estadoTexto, estadoColor;
+if (u.estado === 'baja') { estadoTexto = '⬇️ Dada de baja'; estadoColor = '#6b7280'; }
+else if (u.estado === 'almacen') { estadoTexto = '📍 En almacén (disponible)'; estadoColor = 'var(--success)'; }
+else if (u.estado === 'prestado') { estadoTexto = '👤 Prestado'; estadoColor = 'var(--warning)'; }
+else if (u.estado === 'averiado') { estadoTexto = '🔧 Averiado'; estadoColor = 'var(--danger)'; }
+else { estadoTexto = u.estado; estadoColor = 'var(--muted)'; }
 let html = '<div class="unidad-ficha"><h4>' + (a ? getIconoHTML(a.tipo) : '') + ' ' + u.identificador + '</h4><p><strong>Artículo:</strong> ' + (a ? a.nombre : '?') + ' (' + (a ? a.tipo : '-') + ')</p><p><strong>Estado:</strong> <span style="color:' + estadoColor + ';font-weight:600;">' + estadoTexto + '</span></p>';
 if (u.observaciones) html += '<p><strong>Observaciones:</strong> ' + u.observaciones + '</p>';
 if (u.estado === 'averiado') html += '<button class="btn success" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');marcarReparada(' + u.id + ');" style="margin-top:.5rem;">🔧 Marcar como Reparada</button>';
+if (u.estado === 'baja') html += '<button class="btn success" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');reactivarUnidad(' + u.id + ');" style="margin-top:.5rem;">🔄 Reactivar unidad</button>';
+if (u.estado === 'almacen') {
+html += '<button class="btn danger" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');darDeBajaUnidad(' + u.id + ');" style="margin-top:.5rem;">⬇️ Dar de baja</button>';
+}
 if (prestamoActivo) {
 html += '<div style="background:#fffbeb;padding:.75rem;border-radius:6px;margin-top:.75rem;"><p><strong>👤 Prestado a:</strong> ' + prestamoActivo.solicitante + '</p><p><strong>📅 Desde:</strong> ' + formatFecha(prestamoActivo.fechaSalida) + '</p><button class="btn outline" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');generarAlbaran(' + prestamoActivo.id + ');" style="margin-top:.5rem;">📄 Albarán</button></div>';
 }
@@ -1963,11 +2125,13 @@ const unidades = datos.unidades.filter(function(u) { return u.articuloId === a.i
 if (unidades.length === 0) return;
 unidades.forEach(function(u) {
 const esMotor = a.tipo === 'motor_inflador';
-html += '<tr><td class="fila-articulo' + (esMotor ? ' motor' : '') + '" title="' + u.identificador + '">' + getIconoHTML(a.tipo) + ' ' + u.identificador + '</td>';
+const esBaja = u.estado === 'baja';
+html += '<tr><td class="fila-articulo' + (esMotor ? ' motor' : '') + (esBaja ? ' baja' : '') + '" title="' + u.identificador + (esBaja ? ' (BAJA)' : '') + '">' + getIconoHTML(a.tipo) + ' ' + u.identificador + (esBaja ? ' ⬇️' : '') + '</td>';
 for (let d = 1; d <= diasEnMes; d++) {
 const fecha = new Date(anioCalendario, mesCalendario, d); fecha.setHours(12,0,0,0);
 const ds = fecha.getDay(); const esFS = ds === 0 || ds === 6;
-let estadoDia = 'almacen';
+let estadoDia = esBaja ? 'baja' : 'almacen';
+if (!esBaja) {
 datos.prestamos.forEach(function(p) {
 if (p.unidadId !== u.id) return;
 const salida = new Date(p.fechaSalida);
@@ -1979,13 +2143,15 @@ else if (!p.fechaDevolucion) estadoDia = 'prestado';
 }
 });
 if (u.estado === 'averiado' && estadoDia === 'almacen') estadoDia = 'averiado';
+}
 let clase = 'dia-vacio', contenido = '';
 if (esFS) { clase = 'fin-semana'; contenido = ''; }
+else if (estadoDia === 'baja') { clase = 'dia-baja'; contenido = '⬇️'; }
 else if (estadoDia === 'averiado') { clase = 'dia-averiado'; contenido = '🔧'; }
 else if (estadoDia === 'cedido') { clase = 'dia-cedido'; contenido = '🔄'; }
 else if (estadoDia === 'prestado') { clase = 'dia-prestado'; contenido = '👤'; }
 else { clase = 'dia-almacen'; contenido = '📍'; }
-html += '<td class="' + clase + '" title="' + u.identificador + '">' + contenido + '</td>';
+html += '<td class="' + clase + '" title="' + u.identificador + ' - ' + estadoDia + '">' + contenido + '</td>';
 }
 html += '</tr>';
 });
