@@ -209,7 +209,7 @@ th { background:#f9fafb; font-weight:600; }
 .albaran-print .incidencias-box { border: 1px solid #000; padding: 3px; margin: 3px 0; min-height: 25px; font-size: 9pt; }
 .albaran-seccion { page-break-inside: avoid; }
 @page { size: A4; margin: 8mm; }
-@media print { body { background: white; padding: 0; margin: 0; } header, nav, main > .tab:not(.albaran-tab), #toast-container, #icono-preview, .no-print { display: none !important; } .albaran-tab { display: block !important; } .albaran-print { padding: 0; max-width: 100%; } }
+@media print { body { background: white; padding: 0; margin: 0; } header, nav, main > .tab:not(.albaran-tab):not(.calendario-print), #toast-container, #icono-preview, .no-print { display: none !important; } .albaran-tab, .calendario-print { display: block !important; } .albaran-print { padding: 0; max-width: 100%; } .calendario-print { padding: 5mm; } .calendario-print table { font-size: 8pt; } .calendario-print .calendario th, .calendario-print .calendario td { padding: 2px 3px; min-width: 20px; } }
 @media (max-width:600px) { .row > * { min-width:100%; } table { font-size:.75rem; } th,td { padding:.35rem; } .contador { display:block; margin-left:0; margin-top:.25rem; } #toast-container { top:auto; bottom:1rem; right:.5rem; left:.5rem; max-width:none; } .devolucion-card .info-grid { grid-template-columns:1fr; } .estado-sync { top:.5rem; right:.5rem; font-size:.65rem; } .inv-tabla { font-size:.72rem; table-layout:auto; } .inv-tabla th,.inv-tabla td { padding:.4rem; } .inv-tabla .descripcion-celda { max-width:100px; } .icono-articulo { width:22px; height:22px; margin-right:4px; } button.btn.small { padding:.25rem .4rem; font-size:.7rem; } #icono-preview img { width:140px; height:140px; } .listado-opciones { grid-template-columns:1fr 1fr; } nav button { font-size:.72rem; min-width:65px; padding:.7rem .3rem; } .firma-canvas { height: 150px; } }
 .gest-albaran-row { display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem; border-bottom:1px solid var(--border); cursor:pointer; transition:background .15s; background:#fff; }
 .gest-albaran-row:hover { background:#f0f9ff; }
@@ -242,9 +242,10 @@ th { background:#f9fafb; font-weight:600; }
 .gest-resumen .resumen-defectuoso { color:var(--danger); }
 .flecha-expandir { transition:transform 0.2s; font-size:0.8rem; color:var(--muted); margin-right:0.5rem; display:inline-block; }
 .gest-albaran-row.expandido .flecha-expandir { transform:rotate(90deg); }
-.instrucciones-contenido { max-width: 800px; margin: 0 auto; }
+.instrucciones-contenido { max-width: 900px; margin: 0 auto; }
 .instrucciones-contenido h3 { color: var(--primary-dark); margin: 1.5rem 0 0.75rem 0; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); font-size: 1.1rem; }
 .instrucciones-contenido h3:first-child { margin-top: 0; }
+.instrucciones-contenido h4 { color: var(--text); margin: 1rem 0 0.5rem 0; font-size: 1rem; font-weight: 600; }
 .instrucciones-contenido p { margin-bottom: 0.75rem; line-height: 1.6; }
 .instrucciones-contenido ul, .instrucciones-contenido ol { margin: 0.5rem 0 1rem 1.5rem; }
 .instrucciones-contenido li { margin-bottom: 0.5rem; line-height: 1.5; }
@@ -252,6 +253,8 @@ th { background:#f9fafb; font-weight:600; }
 .instrucciones-contenido .paso strong { color: var(--primary-dark); }
 .instrucciones-contenido .tip { background: #f0fdf4; border-left: 4px solid var(--success); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
 .instrucciones-contenido .aviso { background: #fef3c7; border-left: 4px solid var(--warning); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
+.instrucciones-contenido .problema { background: #fef2f2; border-left: 4px solid var(--danger); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
+.instrucciones-contenido .problema strong { color: var(--danger); }
 .instrucciones-contenido code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
 .instrucciones-contenido kbd { background: #f3f4f6; border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-size: 0.85em; font-family: monospace; }
 .seccion-listados { margin-bottom:1.5rem; }
@@ -489,7 +492,6 @@ th { background:#f9fafb; font-weight:600; }
 <div style="margin-top:1rem;text-align:right;"><button class="btn secondary" onclick="document.getElementById('modalUnidad').classList.remove('show')">Cerrar</button></div>
 </div>
 </div>
-<!-- Modal para corregir NIF -->
 <div id="modalCorregirNIF" class="modal-bg">
 <div class="modal" style="max-width:500px;">
 <h3>✏️ Corregir NIF de ayuntamiento</h3>
@@ -561,6 +563,7 @@ th { background:#f9fafb; font-weight:600; }
 <span class="mes-actual" id="calendarioMes"></span>
 <button class="btn secondary" onclick="cambiarMes(1)">Mes siguiente ▶️</button>
 <button class="btn outline" onclick="irAMesActual()">Hoy</button>
+<button class="btn success" onclick="imprimirCalendario()">🖨️ Imprimir calendario</button>
 </div>
 <div class="calendario-wrap"><table class="calendario" id="tablaCalendario"></table></div>
 </div>
@@ -625,50 +628,227 @@ th { background:#f9fafb; font-weight:600; }
 <div class="card">
 <div class="instrucciones-contenido">
 <h3>📖 Instrucciones de uso</h3>
-<p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León.</p>
-<h3>1️⃣ Dashboard (📊)</h3>
-<p>Muestra el estado de todo el material: 🟢 disponible, 🟡 prestado, 🔴 averiado, ⚫ de baja. Pulse sobre un artículo para ver sus unidades. Use el botón ⬇️ para dar de baja una unidad.</p>
-<h3>2️⃣ Registrar préstamo (➕)</h3>
-<div class="paso"><strong>Pasos:</strong>
+<p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León. Esta guía te explica paso a paso cómo usar cada pestaña y cada opción.</p>
+
+<div class="tip">💡 <strong>Consejo general:</strong> La aplicación guarda automáticamente todos los datos en tu navegador. Si usas varios dispositivos, activa la sincronización en la pestaña ⚙️ Ajustes.</div>
+
+<h3>📊 1. Dashboard</h3>
+<p><strong>¿Para qué sirve?</strong> Para ver de un vistazo el estado de todo el material.</p>
+<p><strong>¿Qué ves?</strong> Cada tipo de artículo (arcos, carpas, pancartas...) con sus unidades individuales.</p>
+<p><strong>Colores:</strong></p>
+<ul>
+<li>🟢 <strong>Verde:</strong> Unidad disponible en almacén</li>
+<li>🟡 <strong>Amarillo:</strong> Unidad prestada (muestra a quién y desde cuándo)</li>
+<li>🔴 <strong>Rojo:</strong> Unidad averiada (muestra el motivo)</li>
+<li>⚫ <strong>Gris:</strong> Unidad dada de baja (fuera de servicio)</li>
+</ul>
+<p><strong>¿Qué puedes hacer desde aquí?</strong></p>
+<ul>
+<li>Pulsar sobre un artículo para desplegar sus unidades</li>
+<li>Pulsar <strong>⚠️</strong> junto a una unidad disponible para marcarla como averiada</li>
+<li>Pulsar <strong>🔧</strong> junto a una unidad averiada para marcarla como reparada</li>
+<li>Pulsar <strong>⬇️</strong> junto a una unidad para darla de baja (retirarla del servicio)</li>
+<li>Pulsar <strong>🔄</strong> junto a una unidad de baja para reactivarla</li>
+</ul>
+
+<h3>➕ 2. Préstamo</h3>
+<p><strong>¿Para qué sirve?</strong> Para registrar la entrega de material a un ayuntamiento, asociación u otra entidad.</p>
+<p><strong>Paso a paso:</strong></p>
+<div class="paso">
 <ol>
-<li>Seleccione una unidad (o escanee su QR con 📷).</li>
-<li>Pulse <strong>"➕ Añadir unidad al préstamo"</strong> por cada artículo.</li>
-<li>Si añade un <strong>arco hinchable nuevo</strong>, se añade automáticamente su <strong>motor inflador</strong> vinculado.</li>
-<li>Elija el tipo de solicitante. <strong>Si es Ayuntamiento, el NIF (P24...) se autocompleta solo.</strong></li>
-<li>Si el NIF autocompletado es incorrecto, pulse <strong>"✏️ Corregir NIF"</strong> para guardarlo correctamente.</li>
-<li>Rellene contacto, fechas, prueba/evento y localidad.</li>
-<li>Firme y pulse <strong>"✅ Registrar préstamo"</strong>.</li>
-<li>Confirme si desea enviar el albarán por email.</li>
+<li><strong>Selecciona una unidad:</strong> usa el desplegable o pulsa 📷 para escanear su código QR.</li>
+<li><strong>Añade la unidad al préstamo:</strong> pulsa "➕ Añadir unidad al préstamo". Repite este paso para cada unidad que vayas a prestar.</li>
+<li><strong>Motor automático:</strong> si añades un arco hinchable nuevo, su motor inflador vinculado se añade solo.</li>
+<li><strong>Tipo de solicitante:</strong> elige entre Ayuntamiento, Asociación u Otro.</li>
+<li><strong>NIF automático:</strong> si es Ayuntamiento, el NIF se rellena solo. Si no es correcto, pulsa ✏️ para corregirlo.</li>
+<li><strong>Datos de contacto:</strong> nombre, teléfono, email, calidad (cargo).</li>
+<li><strong>Fechas:</strong> fecha de salida (obligatoria) y fecha prevista de devolución (opcional).</li>
+<li><strong>Evento:</strong> nombre de la prueba y localidad.</li>
+<li><strong>Firma:</strong> firma con el dedo (móvil) o ratón (PC).</li>
+<li><strong>Guardar:</strong> pulsa "✅ Registrar préstamo". Se generará el albarán y te preguntará si enviarlo por email.</li>
 </ol>
 </div>
-<h3>3️⃣ Devoluciones y cesiones (↩️)</h3>
-<p>Aquí solo aparecen <strong>albaranes con material pendiente</strong>. Despliegue la fila y por cada unidad elija ⏸️ Mantener, ↩️ Devolver o 🔄 Ceder. Si devuelve como defectuoso, describa el daño.</p>
-<h3>4️⃣ Material (📦)</h3>
-<p>Gestión del inventario:</p>
-<ul>
-<li><strong>Crear nuevo tipo:</strong> para materiales que no existen (ej: "Balones de baloncesto").</li>
-<li><strong>Añadir unidades:</strong> para comprar más unidades de un tipo existente.</li>
-<li><strong>Lista de artículos:</strong> ve todos los tipos con sus unidades actuales.</li>
-<li><strong>Unidades dadas de baja:</strong> consulta y reactiva unidades retiradas del servicio.</li>
-</ul>
-<h3>5️⃣ Dar de baja una unidad (⬇️)</h3>
-<p>Cuando una unidad se estropea sin arreglo o se pierde:</p>
+
+<h3>↩️ 3. Devoluciones</h3>
+<p><strong>¿Para qué sirve?</strong> Para gestionar qué unidades se devuelven, cuáles se ceden a otro titular y cuáles siguen prestadas.</p>
+<p><strong>¿Qué ves?</strong> Solo los albaranes con material pendiente de gestionar. Los ya devueltos no aparecen.</p>
+<p><strong>Paso a paso:</strong></p>
+<div class="paso">
 <ol>
-<li>Ve al <strong>Dashboard</strong> y despliega el artículo.</li>
-<li>Pulsa el botón <strong>⬇️</strong> junto a la unidad.</li>
-<li>Indica el <strong>motivo</strong> de la baja (obligatorio).</li>
-<li>La unidad queda fuera de servicio pero <strong>su histórico de préstamos se conserva</strong>.</li>
-<li>Si te equivocas, puedes <strong>reactivarla</strong> desde la sección "Unidades dadas de baja" en la pestaña Material.</li>
+<li><strong>Busca el albarán:</strong> usa el filtro por solicitante o estado si hay muchos.</li>
+<li><strong>Despliega el albarán:</strong> haz clic en la fila para ver las unidades.</li>
+<li><strong>Marca las unidades:</strong> pulsa el checkbox de cada unidad que vayas a gestionar.</li>
+<li><strong>Elige la acción por unidad:</strong>
+<ul>
+<li>⏸️ <strong>Mantener:</strong> sigue prestada (sin cambios)</li>
+<li>↩️ <strong>Devolver:</strong> vuelve al almacén</li>
+<li>🔄 <strong>Ceder:</strong> pasa a otro titular sin volver al almacén</li>
+</ul>
+</li>
+<li><strong>Si devuelves como defectuoso:</strong> marca "⚠️ Defectuoso" y describe el daño. Es obligatorio.</li>
+<li><strong>Revisa el resumen:</strong> al final verás cuántas unidades vas a devolver, ceder o mantener.</li>
+<li><strong>Procesa:</strong> pulsa "✅ Procesar selección". Se generarán los albaranes y se enviarán los emails.</li>
 </ol>
-<h3>6️⃣ Calendario (📅)</h3>
-<p>Vista mensual con <strong>cada unidad individual</strong> como fila. 🟢 almacén, 🟡 prestado, 🔴 averiado, 🟣 cedido, ⚫ de baja. Los motores vinculados aparecen resaltados.</p>
-<h3>7️⃣ Listados (📄)</h3>
-<p>Incluye: histórico de préstamos, 10 informes imprimibles (incluido bajas), generación de códigos QR y escáner de QR.</p>
-<h3>8️⃣ Ajustes (⚙️)</h3>
-<p>Sincronización, prueba de email, copias de seguridad y borrado de datos.</p>
-<div class="aviso">⚠️ Las acciones de borrado no se pueden deshacer. Haga copia de seguridad antes.</div>
+</div>
+
+<h3>📦 4. Material</h3>
+<p><strong>¿Para qué sirve?</strong> Para gestionar el inventario: crear nuevos tipos de material, añadir unidades compradas y consultar el estado.</p>
+<p><strong>Opciones disponibles:</strong></p>
+<h4>🆕 Crear nuevo tipo de artículo</h4>
+<p>Úsalo cuando compres un tipo de material que no existe en el sistema (ej: "Balones de baloncesto").</p>
+<ul>
+<li><strong>Nombre:</strong> nombre del artículo (ej: "Balones de baloncesto")</li>
+<li><strong>Tipo:</strong> debe coincidir con los iconos disponibles: <code>arco</code>, <code>arco_muy_nuevo</code>, <code>carpa_hinchable</code>, <code>carpa_metalica</code>, <code>podio</code>, <code>pancarta</code>, <code>mesa_pingpon</code>, <code>tatami</code>, <code>motor_inflador</code>, <code>estaca</code></li>
+<li><strong>Cantidad:</strong> número de unidades que compras</li>
+<li><strong>Descripción:</strong> detalles opcionales (marca, modelo, color...)</li>
+</ul>
+
+<h4>📦 Añadir unidades a artículo existente</h4>
+<p>Úsalo cuando compres más unidades de un tipo que ya existe (ej: 5 pancartas más).</p>
+<ul>
+<li>Selecciona el artículo del desplegable</li>
+<li>Indica cuántas unidades nuevas añades</li>
+<li>Opcional: añade notas (fecha de compra, proveedor, factura...)</li>
+</ul>
+
+<h4>📋 Artículos existentes</h4>
+<p>Tabla resumen con todos los tipos de material y cuántas unidades hay de cada estado (almacén, prestadas, averiadas, de baja).</p>
+
+<h4>⬇️ Unidades dadas de baja</h4>
+<p>Lista de unidades retiradas del servicio. Puedes reactivarlas si te equivocaste o si se repararon.</p>
+
+<h3>📅 5. Calendario</h3>
+<p><strong>¿Para qué sirve?</strong> Para ver día a día dónde está cada unidad durante un mes.</p>
+<p><strong>¿Qué ves?</strong> Cada fila es una unidad individual. Cada columna es un día del mes.</p>
+<p><strong>Colores:</strong></p>
+<ul>
+<li>🟢 <strong>Verde:</strong> en almacén</li>
+<li>🟡 <strong>Amarillo:</strong> prestada</li>
+<li>🔴 <strong>Rojo:</strong> averiada</li>
+<li>🟣 <strong>Morado:</strong> cedida a otro titular</li>
+<li>⚫ <strong>Gris:</strong> dada de baja</li>
+<li>⬜ <strong>Blanco:</strong> fin de semana</li>
+</ul>
+<p><strong>¿Qué puedes hacer?</strong></p>
+<ul>
+<li>Navegar entre meses con ◀️ ▶️</li>
+<li>Volver al mes actual con "Hoy"</li>
+<li>Imprimir el calendario con 🖨️ (se abre en formato horizontal para que quepa todo)</li>
+</ul>
+
+<h3>📄 6. Listados</h3>
+<p><strong>¿Para qué sirve?</strong> Para consultar, imprimir y exportar información.</p>
+<p><strong>Secciones:</strong></p>
+<h4>📜 Histórico de préstamos</h4>
+<p>Tabla con todos los albaranes. Filtra por solicitante, artículo o estado. Pulsa 📄 para ver/imprimir el albarán completo.</p>
+
+<h4>📊 Generar listado</h4>
+<p>10 tipos de informes imprimibles o exportables a PDF:</p>
+<ul>
+<li>📦 Inventario completo</li>
+<li>🏛️ Por solicitante</li>
+<li>🎯 Por material</li>
+<li>🔍 Por estado</li>
+<li>📜 Histórico por fechas</li>
+<li>👤 Material prestado</li>
+<li>🔧 Material averiado</li>
+<li>📍 Material en almacén</li>
+<li>⬇️ Unidades dadas de baja</li>
+<li>🔄 Cesiones realizadas</li>
+</ul>
+
+<h4>📱 Códigos QR</h4>
+<p>Genera etiquetas QR para pegar en cada unidad física. Escanéalas con la cámara para identificar unidades rápidamente.</p>
+
+<h3>📖 7. Instrucciones</h3>
+<p>Esta misma página que estás leyendo. Consulta siempre que tengas dudas.</p>
+
+<h3>⚙️ 8. Ajustes</h3>
+<p><strong>Opciones disponibles:</strong></p>
+<ul>
+<li><strong>Sincronización en la nube:</strong> estado de la conexión con Firebase</li>
+<li><strong>Email:</strong> verifica que EmailJS está configurado. Prueba el envío con "🧪 Enviar email de prueba".</li>
+<li><strong>Copia de seguridad:</strong> exporta tus datos a JSON o impórtalos desde un archivo.</li>
+<li><strong>Borrar histórico:</strong> elimina solo los préstamos. El inventario se mantiene.</li>
+<li><strong>Borrar TODO:</strong> reinicia la aplicación como el primer día.</li>
+<li><strong>NIFs corregidos:</strong> lista de ayuntamientos cuyo NIF has corregido manualmente.</li>
+</ul>
+
+<div class="aviso">⚠️ <strong>Atención:</strong> Las acciones de borrado no se pueden deshacer. Haz siempre una copia de seguridad antes.</div>
+
 <h3>🔑 Atajos de teclado</h3>
-<p><kbd>N</kbd> Préstamo · <kbd>D</kbd> Devoluciones · <kbd>C</kbd> Calendario · <kbd>L</kbd> Listados · <kbd>Esc</kbd> Cerrar modales</p>
+<p>Cuando no estés escribiendo en un campo, puedes usar:</p>
+<ul>
+<li><kbd>N</kbd> → Ir a Préstamo</li>
+<li><kbd>D</kbd> → Ir a Devoluciones</li>
+<li><kbd>C</kbd> → Ir a Calendario</li>
+<li><kbd>L</kbd> → Ir a Listados</li>
+<li><kbd>Esc</kbd> → Cerrar modales abiertos</li>
+</ul>
+
+<h3>❓ Problemas frecuentes y soluciones</h3>
+
+<div class="problema">
+<strong>🔴 El calendario no muestra todas las unidades</strong>
+<p><strong>Causa:</strong> No hay artículos en el inventario.</p>
+<p><strong>Solución:</strong> Ve a 📦 Material y crea al menos un tipo de artículo con sus unidades.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 No puedo devolver material en la pestaña Devoluciones</strong>
+<p><strong>Causa:</strong> El albarán ya está completamente devuelto o cedido.</p>
+<p><strong>Solución:</strong> Los albaranes ya gestionados no aparecen. Revisa el Histórico si necesitas consultarlos.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 El NIF del ayuntamiento no es correcto</strong>
+<p><strong>Causa:</strong> El cálculo automático no coincide con el oficial.</p>
+<p><strong>Solución:</strong> Selecciona el ayuntamiento y pulsa ✏️ "Corregir NIF". Escribe el NIF oficial y guárdalo. Se recordará para siempre.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 No se envían los emails</strong>
+<p><strong>Causa:</strong> EmailJS no está configurado o las claves son incorrectas.</p>
+<p><strong>Solución:</strong> Ve a ⚙️ Ajustes y verifica el estado de EmailJS. Si no está configurado, contacta con el administrador para que introduzca las claves correctas.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 La sincronización se queda en "Sincronizando..."</strong>
+<p><strong>Causa:</strong> Firebase no responde (problema de red o configuración).</p>
+<p><strong>Solución:</strong> Después de 8 segundos, la app pasa automáticamente a "Modo local". Los datos se guardan en tu navegador. Si necesitas sincronización, revisa la configuración de Firebase en el código.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 No puedo dar de baja una unidad</strong>
+<p><strong>Causa:</strong> La unidad está prestada.</p>
+<p><strong>Solución:</strong> Primero debes devolverla (pestaña ↩️ Devoluciones) y luego podrás darla de baja desde el Dashboard.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 El motor inflador no se añade automáticamente</strong>
+<p><strong>Causa:</strong> El motor vinculado no existe o está prestado/averiado/de baja.</p>
+<p><strong>Solución:</strong> Verifica que tienes motores infladores con nombres "Motor inflador arco nuevo #1", "#2", "#3" que coincidan con los números de los arcos nuevos. Si no, créalos en 📦 Material.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 No puedo imprimir el calendario</strong>
+<p><strong>Causa:</strong> El navegador bloquea las ventanas emergentes o no hay unidades.</p>
+<p><strong>Solución:</strong> Permite las ventanas emergentes en tu navegador. Si no hay unidades, crea al menos un artículo en 📦 Material.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 Perdí los datos al cambiar de navegador o dispositivo</strong>
+<p><strong>Causa:</strong> Los datos se guardan en el navegador local, no en la nube.</p>
+<p><strong>Solución:</strong> Exporta una copia de seguridad regularmente desde ⚙️ Ajustes → "📥 Exportar datos". Si cambias de dispositivo, importa el archivo JSON.</p>
+</div>
+
+<div class="problema">
+<strong>🔴 La cámara QR no funciona</strong>
+<p><strong>Causa:</strong> El navegador no tiene permisos de cámara o la página no usa HTTPS.</p>
+<p><strong>Solución:</strong> Asegúrate de que la página se carga con https:// (no http://). Da permisos de cámara cuando el navegador lo solicite.</p>
+</div>
+
+<div class="tip">💡 <strong>Consejo final:</strong> Si algo no funciona como esperas, prueba a recargar la página con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para forzar la actualización.</div>
 </div>
 </div>
 </div>
@@ -697,13 +877,17 @@ th { background:#f9fafb; font-weight:600; }
 </div>
 <div class="card">
 <h2>✏️ NIFs de ayuntamientos corregidos</h2>
-<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Lista de ayuntamientos cuyo NIF ha sido corregido manualmente. Estas correcciones se guardan en este navegador.</p>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Lista de ayuntamientos cuyo NIF ha sido corregido manualmente.</p>
 <div id="listaNIFsCorregidos"></div>
 </div>
 </div>
 <div id="albaranTab" class="tab albaran-tab">
 <div id="albaranContenido" class="albaran-print"></div>
 <div class="no-print" style="text-align:center; margin-top:20px;"><button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button><button class="btn secondary" onclick="cerrarAlbaran()" style="margin-left:10px;">← Volver</button></div>
+</div>
+<div id="calendarioPrint" class="tab calendario-print">
+<div id="calendarioPrintContenido"></div>
+<div class="no-print" style="text-align:center; margin-top:20px;"><button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button><button class="btn secondary" onclick="cerrarCalendarioPrint()" style="margin-left:10px;">← Volver</button></div>
 </div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -831,7 +1015,6 @@ const CODIGOS_INE_AYUNTAMIENTOS = {
 "Villazala":"24207","Villazanzo de Valderaduey":"24208","Zotes del Páramo":"24209",
 "Cimanes de la Vega":"24210","Cimanes del Tejar":"24211"
 };
-// Tabla de CIFs OFICIALES verificados. Añade aquí los CIFs oficiales conforme los verifiques.
 const NIFS_OFICIALES = {
 "Boñar":"P2402000F",
 "León":"P2408000A"
@@ -1197,7 +1380,6 @@ const inputNueva = document.getElementById(inputId);
 if (sel.value === '__nueva__') { inputNueva.classList.remove('campo-oculto'); inputNueva.value = ''; inputNueva.focus(); }
 else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
 }
-// ===== ALGORITMO OFICIAL NIF CORPORACIONES LOCALES (Orden EHA/451/2008) =====
 function calcularLetraNIFCorporacionLocal(digitos7) {
 const digitos = digitos7.split('').map(function(d) { return parseInt(d); });
 if (digitos.length !== 7) return null;
@@ -1213,20 +1395,15 @@ const digitoControl = (10 - (C % 10)) % 10;
 const equivalencia = ['J', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 return equivalencia[digitoControl];
 }
-
 function obtenerNIFAyuntamiento(nombreAyuntamiento) {
-// 1. Prioridad: NIF corregido manualmente por el usuario
 if (NIFS_CORREGIDOS[nombreAyuntamiento]) return NIFS_CORREGIDOS[nombreAyuntamiento];
-// 2. Segundo: NIF oficial verificado
 if (NIFS_OFICIALES[nombreAyuntamiento]) return NIFS_OFICIALES[nombreAyuntamiento];
-// 3. Tercero: calcular automáticamente
 const codigoINE = CODIGOS_INE_AYUNTAMIENTOS[nombreAyuntamiento];
 if (!codigoINE) return null;
 const digitos7 = codigoINE + '00';
 const letra = calcularLetraNIFCorporacionLocal(digitos7);
 return 'P' + digitos7 + letra;
 }
-
 function autocompletarNIFAyuntamiento() {
 const nombreAyto = document.getElementById('p_ayuntamiento').value;
 nifAyuntamientoActual = nombreAyto;
@@ -1244,7 +1421,6 @@ document.getElementById('p_nif_prefijo').value = 'P24';
 document.getElementById('p_nif_numero').value = digitos7.substring(2);
 document.getElementById('p_nif_letra').value = letra;
 document.getElementById('nif_error').style.display = 'none';
-// Mostrar botón de corrección si hay NIF corregido o es calculado
 const container = document.getElementById('nif-corregido-container');
 const indicator = document.getElementById('nif-corregido-indicator');
 container.style.display = 'block';
@@ -1265,7 +1441,6 @@ document.getElementById('nif-corregido-container').style.display = 'none';
 notificar('NIF no encontrado en la lista. Introdúzcalo manualmente.', 'aviso', 'NIF desconocido');
 }
 }
-
 function abrirModalCorreccionNIF() {
 if (!nifAyuntamientoActual) return;
 const nifActual = obtenerNIFAyuntamiento(nifAyuntamientoActual);
@@ -1277,16 +1452,13 @@ document.getElementById('nif-corregir-input').value = nifActual || '';
 document.getElementById('nif-corregir-error').style.display = 'none';
 document.getElementById('modalCorregirNIF').classList.add('show');
 }
-
 document.getElementById('btnCancelarNIF').addEventListener('click', function() {
 document.getElementById('modalCorregirNIF').classList.remove('show');
 });
-
 document.getElementById('btnGuardarNIF').addEventListener('click', function() {
 if (!nifAyuntamientoActual) return;
 const input = document.getElementById('nif-corregir-input').value.trim().toUpperCase();
 const errorDiv = document.getElementById('nif-corregir-error');
-// Validar formato: P + 7 dígitos + 1 letra
 const regex = /^P\d{7}[A-Z]$/;
 if (!regex.test(input)) {
 errorDiv.textContent = '⚠️ Formato incorrecto. Debe ser P + 7 dígitos + 1 letra (ej: P2402200F)';
@@ -1299,7 +1471,6 @@ document.getElementById('modalCorregirNIF').classList.remove('show');
 autocompletarNIFAyuntamiento();
 notificar('NIF de <strong>' + nifAyuntamientoActual + '</strong> corregido a <strong>' + input + '</strong>', 'exito', 'NIF guardado');
 });
-
 document.getElementById('btnRestaurarNIF').addEventListener('click', function() {
 if (!nifAyuntamientoActual) return;
 confirmarApp('¿Restaurar el NIF calculado automáticamente para ' + nifAyuntamientoActual + '?\n\nSe eliminará la corrección manual.', {
@@ -1315,7 +1486,6 @@ autocompletarNIFAyuntamiento();
 notificar('NIF de <strong>' + nifAyuntamientoActual + '</strong> restaurado al cálculo automático.', 'info', 'NIF restaurado');
 });
 });
-
 function renderNIFsCorregidos() {
 const cont = document.getElementById('listaNIFsCorregidos');
 if (!cont) return;
@@ -1334,10 +1504,9 @@ html += '<td style="text-align:center;"><button class="btn small danger" onclick
 html += '</tr>';
 });
 html += '</tbody></table>';
-html += '<p style="font-size:0.82rem; color:var(--muted); margin-top:0.75rem;">ℹ️ Total: <strong>' + keys.length + '</strong> NIF(s) corregidos manualmente. Estos valores tienen prioridad sobre el cálculo automático.</p>';
+html += '<p style="font-size:0.82rem; color:var(--muted); margin-top:0.75rem;">ℹ️ Total: <strong>' + keys.length + '</strong> NIF(s) corregidos manualmente.</p>';
 cont.innerHTML = html;
 }
-
 function eliminarNIFCorregido(ayto) {
 confirmarApp('¿Eliminar la corrección manual del NIF de ' + ayto + '?\n\nSe volverá al cálculo automático.', {
 titulo: '🗑️ Eliminar corrección',
@@ -1351,7 +1520,6 @@ renderNIFsCorregidos();
 notificar('Corrección de NIF de <strong>' + ayto + '</strong> eliminada.', 'info', 'Corrección eliminada');
 });
 }
-
 function cambiarTipoSolicitante() {
 const t = document.getElementById('p_tipo_solicitante').value;
 const ca = document.getElementById('campo_ayuntamiento');
@@ -2399,6 +2567,53 @@ html += '</tr>';
 html += '</tbody>';
 tabla.innerHTML = html;
 }
+function imprimirCalendario() {
+const tabla = document.getElementById('tablaCalendario');
+const mesLabel = document.getElementById('calendarioMes').textContent;
+if (!tabla) { notificar('No hay calendario para imprimir.', 'aviso', 'Calendario vacío'); return; }
+let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Calendario - ' + mesLabel + '</title>';
+html += '<style>body { font-family: Arial, sans-serif; padding: 10mm; margin: 0; @page { size: A4 landscape; margin: 10mm; } }';
+html += 'h1 { text-align: center; font-size: 16pt; margin-bottom: 5px; color: #15407a; }';
+html += 'h2 { text-align: center; font-size: 12pt; margin-bottom: 15px; font-weight: normal; color: #6b7280; }';
+html += '.leyenda { display: flex; gap: 15px; justify-content: center; margin-bottom: 15px; font-size: 10pt; }';
+html += '.leyenda span { display: flex; align-items: center; gap: 5px; }';
+html += '.leyenda .box { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #ccc; }';
+html += 'table { width: 100%; border-collapse: collapse; font-size: 8pt; }';
+html += 'th, td { border: 1px solid #ccc; padding: 2px 3px; text-align: center; }';
+html += 'th { background: #f9fafb; font-weight: 600; font-size: 7pt; }';
+html += 'th.fin-semana { background: #e5e7eb; }';
+html += 'td.fin-semana { background: #f3f4f6; }';
+html += 'td.dia-almacen { background: #d4edda; }';
+html += 'td.dia-prestado { background: #fff3cd; }';
+html += 'td.dia-averiado { background: #f8d7da; }';
+html += 'td.dia-cedido { background: #ede9fe; }';
+html += 'td.dia-baja { background: #e5e7eb; }';
+html += 'td.dia-vacio { background: #fff; }';
+html += '.fila-articulo { font-weight: 600; text-align: left; min-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }';
+html += '.fila-articulo.motor { background: #fef3c7; }';
+html += '.fila-articulo.baja { background: #f3f4f6; opacity: 0.6; }';
+html += '@media print { body { padding: 5mm; } .no-print { display: none; } }';
+html += '</style></head><body>';
+html += '<h1>🏛️ Calendario de Préstamos - Diputación de León</h1>';
+html += '<h2>' + mesLabel + '</h2>';
+html += '<div class="leyenda">';
+html += '<span><div class="box" style="background:#d4edda;"></div> En almacén</span>';
+html += '<span><div class="box" style="background:#fff3cd;"></div> Prestado</span>';
+html += '<span><div class="box" style="background:#f8d7da;"></div> Averiado</span>';
+html += '<span><div class="box" style="background:#ede9fe;"></div> Cedido</span>';
+html += '<span><div class="box" style="background:#e5e7eb;"></div> De baja</span>';
+html += '<span><div class="box" style="background:#f3f4f6;"></div> Fin de semana</span>';
+html += '</div>';
+html += tabla.outerHTML;
+html += '<div class="no-print" style="text-align:center; margin-top:20px;"><button onclick="window.print()" style="padding:10px 20px; font-size:12pt; background:#1e5aa8; color:white; border:none; border-radius:6px; cursor:pointer;">🖨️ Imprimir</button> <button onclick="window.close()" style="padding:10px 20px; font-size:12pt; background:#6b7280; color:white; border:none; border-radius:6px; cursor:pointer; margin-left:10px;">Cerrar</button></div>';
+html += '</body></html>';
+const ventana = window.open('', '_blank', 'width=1200,height=800');
+if (!ventana) { notificar('Permita las ventanas emergentes en su navegador.', 'error', 'Ventana bloqueada'); return; }
+ventana.document.write(html);
+ventana.document.close();
+setTimeout(function() { ventana.print(); }, 500);
+}
+function cerrarCalendarioPrint() { document.getElementById('calendarioPrint').classList.remove('active'); document.getElementById('dashboard').classList.add('active'); document.querySelector('nav button').classList.add('active'); }
 function abrirModalCamaraQR(selectElement) {
 if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') { notificar('El escaneo QR requiere conexión segura (HTTPS).', 'error', 'Conexión no segura'); return; }
 if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { notificar('Su navegador no permite el acceso a la cámara.', 'error', 'Cámara no disponible'); return; }
