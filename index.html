@@ -208,7 +208,7 @@ th { background:#f9fafb; font-weight:600; }
 .albaran-seccion { page-break-inside: avoid; }
 @page { size: A4; margin: 8mm; }
 @media print { body { background: white; padding: 0; margin: 0; } header, nav, main > .tab:not(.albaran-tab), #toast-container, #icono-preview, .no-print { display: none !important; } .albaran-tab { display: block !important; } .albaran-print { padding: 0; max-width: 100%; } }
-@media (max-width:600px) { .row > * { min-width:100%; } table { font-size:.75rem; } th,td { padding:.35rem; } .contador { display:block; margin-left:0; margin-top:.25rem; } #toast-container { top:auto; bottom:1rem; right:.5rem; left:.5rem; max-width:none; } .devolucion-card .info-grid { grid-template-columns:1fr; } .estado-sync { top:.5rem; right:.5rem; font-size:.65rem; } .inv-tabla { font-size:.72rem; table-layout:auto; } .inv-tabla th:nth-child(1),.inv-tabla td:nth-child(1),.inv-tabla th:nth-child(2),.inv-tabla td:nth-child(2),.inv-tabla th:nth-child(3),.inv-tabla td:nth-child(3),.inv-tabla th:nth-child(4),.inv-tabla td:nth-child(4),.inv-tabla th:nth-child(5),.inv-tabla td:nth-child(5) { width:auto; } .inv-tabla th,.inv-tabla td { padding:.4rem; } .inv-tabla .descripcion-celda { max-width:100px; } .icono-articulo { width:22px; height:22px; margin-right:4px; } button.btn.small { padding:.25rem .4rem; font-size:.7rem; } #icono-preview img { width:140px; height:140px; } .listado-opciones { grid-template-columns:1fr 1fr; } nav button { font-size:.72rem; min-width:65px; padding:.7rem .3rem; } .firma-canvas { height: 150px; } }
+@media (max-width:600px) { .row > * { min-width:100%; } table { font-size:.75rem; } th,td { padding:.35rem; } .contador { display:block; margin-left:0; margin-top:.25rem; } #toast-container { top:auto; bottom:1rem; right:.5rem; left:.5rem; max-width:none; } .devolucion-card .info-grid { grid-template-columns:1fr; } .estado-sync { top:.5rem; right:.5rem; font-size:.65rem; } .inv-tabla { font-size:.72rem; table-layout:auto; } .inv-tabla th,.inv-tabla td { padding:.4rem; } .inv-tabla .descripcion-celda { max-width:100px; } .icono-articulo { width:22px; height:22px; margin-right:4px; } button.btn.small { padding:.25rem .4rem; font-size:.7rem; } #icono-preview img { width:140px; height:140px; } .listado-opciones { grid-template-columns:1fr 1fr; } nav button { font-size:.72rem; min-width:65px; padding:.7rem .3rem; } .firma-canvas { height: 150px; } }
 .gest-albaran-row { display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem; border-bottom:1px solid var(--border); cursor:pointer; transition:background .15s; background:#fff; }
 .gest-albaran-row:hover { background:#f0f9ff; }
 .gest-albaran-row.seleccionado { background:#eff6ff; border-left:4px solid var(--primary); }
@@ -255,7 +255,6 @@ th { background:#f9fafb; font-weight:600; }
 .seccion-listados { margin-bottom:1.5rem; }
 .seccion-listados h3 { color:var(--primary-dark); font-size:1rem; margin-bottom:.75rem; padding-bottom:.5rem; border-bottom:1px solid var(--border); }
 .aviso-motor { background:#fef3c7; border:1px solid #fbbf24; border-radius:6px; padding:0.5rem 0.75rem; margin-top:0.5rem; font-size:0.82rem; color:#92400e; }
-.baja-motivo { font-size:0.78rem; color:var(--danger); font-style:italic; margin-top:2px; }
 .tabla-bajas { width:100%; border-collapse:collapse; font-size:0.88rem; }
 .tabla-bajas th { background:#f3f4f6; padding:0.5rem; text-align:left; border-bottom:2px solid var(--border); }
 .tabla-bajas td { padding:0.5rem; border-bottom:1px solid var(--border); }
@@ -328,10 +327,10 @@ th { background:#f9fafb; font-weight:600; }
 <div id="dni_error" style="font-size:0.78rem; color:var(--danger); margin-top:2px; display:none;">⚠️ Introduzca 8 números</div>
 <div id="campo_nif" class="campo-oculto" style="display:flex; gap:0.3rem; align-items:flex-end;">
 <div style="width:60px;"><input type="text" id="p_nif_prefijo" value="24" readonly title="Prefijo del NIF" style="margin-bottom:0; text-align:center; font-weight:bold; background:#f0f9ff; border-color:var(--primary);"></div>
-<div style="flex:1;"><input type="text" id="p_nif_numero" placeholder="5 dígitos" maxlength="5" inputmode="numeric" pattern="[0-9]*" oninput="validarNIF()" style="margin-bottom:0;"></div>
-<div style="width:45px;"><input type="text" id="p_nif_letra" readonly placeholder="A" style="margin-bottom:0; text-align:center; font-weight:bold; font-size:1.1rem; background:#f0f9ff; border-color:var(--primary);"></div>
+<div style="flex:1;"><input type="text" id="p_nif_numero" placeholder="7 dígitos" maxlength="7" inputmode="numeric" pattern="[0-9]*" oninput="validarNIF()" style="margin-bottom:0;"></div>
+<div style="width:45px;"><input type="text" id="p_nif_letra" placeholder="A" maxlength="1" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')" style="margin-bottom:0; text-align:center; font-weight:bold; font-size:1.1rem; background:#f0f9ff; border-color:var(--primary);"></div>
 </div>
-<div id="nif_error" style="font-size:0.78rem; color:var(--danger); margin-top:2px; display:none;">⚠️ Introduzca 5 números</div>
+<div id="nif_error" style="font-size:0.78rem; color:var(--danger); margin-top:2px; display:none;">⚠️ Introduzca 7 números</div>
 </div>
 </div>
 <div class="row">
@@ -727,7 +726,13 @@ const STORAGE_KEY = 'dipuleon_prestamos_v1';
 let datos = { articulos: [], unidades: [], prestamos: [], nextId: { articulo: 1, unidad: 1, prestamo: 1 } };
 const AYUNTAMIENTOS_LEON = ["Acebedo","Algadefe","Alija del Infantado","Almanza","Antigua, La","Ardón","Arganza","Astorga","Balboa","Bañeza, La","Barjas","Barrios de Luna, Los","Bembibre","Benavides","Benuza","Bercianos del Páramo","Bercianos del Real Camino","Berlanga del Bierzo","Boca de Huérgano","Boñar","Borrenes","Brazuelo","Burgo Ranero, El","Burón","Bustillo del Páramo","Cabañas Raras","Cabreros del Río","Cabrillanes","Cacabelos","Calzada del Coto","Campazas","Campo de Villavidel","Camponaraya","Candín","Cármenes","Carracedelo","Carrizo","Carrocera","Carucedo","Castilfalé","Castrillo de Cabrera","Castrillo de la Valduerna","Castrocalbón","Castrocontrigo","Castropodame","Castrotierra de Valmadrigal","Cea","Cebanico","Cebrones del Río","Chozas de Abajo","Cistierna","Congosto","Corbillos de los Oteros","Corullón","Crémenes","Cuadros","Cubillas de los Oteros","Cubillas de Rueda","Cubillos del Sil","Destriana","Encinedo","Ercina, La","Escobar de Campos","Fabero","Folgoso de la Ribera","Fresno de la Vega","Fuentes de Carbajal","Garrafe de Torío","Gordaliza del Pino","Gordoncillo","Gradefes","Grajal de Campos","Gusendos de los Oteros","Hospital de Órbigo","Igüeña","Izagre","Joarilla de las Matas","Laguna Dalga","Laguna de Negrillos","León","Llamas de la Ribera","Lucillo","Luyego","Magaz de Cepeda","Mansilla de las Mulas","Mansilla Mayor","Maraña","Matadeón de los Oteros","Matallana de Torío","Matanza","Molinaseca","Murias de Paredes","Noceda del Bierzo","Oencia","Omañas, Las","Onzonilla","Oseja de Sajambre","Pajares de los Oteros","Palacios de la Valduerna","Palacios del Sil","Páramo del Sil","Peranzanes","Pobladura de Pelayo García","Pola de Gordón, La","Ponferrada","Posada de Valdeón","Pozuelo del Páramo","Prado de la Guzpeña","Priaranza del Bierzo","Prioro","Puebla de Lillo","Puente de Domingo Flórez","Quintana del Castillo","Quintana del Marco","Quintana y Congosto","Regueras de Arriba","Reyero","Riaño","Riego de la Vega","Riello","Rioseco de Tapia","Robla, La","Roperuelos del Páramo","Sabero","Sahagún","San Adrián del Valle","San Andrés del Rabanedo","San Cristóbal de la Polantera","San Emiliano","San Esteban de Nogales","San Justo de la Vega","San Millán de los Caballeros","San Pedro Bercianos","Sancedo","Santa Colomba de Curueño","Santa Colomba de Somoza","Santa Cristina de Valmadrigal","Santa Elena de Jamuz","Santa María de la Isla","Santa María de Ordás","Santa María del Monte de Cea","Santa María del Páramo","Santa Marina del Rey","Santas Martas","Santiago Millas","Santovenia de la Valdoncina","Sariegos","Sena de Luna","Sobrado","Soto de la Vega","Soto y Amío","Toral de los Guzmanes","Toral de los Vados","Toreno","Torre del Bierzo","Trabadelo","Truchas","Turcia","Urdiales del Páramo","Val de San Lorenzo","Valdefresno","Valdefuentes del Páramo","Valdelugueros","Valdemora","Valdepiélago","Valdepolo","Valderas","Valderrey","Valderrueda","Valdesamario","Valdevimbre","Valencia de Don Juan","Vallecillo","Valverde de la Virgen","Valverde-Enrique","Vecilla, La","Vega de Espinareda","Vega de Infanzones","Vega de Valcarce","Vegacervera","Vegaquemada","Vegas del Condado","Villablino","Villabraz","Villadangos del Páramo","Villademor de la Vega","Villafranca del Bierzo","Villagatón","Villamandos","Villamanín","Villamañán","Villamartín de Don Sancho","Villamejil","Villamol","Villamontán de la Valduerna","Villanueva de las Manzanas","Villaobispo de Otero","Villaornate y Castro","Villaquejida","Villaquilambre","Villarejo de Órbigo","Villares de Órbigo","Villasabariego","Villaselán","Villaturiel","Villazala","Villazanzo de Valderaduey","Zotes del Páramo"];
 const CODIGOS_INE_AYUNTAMIENTOS = {
-"Acebedo":"24001","Algadefe":"24002","Alija del Infantado":"24003","Almanza":"24004","Antigua, La":"24005","Ardón":"24006","Arganza":"24007","Astorga":"24008","Balboa":"24009","Bañeza, La":"24010","Barjas":"24011","Barrios de Luna, Los":"24012","Bembibre":"24013","Benavides":"24014","Benuza":"24015","Bercianos del Páramo":"24016","Bercianos del Real Camino":"24017","Berlanga del Bierzo":"24018","Boca de Huérgano":"24019","Boñar":"24022","Borrenes":"24021","Brazuelo":"24022","Burgo Ranero, El":"24023","Burón":"24024","Bustillo del Páramo":"24025","Cabañas Raras":"24026","Cabreros del Río":"24027","Cabrillanes":"24028","Cacabelos":"24029","Calzada del Coto":"24030","Campazas":"24031","Campo de Villavidel":"24032","Camponaraya":"24033","Candín":"24034","Cármenes":"24035","Carracedelo":"24036","Carrizo":"24037","Carrocera":"24038","Carucedo":"24039","Castilfalé":"24040","Castrillo de Cabrera":"24041","Castrillo de la Valduerna":"24042","Castrocalbón":"24043","Castrocontrigo":"24044","Castropodame":"24045","Castrotierra de Valmadrigal":"24046","Cea":"24047","Cebanico":"24048","Cebrones del Río":"24049","Chozas de Abajo":"24050","Cistierna":"24051","Congosto":"24052","Corbillos de los Oteros":"24053","Corullón":"24054","Crémenes":"24055","Cuadros":"24056","Cubillas de los Oteros":"24057","Cubillas de Rueda":"24058","Cubillos del Sil":"24059","Destriana":"24060","Encinedo":"24061","Ercina, La":"24062","Escobar de Campos":"24063","Fabero":"24064","Folgoso de la Ribera":"24065","Fresno de la Vega":"24066","Fuentes de Carbajal":"24067","Garrafe de Torío":"24068","Gordaliza del Pino":"24069","Gordoncillo":"24070","Gradefes":"24071","Grajal de Campos":"24072","Gusendos de los Oteros":"24073","Hospital de Órbigo":"24074","Igüeña":"24075","Izagre":"24076","Joarilla de las Matas":"24077","Laguna Dalga":"24078","Laguna de Negrillos":"24079","León":"24091","Llamas de la Ribera":"24092","Lucillo":"24093","Luyego":"24094","Magaz de Cepeda":"24095","Mansilla de las Mulas":"24096","Mansilla Mayor":"24097","Maraña":"24098","Matadeón de los Oteros":"24099","Matallana de Torío":"24100","Matanza":"24101","Molinaseca":"24102","Murias de Paredes":"24103","Noceda del Bierzo":"24104","Oencia":"24105","Omañas, Las":"24106","Onzonilla":"24107","Oseja de Sajambre":"24108","Pajares de los Oteros":"24109","Palacios de la Valduerna":"24110","Palacios del Sil":"24111","Páramo del Sil":"24112","Peranzanes":"24113","Pobladura de Pelayo García":"24114","Pola de Gordón, La":"24115","Ponferrada":"24116","Posada de Valdeón":"24117","Pozuelo del Páramo":"24118","Prado de la Guzpeña":"24119","Priaranza del Bierzo":"24120","Prioro":"24121","Puebla de Lillo":"24122","Puente de Domingo Flórez":"24123","Quintana del Castillo":"24124","Quintana del Marco":"24125","Quintana y Congosto":"24126","Regueras de Arriba":"24127","Reyero":"24128","Riaño":"24129","Riego de la Vega":"24130","Riello":"24131","Rioseco de Tapia":"24132","Robla, La":"24133","Roperuelos del Páramo":"24134","Sabero":"24135","Sahagún":"24136","San Adrián del Valle":"24137","San Andrés del Rabanedo":"24138","San Cristóbal de la Polantera":"24139","San Emiliano":"24140","San Esteban de Nogales":"24141","San Justo de la Vega":"24142","San Millán de los Caballeros":"24143","San Pedro Bercianos":"24144","Sancedo":"24145","Santa Colomba de Curueño":"24146","Santa Colomba de Somoza":"24147","Santa Cristina de Valmadrigal":"24148","Santa Elena de Jamuz":"24149","Santa María de la Isla":"24150","Santa María de Ordás":"24151","Santa María del Monte de Cea":"24152","Santa María del Páramo":"24153","Santa Marina del Rey":"24154","Santas Martas":"24155","Santiago Millas":"24156","Santovenia de la Valdoncina":"24157","Sariegos":"24158","Sena de Luna":"24159","Sobrado":"24160","Soto de la Vega":"24161","Soto y Amío":"24162","Toral de los Guzmanes":"24163","Toral de los Vados":"24164","Toreno":"24165","Torre del Bierzo":"24166","Trabadelo":"24167","Truchas":"24168","Turcia":"24169","Urdiales del Páramo":"24170","Val de San Lorenzo":"24171","Valdefresno":"24172","Valdefuentes del Páramo":"24173","Valdelugueros":"24174","Valdemora":"24175","Valdepiélago":"24176","Valdepolo":"24177","Valderas":"24178","Valderrey":"24179","Valderrueda":"24180","Valdesamario":"24181","Valdevimbre":"24182","Valencia de Don Juan":"24183","Vallecillo":"24184","Valverde de la Virgen":"24185","Valverde-Enrique":"24186","Vecilla, La":"24187","Vega de Espinareda":"24188","Vega de Infanzones":"24189","Vega de Valcarce":"24190","Vegacervera":"24191","Vegaquemada":"24192","Vegas del Condado":"24193","Villablino":"24194","Villabraz":"24195","Villadangos del Páramo":"24196","Villademor de la Vega":"24197","Villafranca del Bierzo":"24198","Villagatón":"24199","Villamandos":"24211","Villamanín":"24901","Villamañán":"24212","Villamartín de Don Sancho":"24213","Villamejil":"24214","Villamol":"24215","Villamontán de la Valduerna":"24216","Villanueva de las Manzanas":"24217","Villaobispo de Otero":"24218","Villaornate y Castro":"24219","Villaquejida":"24220","Villaquilambre":"24221","Villarejo de Órbigo":"24222","Villares de Órbigo":"24223","Villasabariego":"24224","Villaselán":"24225","Villaturiel":"24226","Villazala":"24227","Villazanzo de Valderaduey":"24228","Zotes del Páramo":"24229"
+"Acebedo":"24001","Algadefe":"24002","Alija del Infantado":"24003","Almanza":"24004","Antigua, La":"24005","Ardón":"24006","Arganza":"24007","Astorga":"24008","Balboa":"24009","Bañeza, La":"24010","Barjas":"24011","Barrios de Luna, Los":"24012","Bembibre":"24013","Benavides":"24014","Benuza":"24015","Bercianos del Páramo":"24016","Bercianos del Real Camino":"24017","Berlanga del Bierzo":"24018","Boca de Huérgano":"24019","Boñar":"24022","Borrenes":"24021","Brazuelo":"24023","Burgo Ranero, El":"24024","Burón":"24025","Bustillo del Páramo":"24026","Cabañas Raras":"24027","Cabreros del Río":"24028","Cabrillanes":"24029","Cacabelos":"24030","Calzada del Coto":"24031","Campazas":"24032","Campo de Villavidel":"24033","Camponaraya":"24034","Candín":"24035","Cármenes":"24036","Carracedelo":"24037","Carrizo":"24038","Carrocera":"24039","Carucedo":"24040","Castilfalé":"24041","Castrillo de Cabrera":"24042","Castrillo de la Valduerna":"24043","Castrocalbón":"24044","Castrocontrigo":"24045","Castropodame":"24046","Castrotierra de Valmadrigal":"24047","Cea":"24048","Cebanico":"24049","Cebrones del Río":"24050","Chozas de Abajo":"24051","Cistierna":"24052","Congosto":"24053","Corbillos de los Oteros":"24054","Corullón":"24055","Crémenes":"24056","Cuadros":"24057","Cubillas de los Oteros":"24058","Cubillas de Rueda":"24059","Cubillos del Sil":"24060","Destriana":"24061","Encinedo":"24062","Ercina, La":"24063","Escobar de Campos":"24064","Fabero":"24065","Folgoso de la Ribera":"24066","Fresno de la Vega":"24067","Fuentes de Carbajal":"24068","Garrafe de Torío":"24069","Gordaliza del Pino":"24070","Gordoncillo":"24071","Gradefes":"24072","Grajal de Campos":"24073","Gusendos de los Oteros":"24074","Hospital de Órbigo":"24075","Igüeña":"24076","Izagre":"24077","Joarilla de las Matas":"24078","Laguna Dalga":"24079","Laguna de Negrillos":"24080","León":"24091","Llamas de la Ribera":"24092","Lucillo":"24093","Luyego":"24094","Magaz de Cepeda":"24095","Mansilla de las Mulas":"24096","Mansilla Mayor":"24097","Maraña":"24098","Matadeón de los Oteros":"24099","Matallana de Torío":"24100","Matanza":"24101","Molinaseca":"24102","Murias de Paredes":"24103","Noceda del Bierzo":"24104","Oencia":"24105","Omañas, Las":"24106","Onzonilla":"24107","Oseja de Sajambre":"24108","Pajares de los Oteros":"24109","Palacios de la Valduerna":"24110","Palacios del Sil":"24111","Páramo del Sil":"24112","Peranzanes":"24113","Pobladura de Pelayo García":"24114","Pola de Gordón, La":"24115","Ponferrada":"24116","Posada de Valdeón":"24117","Pozuelo del Páramo":"24118","Prado de la Guzpeña":"24119","Priaranza del Bierzo":"24120","Prioro":"24121","Puebla de Lillo":"24122","Puente de Domingo Flórez":"24123","Quintana del Castillo":"24124","Quintana del Marco":"24125","Quintana y Congosto":"24126","Regueras de Arriba":"24127","Reyero":"24128","Riaño":"24129","Riego de la Vega":"24130","Riello":"24131","Rioseco de Tapia":"24132","Robla, La":"24133","Roperuelos del Páramo":"24134","Sabero":"24135","Sahagún":"24136","San Adrián del Valle":"24137","San Andrés del Rabanedo":"24138","San Cristóbal de la Polantera":"24139","San Emiliano":"24140","San Esteban de Nogales":"24141","San Justo de la Vega":"24142","San Millán de los Caballeros":"24143","San Pedro Bercianos":"24144","Sancedo":"24145","Santa Colomba de Curueño":"24146","Santa Colomba de Somoza":"24147","Santa Cristina de Valmadrigal":"24148","Santa Elena de Jamuz":"24149","Santa María de la Isla":"24150","Santa María de Ordás":"24151","Santa María del Monte de Cea":"24152","Santa María del Páramo":"24153","Santa Marina del Rey":"24154","Santas Martas":"24155","Santiago Millas":"24156","Santovenia de la Valdoncina":"24157","Sariegos":"24158","Sena de Luna":"24159","Sobrado":"24160","Soto de la Vega":"24161","Soto y Amío":"24162","Toral de los Guzmanes":"24163","Toral de los Vados":"24164","Toreno":"24165","Torre del Bierzo":"24166","Trabadelo":"24167","Truchas":"24168","Turcia":"24169","Urdiales del Páramo":"24170","Val de San Lorenzo":"24171","Valdefresno":"24172","Valdefuentes del Páramo":"24173","Valdelugueros":"24174","Valdemora":"24175","Valdepiélago":"24176","Valdepolo":"24177","Valderas":"24178","Valderrey":"24179","Valderrueda":"24180","Valdesamario":"24181","Valdevimbre":"24182","Valencia de Don Juan":"24183","Vallecillo":"24184","Valverde de la Virgen":"24185","Valverde-Enrique":"24186","Vecilla, La":"24187","Vega de Espinareda":"24188","Vega de Infanzones":"24189","Vega de Valcarce":"24190","Vegacervera":"24191","Vegaquemada":"24192","Vegas del Condado":"24193","Villablino":"24194","Villabraz":"24195","Villadangos del Páramo":"24196","Villademor de la Vega":"24197","Villafranca del Bierzo":"24198","Villagatón":"24199","Villamandos":"24200","Villamanín":"24201","Villamañán":"24202","Villamartín de Don Sancho":"24203","Villamejil":"24204","Villamol":"24205","Villamontán de la Valduerna":"24206","Villamoratiel de las Matas":"24207","Villanueva de las Manzanas":"24208","Villaobispo de Otero":"24209","Villaornate y Castro":"24210","Villaquejida":"24211","Villaquilambre":"24212","Villarejo de Órbigo":"24213","Villares de Órbigo":"24214","Villasabariego":"24215","Villaselán":"24216","Villaturiel":"24217","Villazala":"24218","Villazanzo de Valderaduey":"24219","Zotes del Páramo":"24220"
+};
+// Tabla de CIFs OFICIALES verificados (la letra de control de entidades locales no siempre coincide con el cálculo estándar).
+// Añade aquí los CIFs oficiales conforme los verifiques; los que no estén se calcularán automáticamente con el algoritmo de la Orden EHA/451/2008.
+const NIFS_OFICIALES = {
+"Boñar":"P2402200F",
+"León":"P2409100A"
 };
 const ICONOS_IMAGEN = {'arco':'arco','arco_muy_nuevo':'arco_muy_nuevo','carpa_hinchable':'carpa_hinchable','carpa_metalica':'carpa_metalica','podio':'podio','pancarta':'pancarta','mesa_pingpon':'mesa_pingpon','tatami':'tatami','balon':'balon','red':'red','cono':'cono','motor_inflador':'motor_inflador','estaca':'estaca'};
 const ICONOS_EMOJI = {'arco':'🏁','arco_muy_nuevo':'🏁','carpa_hinchable':'🎪','carpa_metalica':'⛺','podio':'🏆','pancarta':'🪧','mesa_pingpon':'🏓','tatami':'🥋','balon':'⚽','red':'🥅','cono':'🔶','motor_inflador':'🔌','estaca':'🚩','default':'📦'};
@@ -1093,27 +1098,65 @@ const inputNueva = document.getElementById(inputId);
 if (sel.value === '__nueva__') { inputNueva.classList.remove('campo-oculto'); inputNueva.value = ''; inputNueva.focus(); }
 else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
 }
-function calcularLetraNIF(numeroCompleto) {
-const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
-return letras.charAt(numeroCompleto % 23);
+// ===== ALGORITMO OFICIAL NIF CORPORACIONES LOCALES (Orden EHA/451/2008) =====
+function calcularLetraNIFCorporacionLocal(digitos7) {
+// digitos7 debe ser un string de 7 dígitos (sin la P inicial)
+// Ejemplo: "2409100" para el Ayuntamiento de León
+const digitos = digitos7.split('').map(function(d) { return parseInt(d); });
+if (digitos.length !== 7) return null;
+
+// A = suma de dígitos en posiciones pares (2ª, 4ª, 6ª) → índices 1, 3, 5
+const A = digitos[1] + digitos[3] + digitos[5];
+
+// B = para cada dígito en posiciones impares (1ª, 3ª, 5ª, 7ª) → índices 0, 2, 4, 6:
+// multiplicar por 2; si resultado > 9, sumar sus dos dígitos (equivalente a restar 9)
+let B = 0;
+[0, 2, 4, 6].forEach(function(idx) {
+let valor = digitos[idx] * 2;
+if (valor > 9) valor = valor - 9; // equivalente a sumar los dos dígitos
+B += valor;
+});
+
+// C = A + B
+const C = A + B;
+
+// Dígito de control: (10 - (C % 10)) % 10
+const digitoControl = (10 - (C % 10)) % 10;
+
+// Equivalencia: 0=J, 1=A, 2=B, 3=C, 4=D, 5=E, 6=F, 7=G, 8=H, 9=I
+const equivalencia = ['J', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+return equivalencia[digitoControl];
 }
+
 function obtenerNIFAyuntamiento(nombreAyuntamiento) {
+// Si está en la tabla oficial, usar ese NIF
+if (NIFS_OFICIALES[nombreAyuntamiento]) return NIFS_OFICIALES[nombreAyuntamiento];
+
 const codigoINE = CODIGOS_INE_AYUNTAMIENTOS[nombreAyuntamiento];
 if (!codigoINE) return null;
-const numeroCompleto = parseInt(codigoINE);
-const letra = calcularLetraNIF(numeroCompleto);
-return 'P' + codigoINE + letra;
+
+// Formato NIF ayuntamiento: P + código_INE_5dígitos + "00" + letra
+// Ejemplo: León → código INE 24091 → NIF P2409100 + letra
+const digitos7 = codigoINE + '00'; // "2409100"
+const letra = calcularLetraNIFCorporacionLocal(digitos7);
+return 'P' + digitos7 + letra;
 }
+
 function autocompletarNIFAyuntamiento() {
 const nombreAyto = document.getElementById('p_ayuntamiento').value;
 if (!nombreAyto) { document.getElementById('p_nif_numero').value = ''; document.getElementById('p_nif_letra').value = ''; return; }
 const nif = obtenerNIFAyuntamiento(nombreAyto);
-if (nif) {
-const codigoINE = nif.substring(1, 8);
-const letra = nif.substring(8);
-document.getElementById('p_nif_numero').value = codigoINE.substring(2);
+if (nif && nif.length === 9) {
+// NIF = P + 7 dígitos + letra → ej: P2409100A
+const digitos7 = nif.substring(1, 8);   // "2409100"
+const letra = nif.substring(8);         // "A"
+document.getElementById('p_nif_prefijo').value = 'P24';
+document.getElementById('p_nif_numero').value = digitos7.substring(2);  // "09100" (últimos 5)
 document.getElementById('p_nif_letra').value = letra;
 document.getElementById('nif_error').style.display = 'none';
+if (!NIFS_OFICIALES[nombreAyto]) {
+notificar('NIF calculado automáticamente (algoritmo Orden EHA/451/2008). Verifique la letra <strong>' + letra + '</strong>.', 'aviso', 'NIF calculado');
+}
 } else {
 document.getElementById('p_nif_numero').value = '';
 document.getElementById('p_nif_letra').value = '';
@@ -1155,7 +1198,7 @@ if (radioDni) radioDni.checked = true;
 cambiarTipoDocumento();
 if (prefijoInput) prefijoInput.value = '24';
 const nifInput = document.getElementById('p_nif_numero');
-if (nifInput) nifInput.placeholder = '12345';
+if (nifInput) nifInput.placeholder = '7 dígitos';
 }
 function cambiarTipoSolicitanteCesion() {
 const t = document.getElementById('c_tipo_solicitante').value;
@@ -1221,14 +1264,23 @@ const letraInput = document.getElementById('p_nif_letra');
 const errorDiv = document.getElementById('nif_error');
 const prefijoInput = document.getElementById('p_nif_prefijo');
 let valor = input.value.replace(/[^0-9]/g, ''); input.value = valor;
-if (valor.length === 5) {
-const digitosPrefijo = prefijoInput.value.replace(/[^0-9]/g, '');
-const numeroCompleto = parseInt(digitosPrefijo + valor);
+if (valor.length === 7) {
+// Para ayuntamientos (prefijo P24), usar algoritmo de corporaciones locales
+if (prefijoInput.value === 'P24') {
+const letra = calcularLetraNIFCorporacionLocal(valor);
+if (letra) {
+letraInput.value = letra;
+errorDiv.style.display = 'none';
+}
+} else {
+// Para otros NIFs, usar algoritmo estándar (módulo 23)
+const numeroCompleto = parseInt(prefijoInput.value.replace(/[^0-9]/g, '') + valor);
 const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
 letraInput.value = letras.charAt(numeroCompleto % 23);
 errorDiv.style.display = 'none';
 }
-else if (valor.length > 0 && valor.length < 5) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (5 - valor.length) + ' número' + (5 - valor.length !== 1 ? 's' : ''); }
+}
+else if (valor.length > 0 && valor.length < 7) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (7 - valor.length) + ' número' + (7 - valor.length !== 1 ? 's' : ''); }
 else { letraInput.value = ''; errorDiv.style.display = 'none'; }
 }
 function obtenerDNIfull() {
@@ -1243,7 +1295,7 @@ return numero;
 const prefijo = document.getElementById('p_nif_prefijo').value;
 const numero = document.getElementById('p_nif_numero').value.trim();
 const letra = document.getElementById('p_nif_letra').value.trim().toUpperCase();
-if (numero.length === 5 && letra) return prefijo + numero + letra;
+if (numero.length === 7 && letra) return prefijo + numero + letra;
 return prefijo + numero;
 }
 }
