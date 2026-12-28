@@ -23,7 +23,7 @@ header p { font-size:.85rem; opacity:.9; }
 .estado-sync.error .punto { background:#f87171; }
 @keyframes parp { 0%,100%{opacity:1;} 50%{opacity:.3;} }
 nav { display:flex; background:#fff; border-bottom:1px solid var(--border); overflow-x:auto; }
-nav button { flex:1; min-width:90px; padding:.8rem .4rem; background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; font-size:.85rem; color:var(--muted); font-weight:500; }
+nav button { flex:1; min-width:85px; padding:.8rem .4rem; background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; font-size:.82rem; color:var(--muted); font-weight:500; white-space:nowrap; }
 nav button.active { color:var(--primary); border-bottom-color:var(--primary); }
 main { padding:1rem; max-width:1200px; margin:0 auto; }
 .tab { display:none; }
@@ -71,9 +71,6 @@ button.btn.outline:hover { background:var(--primary); color:#fff; }
 table { width:100%; border-collapse:collapse; font-size:.85rem; }
 th,td { padding:.5rem; text-align:left; border-bottom:1px solid var(--border); }
 th { background:#f9fafb; font-weight:600; }
-th.sortable { cursor:pointer; user-select:none; }
-th.sortable:hover { background:#e5e7eb; }
-th .sort-icon { margin-left:4px; font-size:.7rem; }
 .alert { padding:.75rem; border-radius:6px; margin-bottom:1rem; font-size:.85rem; }
 .alert.warn { background:#fef3c7; color:#92400e; }
 .alert.info { background:#dbeafe; color:#1e40af; }
@@ -157,16 +154,18 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 .qr-card .qr-nombre { font-weight:600; font-size:.9rem; margin-top:.5rem; }
 #qr-reader { width:100%; max-width:500px; margin:0 auto; }
 .calendario-wrap { overflow-x:auto; }
-.calendario { border-collapse:collapse; font-size:.75rem; min-width:800px; }
-.calendario th,.calendario td { border:1px solid var(--border); padding:3px 4px; text-align:center; min-width:28px; }
-.calendario th { background:#f9fafb; font-weight:600; font-size:.7rem; }
+.calendario { border-collapse:collapse; font-size:.72rem; min-width:900px; }
+.calendario th,.calendario td { border:1px solid var(--border); padding:3px 4px; text-align:center; min-width:26px; }
+.calendario th { background:#f9fafb; font-weight:600; font-size:.68rem; }
 .calendario th.fin-semana { background:#e5e7eb; }
 .calendario td.fin-semana { background:#f3f4f6; }
 .calendario td.dia-almacen { background:#d4edda; }
 .calendario td.dia-prestado { background:#fff3cd; cursor:pointer; }
 .calendario td.dia-averiado { background:#f8d7da; }
+.calendario td.dia-cedido { background:#ede9fe; }
 .calendario td.dia-vacio { background:#fff; }
-.calendario .fila-articulo { font-weight:600; text-align:left; min-width:150px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px; }
+.calendario .fila-articulo { font-weight:600; text-align:left; min-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
+.calendario .fila-articulo.motor { background:#fef3c7; }
 .calendario-leyenda { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; font-size:.85rem; }
 .calendario-leyenda span { display:flex; align-items:center; gap:.4rem; }
 .calendario-leyenda .box { width:16px; height:16px; border-radius:3px; border:1px solid var(--border); }
@@ -207,9 +206,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 .albaran-seccion { page-break-inside: avoid; }
 @page { size: A4; margin: 8mm; }
 @media print { body { background: white; padding: 0; margin: 0; } header, nav, main > .tab:not(.albaran-tab), #toast-container, #icono-preview, .no-print { display: none !important; } .albaran-tab { display: block !important; } .albaran-print { padding: 0; max-width: 100%; } }
-@media (max-width:600px) { .row > * { min-width:100%; } table { font-size:.75rem; } th,td { padding:.35rem; } .contador { display:block; margin-left:0; margin-top:.25rem; } #toast-container { top:auto; bottom:1rem; right:.5rem; left:.5rem; max-width:none; } .devolucion-card .info-grid { grid-template-columns:1fr; } .estado-sync { top:.5rem; right:.5rem; font-size:.65rem; } .inv-tabla { font-size:.72rem; table-layout:auto; } .inv-tabla th:nth-child(1),.inv-tabla td:nth-child(1),.inv-tabla th:nth-child(2),.inv-tabla td:nth-child(2),.inv-tabla th:nth-child(3),.inv-tabla td:nth-child(3),.inv-tabla th:nth-child(4),.inv-tabla td:nth-child(4),.inv-tabla th:nth-child(5),.inv-tabla td:nth-child(5) { width:auto; } .inv-tabla th,.inv-tabla td { padding:.4rem; } .inv-tabla .descripcion-celda { max-width:100px; } .icono-articulo { width:22px; height:22px; margin-right:4px; } button.btn.small { padding:.25rem .4rem; font-size:.7rem; } #icono-preview img { width:140px; height:140px; } .listado-opciones { grid-template-columns:1fr 1fr; } nav button { font-size:.75rem; min-width:70px; padding:.7rem .3rem; } .firma-canvas { height: 150px; } }
-
-/* ===== ESTILOS GESTIÓN DEVOLUCIONES ===== */
+@media (max-width:600px) { .row > * { min-width:100%; } table { font-size:.75rem; } th,td { padding:.35rem; } .contador { display:block; margin-left:0; margin-top:.25rem; } #toast-container { top:auto; bottom:1rem; right:.5rem; left:.5rem; max-width:none; } .devolucion-card .info-grid { grid-template-columns:1fr; } .estado-sync { top:.5rem; right:.5rem; font-size:.65rem; } .inv-tabla { font-size:.72rem; table-layout:auto; } .inv-tabla th:nth-child(1),.inv-tabla td:nth-child(1),.inv-tabla th:nth-child(2),.inv-tabla td:nth-child(2),.inv-tabla th:nth-child(3),.inv-tabla td:nth-child(3),.inv-tabla th:nth-child(4),.inv-tabla td:nth-child(4),.inv-tabla th:nth-child(5),.inv-tabla td:nth-child(5) { width:auto; } .inv-tabla th,.inv-tabla td { padding:.4rem; } .inv-tabla .descripcion-celda { max-width:100px; } .icono-articulo { width:22px; height:22px; margin-right:4px; } button.btn.small { padding:.25rem .4rem; font-size:.7rem; } #icono-preview img { width:140px; height:140px; } .listado-opciones { grid-template-columns:1fr 1fr; } nav button { font-size:.72rem; min-width:65px; padding:.7rem .3rem; } .firma-canvas { height: 150px; } }
 .gest-albaran-row { display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem; border-bottom:1px solid var(--border); cursor:pointer; transition:background .15s; background:#fff; }
 .gest-albaran-row:hover { background:#f0f9ff; }
 .gest-albaran-row.seleccionado { background:#eff6ff; border-left:4px solid var(--primary); }
@@ -241,8 +238,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 .gest-resumen .resumen-defectuoso { color:var(--danger); }
 .flecha-expandir { transition:transform 0.2s; font-size:0.8rem; color:var(--muted); margin-right:0.5rem; display:inline-block; }
 .gest-albaran-row.expandido .flecha-expandir { transform:rotate(90deg); }
-
-/* ===== PESTAÑA INSTRUCCIONES ===== */
 .instrucciones-contenido { max-width: 800px; margin: 0 auto; }
 .instrucciones-contenido h3 { color: var(--primary-dark); margin: 1.5rem 0 0.75rem 0; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); font-size: 1.1rem; }
 .instrucciones-contenido h3:first-child { margin-top: 0; }
@@ -255,6 +250,9 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 .instrucciones-contenido .aviso { background: #fef3c7; border-left: 4px solid var(--warning); padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 0 6px 6px 0; }
 .instrucciones-contenido code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
 .instrucciones-contenido kbd { background: #f3f4f6; border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-size: 0.85em; font-family: monospace; }
+.seccion-listados { margin-bottom:1.5rem; }
+.seccion-listados h3 { color:var(--primary-dark); font-size:1rem; margin-bottom:.75rem; padding-bottom:.5rem; border-bottom:1px solid var(--border); }
+.aviso-motor { background:#fef3c7; border:1px solid #fbbf24; border-radius:6px; padding:0.5rem 0.75rem; margin-top:0.5rem; font-size:0.82rem; color:#92400e; }
 </style>
 </head>
 <body>
@@ -271,9 +269,8 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <button class="active" onclick="showTab('dashboard',this)">📊 Dashboard</button>
 <button onclick="showTab('prestamo',this)">➕ Préstamo</button>
 <button onclick="showTab('devoluciones',this)">↩️ Devoluciones</button>
-<button onclick="showTab('historico',this)">📜 Histórico</button>
 <button onclick="showTab('inventario',this)">📦 Inventario</button>
-<button onclick="showTab('qr',this)">📱 QR</button>
+<button onclick="showTab('materialnuevo',this)">🆕 Material nuevo</button>
 <button onclick="showTab('calendario',this)">📅 Calendario</button>
 <button onclick="showTab('listados',this)">📄 Listados</button>
 <button onclick="showTab('instrucciones',this)">📖 Instrucciones</button>
@@ -293,6 +290,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <button type="button" class="btn warning" onclick="abrirModalCamaraQR(document.getElementById('p_unidad'))" style="margin-bottom:0; white-space:nowrap;">📷 Escanear QR</button>
 </div>
 <button type="button" class="btn outline" onclick="agregarUnidad()" style="width:100%;">➕ Añadir unidad al préstamo</button>
+<div id="avisoMotor"></div>
 <div id="unidadesSeleccionadas"></div>
 <label style="margin-top:1rem;">Tipo de solicitante</label>
 <select id="p_tipo_solicitante" required onchange="cambiarTipoSolicitante()">
@@ -301,7 +299,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <option value="asociacion">Asociación</option>
 <option value="otro">Otro</option>
 </select>
-<div id="campo_ayuntamiento" class="campo-oculto"><label>Ayuntamiento</label><select id="p_ayuntamiento"></select></div>
+<div id="campo_ayuntamiento" class="campo-oculto"><label>Ayuntamiento</label><select id="p_ayuntamiento" onchange="autocompletarNIFAyuntamiento()"></select></div>
 <div id="campo_asociacion" class="campo-oculto">
 <label>Asociación</label>
 <select id="p_asociacion" onchange="cambioAsociacion('p_asociacion','p_asociacion_nueva')"><option value="">-- Selecciona asociación --</option></select>
@@ -324,7 +322,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 </div>
 <div id="dni_error" style="font-size:0.78rem; color:var(--danger); margin-top:2px; display:none;">⚠️ Introduzca 8 números</div>
 <div id="campo_nif" class="campo-oculto" style="display:flex; gap:0.3rem; align-items:flex-end;">
-<div style="width:60px;"><input type="text" id="p_nif_prefijo" value="24" readonly title="Prefijo del NIF (24 = León)" style="margin-bottom:0; text-align:center; font-weight:bold; background:#f0f9ff; border-color:var(--primary);"></div>
+<div style="width:60px;"><input type="text" id="p_nif_prefijo" value="24" readonly title="Prefijo del NIF" style="margin-bottom:0; text-align:center; font-weight:bold; background:#f0f9ff; border-color:var(--primary);"></div>
 <div style="flex:1;"><input type="text" id="p_nif_numero" placeholder="12345" maxlength="5" inputmode="numeric" pattern="[0-9]*" oninput="validarNIF()" style="margin-bottom:0;"></div>
 <div style="width:45px;"><input type="text" id="p_nif_letra" readonly placeholder="A" style="margin-bottom:0; text-align:center; font-weight:bold; font-size:1.1rem; background:#f0f9ff; border-color:var(--primary);"></div>
 </div>
@@ -352,7 +350,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 </form>
 </div>
 </div>
-
 <div id="devoluciones" class="tab">
 <div class="card">
 <h2>↩️ Gestión de albaranes</h2>
@@ -372,7 +369,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div id="listaVencidos"></div>
 </div>
 </div>
-
 <div id="modalDevolucion" class="modal-bg">
 <div class="modal">
 <h3>Registrar devolución</h3>
@@ -482,11 +478,72 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div style="margin-top:1rem;text-align:right;"><button class="btn secondary" onclick="document.getElementById('modalUnidad').classList.remove('show')">Cerrar</button></div>
 </div>
 </div>
-
-<div id="historico" class="tab">
+<div id="inventario" class="tab">
 <div class="card">
-<h2>📜 Histórico de préstamos</h2>
-<p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Consulta e imprime albaranes. Para gestionar devoluciones o cesiones, ve a la pestaña "Devoluciones".</p>
+<h2>🆕 Dar de alta nuevo tipo de artículo</h2>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Cree un tipo de material completamente nuevo (con sus unidades).</p>
+<button class="btn outline big" onclick="toggleFormAlta()" id="btnToggleAlta">➕ Dar de alta un artículo</button>
+<div id="formAltaContainer" class="campo-oculto" style="margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem;">
+<form id="formArticulo">
+<div class="row"><div style="flex:2;"><label>Nombre del artículo *</label><input type="text" id="a_nombre" required placeholder="Ej: Balones de fútbol"></div><div><label>Tipo</label><input type="text" id="a_tipo" placeholder="Ej: pelota, cono, red..."></div></div>
+<div class="row"><div><label>Cantidad de unidades *</label><input type="number" id="a_cantidad" min="1" value="1" required></div><div style="flex:2;"><label>Descripción / Observaciones</label><input type="text" id="a_descripcion" placeholder="Detalles, marca, modelo..."></div></div>
+<div class="row"><button type="submit" class="btn success">✅ Confirmar alta</button><button type="button" class="btn secondary" onclick="toggleFormAlta()">Cancelar</button></div>
+</form>
+</div>
+</div>
+<div class="card">
+<h2>📋 Existencias actuales</h2>
+<div class="inv-tabla-wrap"><table class="inv-tabla" id="tablaInventario"><thead><tr><th>Artículo</th><th>Tipo</th><th>Existencias</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody id="tbodyInventario"></tbody></table></div>
+<div id="inventarioVacio" class="vacio" style="display:none;"><div class="icono">📦</div><div><strong>No hay artículos en el inventario</strong></div></div>
+</div>
+</div>
+<!-- ===== PESTAÑA MATERIAL NUEVO ===== -->
+<div id="materialnuevo" class="tab">
+<div class="card">
+<h2>🆕 Añadir material comprado</h2>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;">¿Ha comprado más unidades de un artículo que ya existe? Añádalas aquí. Se crearán nuevas unidades automáticamente.</p>
+<form id="formMaterialNuevo">
+<label>Seleccione el artículo existente *</label>
+<select id="mn_articulo" required onchange="actualizarInfoArticulo()"><option value="">-- Seleccione artículo --</option></select>
+<div id="mn_info" style="background:#f0f9ff; padding:0.75rem; border-radius:6px; border-left:4px solid var(--primary); margin-bottom:1rem; font-size:0.88rem;"></div>
+<label>Cantidad de unidades nuevas a añadir *</label>
+<input type="number" id="mn_cantidad" min="1" value="1" required>
+<label>Descripción / Notas (opcional)</label>
+<textarea id="mn_notas" placeholder="Ej: Compradas el 15/12/2026 a la empresa X, factura 1234..."></textarea>
+<button type="submit" class="btn success big">➕ Añadir unidades al inventario</button>
+</form>
+</div>
+<div class="card">
+<h2>📋 Artículos actuales</h2>
+<div id="listaArticulosMN" style="font-size:0.9rem;"></div>
+</div>
+</div>
+<div id="calendario" class="tab">
+<div class="card">
+<h2>📅 Calendario de préstamos (por unidad)</h2>
+<p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Cada fila es una unidad individual. Los motores infladores vinculados a arcos nuevos aparecen resaltados.</p>
+<div class="calendario-leyenda">
+<span><div class="box" style="background:#d4edda;"></div> En almacén</span>
+<span><div class="box" style="background:#fff3cd;"></div> Prestado</span>
+<span><div class="box" style="background:#f8d7da;"></div> Averiado</span>
+<span><div class="box" style="background:#ede9fe;"></div> Cedido</span>
+<span><div class="box" style="background:#f3f4f6;"></div> Fin de semana</span>
+</div>
+<div class="calendario-nav">
+<button class="btn secondary" onclick="cambiarMes(-1)">◀️ Mes anterior</button>
+<span class="mes-actual" id="calendarioMes"></span>
+<button class="btn secondary" onclick="cambiarMes(1)">Mes siguiente ▶️</button>
+<button class="btn outline" onclick="irAMesActual()">Hoy</button>
+</div>
+<div class="calendario-wrap"><table class="calendario" id="tablaCalendario"></table></div>
+</div>
+</div>
+<div id="listados" class="tab">
+<div class="card">
+<h2>📄 Listados e informes</h2>
+<div class="seccion-listados">
+<h3>📜 Histórico de préstamos</h3>
+<p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Consulta e imprime albaranes. Para gestionar devoluciones, ve a la pestaña "Devoluciones".</p>
 <div class="filtro-bar">
 <input type="text" id="filtroSolicitanteHist" placeholder="🔍 Buscar por solicitante..." oninput="renderHistorico()">
 <input type="text" id="filtroArticuloHist" placeholder="🔍 Buscar por artículo..." oninput="renderHistorico()">
@@ -503,64 +560,8 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <tbody></tbody>
 </table></div>
 </div>
-</div>
-
-<div id="inventario" class="tab">
-<div class="card">
-<h2>🆕 Dar de alta nuevo artículo</h2>
-<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Añada un nuevo tipo de material al inventario.</p>
-<button class="btn outline big" onclick="toggleFormAlta()" id="btnToggleAlta">➕ Dar de alta un artículo</button>
-<div id="formAltaContainer" class="campo-oculto" style="margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem;">
-<form id="formArticulo">
-<div class="row"><div style="flex:2;"><label>Nombre del artículo *</label><input type="text" id="a_nombre" required placeholder="Ej: Balones de fútbol"></div><div><label>Tipo</label><input type="text" id="a_tipo" placeholder="Ej: pelota, cono, red..."></div></div>
-<div class="row"><div><label>Cantidad de unidades *</label><input type="number" id="a_cantidad" min="1" value="1" required></div><div style="flex:2;"><label>Descripción / Observaciones</label><input type="text" id="a_descripcion" placeholder="Detalles, marca, modelo..."></div></div>
-<div class="row"><button type="submit" class="btn success">✅ Confirmar alta</button><button type="button" class="btn secondary" onclick="toggleFormAlta()">Cancelar</button></div>
-</form>
-</div>
-</div>
-<div class="card">
-<h2>📋 Existencias actuales</h2>
-<div class="inv-tabla-wrap"><table class="inv-tabla" id="tablaInventario"><thead><tr><th>Artículo</th><th>Tipo</th><th>Existencias</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody id="tbodyInventario"></tbody></table></div>
-<div id="inventarioVacio" class="vacio" style="display:none;"><div class="icono">📦</div><div><strong>No hay artículos en el inventario</strong></div></div>
-</div>
-</div>
-<div id="qr" class="tab">
-<div class="card">
-<h2>📱 Códigos QR de unidades</h2>
-<p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;">Genere e imprima etiquetas QR para pegar en cada unidad física.</p>
-<div class="row" style="margin-bottom:1rem;"><button class="btn" onclick="generarTodosQR()">🔄 Generar QR de todas las unidades</button><button class="btn success" onclick="imprimirQR()">🖨️ Imprimir QR</button></div>
-<div id="qrGrid" class="qr-grid"></div>
-</div>
-<div class="card">
-<h2>📷 Escanear código QR</h2>
-<p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;">Use la cámara del móvil para escanear el QR de una unidad.</p>
-<div id="qr-reader"></div>
-<div style="margin-top:1rem;text-align:center;"><button class="btn success" id="btnIniciarLector" onclick="iniciarLectorQR()">▶️ Iniciar cámara</button><button class="btn danger" id="btnDetenerLector" onclick="detenerLectorQR()" style="display:none;">⏹️ Detener cámara</button></div>
-<div id="qr-resultado" style="margin-top:1rem;"></div>
-</div>
-</div>
-<div id="calendario" class="tab">
-<div class="card">
-<h2>📅 Calendario de préstamos</h2>
-<div class="calendario-leyenda">
-<span><div class="box" style="background:#d4edda;"></div> En almacén</span>
-<span><div class="box" style="background:#fff3cd;"></div> Prestado</span>
-<span><div class="box" style="background:#f8d7da;"></div> Averiado</span>
-<span><div class="box" style="background:#f3f4f6;"></div> Fin de semana</span>
-</div>
-<div class="calendario-nav">
-<button class="btn secondary" onclick="cambiarMes(-1)">◀️ Mes anterior</button>
-<span class="mes-actual" id="calendarioMes"></span>
-<button class="btn secondary" onclick="cambiarMes(1)">Mes siguiente ▶️</button>
-<button class="btn outline" onclick="irAMesActual()">Hoy</button>
-</div>
-<div class="calendario-wrap"><table class="calendario" id="tablaCalendario"></table></div>
-</div>
-</div>
-<div id="listados" class="tab">
-<div class="card">
-<h2>📄 Generar listado</h2>
-<p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;">Seleccione el tipo de listado.</p>
+<div class="seccion-listados">
+<h3>📊 Generar listado</h3>
 <div class="listado-opciones" id="listadoOpciones">
 <div class="listado-opcion" onclick="seleccionarListado('inventario',this)"><div class="op-icono">📦</div><div class="op-titulo">Inventario completo</div><div class="op-desc">Todos los artículos con existencias</div></div>
 <div class="listado-opcion" onclick="seleccionarListado('solicitante',this)"><div class="op-icono">🏛️</div><div class="op-titulo">Por solicitante</div><div class="op-desc">Agrupado por ayto./asociación</div></div>
@@ -570,73 +571,66 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div class="listado-opcion" onclick="seleccionarListado('prestado',this)"><div class="op-icono">👤</div><div class="op-titulo">Material prestado</div><div class="op-desc">Lo que está fuera del almacén</div></div>
 <div class="listado-opcion" onclick="seleccionarListado('averiado',this)"><div class="op-icono">🔧</div><div class="op-titulo">Material averiado</div><div class="op-desc">Unidades con incidencias</div></div>
 <div class="listado-opcion" onclick="seleccionarListado('almacen',this)"><div class="op-icono">📍</div><div class="op-titulo">Material en almacén</div><div class="op-desc">Unidades disponibles</div></div>
-<div class="listado-opcion" onclick="seleccionarListado('cesiones',this)"><div class="op-icono">🔄</div><div class="op-titulo">Cesiones realizadas</div><div class="op-desc">Historial de traspasos entre titulares</div></div>
+<div class="listado-opcion" onclick="seleccionarListado('cesiones',this)"><div class="op-icono">🔄</div><div class="op-titulo">Cesiones realizadas</div><div class="op-desc">Historial de traspasos</div></div>
 </div>
 <div id="listadoConfig" class="listado-config campo-oculto">
 <div id="configHistorico" class="campo-oculto"><div class="row"><div><label>Fecha desde *</label><input type="date" id="l_fechaDesde"></div><div><label>Fecha hasta *</label><input type="date" id="l_fechaHasta"></div></div></div>
 <div style="margin-top:1rem;"><button class="btn success big" onclick="generarListado()">🖨️ Generar e imprimir listado</button></div>
 </div>
 </div>
+<div class="seccion-listados">
+<h3>📱 Códigos QR de unidades</h3>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;">Genere e imprima etiquetas QR para pegar en cada unidad física.</p>
+<div class="row" style="margin-bottom:1rem;"><button class="btn" onclick="generarTodosQR()">🔄 Generar QR de todas las unidades</button><button class="btn success" onclick="imprimirQR()">🖨️ Imprimir QR</button></div>
+<div id="qrGrid" class="qr-grid"></div>
+</div>
+<div class="seccion-listados">
+<h3>📷 Escanear código QR</h3>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:1rem;">Use la cámara del móvil para escanear el QR de una unidad.</p>
+<div id="qr-reader"></div>
+<div style="margin-top:1rem;text-align:center;"><button class="btn success" id="btnIniciarLector" onclick="iniciarLectorQR()">▶️ Iniciar cámara</button><button class="btn danger" id="btnDetenerLector" onclick="detenerLectorQR()" style="display:none;">⏹️ Detener cámara</button></div>
+</div>
+</div>
 <div class="alert info">💡 <strong>Consejo:</strong> En la ventana de impresión puede elegir "Guardar como PDF".</div>
 </div>
-
 <div id="instrucciones" class="tab">
 <div class="card">
 <div class="instrucciones-contenido">
 <h3>📖 Instrucciones de uso</h3>
 <p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León.</p>
 <div class="tip">💡 La aplicación guarda automáticamente los datos en su navegador. Si usa varios dispositivos, active la sincronización en ⚙️ Ajustes.</div>
-
 <h3>1️⃣ Dashboard (📊)</h3>
 <p>Muestra el estado de todo el material: 🟢 disponible, 🟡 prestado, 🔴 averiado. Pulse sobre un artículo para ver sus unidades.</p>
-
 <h3>2️⃣ Registrar préstamo (➕)</h3>
 <div class="paso"><strong>Pasos:</strong>
 <ol>
 <li>Seleccione una unidad (o escanee su QR con 📷).</li>
 <li>Pulse <strong>"➕ Añadir unidad al préstamo"</strong> por cada artículo.</li>
-<li>Elija el tipo de solicitante. <strong>Si es Ayuntamiento, el NIF se configura solo con prefijo P24 y la letra se calcula automáticamente.</strong></li>
+<li>Si añade un <strong>arco hinchable nuevo</strong>, se añade automáticamente su <strong>motor inflador</strong> vinculado.</li>
+<li>Elija el tipo de solicitante. <strong>Si es Ayuntamiento, el NIF (P24...) se autocompleta solo.</strong></li>
 <li>Rellene contacto, fechas, prueba/evento y localidad.</li>
 <li>Firme y pulse <strong>"✅ Registrar préstamo"</strong>.</li>
 <li>Confirme si desea enviar el albarán por email.</li>
 </ol>
 </div>
-
 <h3>3️⃣ Devoluciones y cesiones (↩️)</h3>
-<p>Aquí solo aparecen <strong>albaranes con material pendiente</strong>. Despliegue la fila y por cada unidad elija:</p>
-<ul>
-<li><strong>⏸️ Mantener:</strong> sigue prestada.</li>
-<li><strong>↩️ Devolver:</strong> vuelve al almacén (indique ✅ Bueno o ⚠️ Defectuoso con descripción).</li>
-<li><strong>🔄 Ceder:</strong> pasa a otro titular sin volver al almacén.</li>
-</ul>
-<div class="aviso">⚠️ Si marca una unidad como Defectuosa, debe describir el daño.</div>
-<p>Al pulsar <strong>"✅ Procesar selección"</strong> se generan los albaranes correspondientes y se envían los emails.</p>
-
-<h3>4️⃣ Histórico (📜)</h3>
-<p>Solo lectura: busque, filtre e imprima albaranes. El material aparece ordenado alfabéticamente. Para modificar, use ↩️ Devoluciones.</p>
-
-<h3>5️⃣ Inventario (📦)</h3>
-<p>Alta, edición y baja de artículos. El campo <strong>Tipo</strong> debe coincidir con los iconos: <code>arco</code>, <code>arco_muy_nuevo</code>, <code>carpa_hinchable</code>, <code>carpa_metalica</code>, <code>podio</code>, <code>pancarta</code>, <code>mesa_pingpon</code>, <code>tatami</code>, <code>motor_inflador</code>, <code>estaca</code>. Para tipos nuevos, suba la imagen a <code>img/</code> en GitHub.</p>
-
-<h3>6️⃣ QR (📱)</h3>
-<p>Genere e imprima etiquetas QR para pegar en cada unidad. Escanee con la cámara para identificar unidades al prestar.</p>
-
-<h3>7️⃣ Calendario (📅)</h3>
-<p>Vista mensual: 🟢 almacén, 🟡 prestado, 🔴 averiado, ⬜ fin de semana.</p>
-
-<h3>8️⃣ Listados (📄)</h3>
-<p>9 informes imprimibles o exportables a PDF, incluyendo el historial de cesiones.</p>
-
-<h3>9️⃣ Ajustes (⚙️)</h3>
-<p>Estado de sincronización, prueba de email, copias de seguridad y borrado de datos.</p>
+<p>Aquí solo aparecen <strong>albaranes con material pendiente</strong>. Despliegue la fila y por cada unidad elija ⏸️ Mantener, ↩️ Devolver o 🔄 Ceder. Si devuelve como defectuoso, describa el daño.</p>
+<h3>4️⃣ Inventario (📦)</h3>
+<p>Alta, edición y baja de tipos de artículo. El campo <strong>Tipo</strong> debe coincidir con los iconos: <code>arco</code>, <code>arco_muy_nuevo</code>, <code>carpa_hinchable</code>, <code>carpa_metalica</code>, <code>podio</code>, <code>pancarta</code>, <code>mesa_pingpon</code>, <code>tatami</code>, <code>motor_inflador</code>, <code>estaca</code>.</p>
+<h3>5️⃣ Material nuevo (🆕)</h3>
+<p>Si compra más unidades de un artículo existente, añádalas aquí sin crear un tipo nuevo.</p>
+<h3>6️⃣ Calendario (📅)</h3>
+<p>Vista mensual con <strong>cada unidad individual</strong> como fila. 🟢 almacén, 🟡 prestado, 🔴 averiado, 🟣 cedido. Los motores vinculados aparecen resaltados.</p>
+<h3>7️⃣ Listados (📄)</h3>
+<p>Incluye: histórico de préstamos, 9 informes imprimibles, generación de códigos QR y escáner de QR.</p>
+<h3>8️⃣ Ajustes (⚙️)</h3>
+<p>Sincronización, prueba de email, copias de seguridad y borrado de datos.</p>
 <div class="aviso">⚠️ Las acciones de borrado no se pueden deshacer. Haga copia de seguridad antes.</div>
-
 <h3>🔑 Atajos de teclado</h3>
-<p><kbd>N</kbd> Préstamo · <kbd>D</kbd> Devoluciones · <kbd>H</kbd> Histórico · <kbd>I</kbd> Inventario · <kbd>Q</kbd> QR · <kbd>C</kbd> Calendario · <kbd>L</kbd> Listados · <kbd>Esc</kbd> Cerrar modales</p>
+<p><kbd>N</kbd> Préstamo · <kbd>D</kbd> Devoluciones · <kbd>I</kbd> Inventario · <kbd>C</kbd> Calendario · <kbd>L</kbd> Listados · <kbd>Esc</kbd> Cerrar modales</p>
 </div>
 </div>
 </div>
-
 <div id="ajustes" class="tab">
 <div class="card"><h2>🌐 Sincronización en la nube</h2><div id="estadoFirebaseInfo"></div></div>
 <div class="card">
@@ -649,7 +643,6 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <div class="card"><h2>Copia de seguridad</h2><div class="row"><button class="btn" onclick="exportarDatos()">📥 Exportar datos (JSON)</button><button class="btn secondary" onclick="document.getElementById('fileImport').click()">📤 Importar datos</button><input type="file" id="fileImport" accept=".json" style="display:none;" onchange="importarDatos(event)"></div></div>
 <div class="card">
 <h2>Gestión de datos</h2>
-<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Borrar préstamos o reiniciar la aplicación.</p>
 <div class="row" style="margin-bottom:.75rem;">
 <button class="btn warning" onclick="borrarPrestamos()" style="flex:1;">🗑️ Borrar histórico de préstamos</button>
 </div>
@@ -657,7 +650,7 @@ th .sort-icon { margin-left:4px; font-size:.7rem; }
 <button class="btn danger" onclick="borrarTodo()" style="flex:1;">💣 Borrar TODO (incluido inventario)</button>
 </div>
 <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">
-💡 <strong>Borrar histórico</strong> elimina solo los préstamos y devuelve todo el material al almacén. Su inventario personalizado se mantiene.<br>
+💡 <strong>Borrar histórico</strong> elimina solo los préstamos y devuelve todo el material al almacén.<br>
 ⚠️ <strong>Borrar TODO</strong> restaura el inventario inicial y elimina todo lo demás.
 </p>
 </div>
@@ -695,6 +688,9 @@ let cesionUnidadesPendiente = null;
 if (EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'TU_PUBLIC_KEY_AQUI') {
 try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch(e) { console.error('Error init EmailJS:', e); }
 }
+const CODIGOS_INE_AYUNTAMIENTOS = {
+"Acebedo":"24001","Algadefe":"24002","Alija del Infantado":"24003","Almanza":"24004","Antigua, La":"24005","Ardón":"24006","Arganza":"24007","Astorga":"24008","Balboa":"24009","Bañeza, La":"24010","Barjas":"24011","Barrios de Luna, Los":"24012","Bembibre":"24013","Benavides":"24014","Benuza":"24015","Bercianos del Páramo":"24016","Bercianos del Real Camino":"24017","Berlanga del Bierzo":"24018","Boca de Huérgano":"24019","Boñar":"24020","Borrenes":"24021","Brazuelo":"24022","Burgo Ranero, El":"24023","Burón":"24024","Bustillo del Páramo":"24025","Cabañas Raras":"24026","Cabreros del Río":"24027","Cabrillanes":"24028","Cacabelos":"24029","Calzada del Coto":"24030","Campazas":"24031","Campo de Villavidel":"24032","Camponaraya":"24033","Candín":"24034","Cármenes":"24035","Carracedelo":"24036","Carrizo":"24037","Carrocera":"24038","Carucedo":"24039","Castilfalé":"24040","Castrillo de Cabrera":"24041","Castrillo de la Valduerna":"24042","Castrocalbón":"24043","Castrocontrigo":"24044","Castropodame":"24045","Castrotierra de Valmadrigal":"24046","Cea":"24047","Cebanico":"24048","Cebrones del Río":"24049","Chozas de Abajo":"24050","Cistierna":"24051","Congosto":"24052","Corbillos de los Oteros":"24053","Corullón":"24054","Crémenes":"24055","Cuadros":"24056","Cubillas de los Oteros":"24057","Cubillas de Rueda":"24058","Cubillos del Sil":"24059","Destriana":"24060","Encinedo":"24061","Ercina, La":"24062","Escobar de Campos":"24063","Fabero":"24064","Folgoso de la Ribera":"24065","Fresno de la Vega":"24066","Fuentes de Carbajal":"24067","Garrafe de Torío":"24068","Gordaliza del Pino":"24069","Gordoncillo":"24070","Gradefes":"24071","Grajal de Campos":"24072","Gusendos de los Oteros":"24073","Hospital de Órbigo":"24074","Igüeña":"24075","Izagre":"24076","Joarilla de las Matas":"24077","Laguna Dalga":"24078","Laguna de Negrillos":"24079","León":"24091","Llamas de la Ribera":"24092","Lucillo":"24093","Luyego":"24094","Magaz de Cepeda":"24095","Mansilla de las Mulas":"24096","Mansilla Mayor":"24097","Maraña":"24098","Matadeón de los Oteros":"24099","Matallana de Torío":"24100","Matanza":"24101","Molinaseca":"24102","Murias de Paredes":"24103","Noceda del Bierzo":"24104","Oencia":"24105","Omañas, Las":"24106","Onzonilla":"24107","Oseja de Sajambre":"24108","Pajares de los Oteros":"24109","Palacios de la Valduerna":"24110","Palacios del Sil":"24111","Páramo del Sil":"24112","Peranzanes":"24113","Pobladura de Pelayo García":"24114","Pola de Gordón, La":"24115","Ponferrada":"24116","Posada de Valdeón":"24117","Pozuelo del Páramo":"24118","Prado de la Guzpeña":"24119","Priaranza del Bierzo":"24120","Prioro":"24121","Puebla de Lillo":"24122","Puente de Domingo Flórez":"24123","Quintana del Castillo":"24124","Quintana del Marco":"24125","Quintana y Congosto":"24126","Regueras de Arriba":"24127","Reyero":"24128","Riaño":"24129","Riego de la Vega":"24130","Riello":"24131","Rioseco de Tapia":"24132","Robla, La":"24133","Roperuelos del Páramo":"24134","Sabero":"24135","Sahagún":"24136","San Adrián del Valle":"24137","San Andrés del Rabanedo":"24138","San Cristóbal de la Polantera":"24139","San Emiliano":"24140","San Esteban de Nogales":"24141","San Justo de la Vega":"24142","San Millán de los Caballeros":"24143","San Pedro Bercianos":"24144","Sancedo":"24145","Santa Colomba de Curueño":"24146","Santa Colomba de Somoza":"24147","Santa Cristina de Valmadrigal":"24148","Santa Elena de Jamuz":"24149","Santa María de la Isla":"24150","Santa María de Ordás":"24151","Santa María del Monte de Cea":"24152","Santa María del Páramo":"24153","Santa Marina del Rey":"24154","Santas Martas":"24155","Santiago Millas":"24156","Santovenia de la Valdoncina":"24157","Sariegos":"24158","Sena de Luna":"24159","Sobrado":"24160","Soto de la Vega":"24161","Soto y Amío":"24162","Toral de los Guzmanes":"24163","Toral de los Vados":"24164","Toreno":"24165","Torre del Bierzo":"24166","Trabadelo":"24167","Truchas":"24168","Turcia":"24169","Urdiales del Páramo":"24170","Val de San Lorenzo":"24171","Valdefresno":"24172","Valdefuentes del Páramo":"24173","Valdelugueros":"24174","Valdemora":"24175","Valdepiélago":"24176","Valdepolo":"24177","Valderas":"24178","Valderrey":"24179","Valderrueda":"24180","Valdesamario":"24181","Valdevimbre":"24182","Valencia de Don Juan":"24183","Vallecillo":"24184","Valverde de la Virgen":"24185","Valverde-Enrique":"24186","Vecilla, La":"24187","Vega de Espinareda":"24188","Vega de Infanzones":"24189","Vega de Valcarce":"24190","Vegacervera":"24191","Vegaquemada":"24192","Vegas del Condado":"24193","Villablino":"24194","Villabraz":"24195","Villadangos del Páramo":"24196","Villademor de la Vega":"24197","Villafranca del Bierzo":"24198","Villagatón":"24199","Villamandos":"24211","Villamanín":"24901","Villamañán":"24212","Villamartín de Don Sancho":"24213","Villamejil":"24214","Villamol":"24215","Villamontán de la Valduerna":"24216","Villanueva de las Manzanas":"24217","Villaobispo de Otero":"24218","Villaornate y Castro":"24219","Villaquejida":"24220","Villaquilambre":"24221","Villarejo de Órbigo":"24222","Villares de Órbigo":"24223","Villasabariego":"24224","Villaselán":"24225","Villaturiel":"24226","Villazala":"24227","Villazanzo de Valderaduey":"24228","Zotes del Páramo":"24229"
+};
 function initFirebase() {
 if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "TU_API_KEY") { setEstado('local','Modo local'); return; }
 try { firebase.initializeApp(firebaseConfig); db = firebase.database(); firebaseActivo = true; setEstado('sinc','Sincronizando…'); }
@@ -703,7 +699,6 @@ catch (e) { console.error('Error Firebase:', e); setEstado('local','Modo local')
 function setEstado(tipo, texto) { const el = document.getElementById('estadoSync'); if (el) { el.className = 'estado-sync ' + tipo; document.getElementById('estadoSyncTexto').textContent = texto; } }
 const STORAGE_KEY = 'dipuleon_prestamos_v1';
 let datos = { articulos: [], unidades: [], prestamos: [], nextId: { articulo: 1, unidad: 1, prestamo: 1 } };
-const AYUNTAMIENTOS_LEON = ["Acebedo","Algadefe","Alija del Infantado","Almanza","Antigua, La","Ardón","Arganza","Astorga","Balboa","Bañeza, La","Barjas","Barrios de Luna, Los","Bembibre","Benavides","Benuza","Bercianos del Páramo","Bercianos del Real Camino","Berlanga del Bierzo","Boca de Huérgano","Boñar","Borrenes","Brazuelo","Burgo Ranero, El","Burón","Bustillo del Páramo","Cabañas Raras","Cabreros del Río","Cabrillanes","Cacabelos","Calzada del Coto","Campazas","Campo de Villavidel","Camponaraya","Candín","Cármenes","Carracedelo","Carrizo","Carrocera","Carucedo","Castilfalé","Castrillo de Cabrera","Castrillo de la Valduerna","Castrocalbón","Castrocontrigo","Castropodame","Castrotierra de Valmadrigal","Cea","Cebanico","Cebrones del Río","Chozas de Abajo","Cistierna","Congosto","Corbillos de los Oteros","Corullón","Crémenes","Cuadros","Cubillas de los Oteros","Cubillas de Rueda","Cubillos del Sil","Destriana","Encinedo","Ercina, La","Escobar de Campos","Fabero","Folgoso de la Ribera","Fresno de la Vega","Fuentes de Carbajal","Garrafe de Torío","Gordaliza del Pino","Gordoncillo","Gradefes","Grajal de Campos","Gusendos de los Oteros","Hospital de Órbigo","Igüeña","Izagre","Joarilla de las Matas","Laguna Dalga","Laguna de Negrillos","León","Llamas de la Ribera","Lucillo","Luyego","Magaz de Cepeda","Mansilla de las Mulas","Mansilla Mayor","Maraña","Matadeón de los Oteros","Matallana de Torío","Matanza","Molinaseca","Murias de Paredes","Noceda del Bierzo","Oencia","Omañas, Las","Onzonilla","Oseja de Sajambre","Pajares de los Oteros","Palacios de la Valduerna","Palacios del Sil","Páramo del Sil","Peranzanes","Pobladura de Pelayo García","Pola de Gordón, La","Ponferrada","Posada de Valdeón","Pozuelo del Páramo","Prado de la Guzpeña","Priaranza del Bierzo","Prioro","Puebla de Lillo","Puente de Domingo Flórez","Quintana del Castillo","Quintana del Marco","Quintana y Congosto","Regueras de Arriba","Reyero","Riaño","Riego de la Vega","Riello","Rioseco de Tapia","Robla, La","Roperuelos del Páramo","Sabero","Sahagún","San Adrián del Valle","San Andrés del Rabanedo","San Cristóbal de la Polantera","San Emiliano","San Esteban de Nogales","San Justo de la Vega","San Millán de los Caballeros","San Pedro Bercianos","Sancedo","Santa Colomba de Curueño","Santa Colomba de Somoza","Santa Cristina de Valmadrigal","Santa Elena de Jamuz","Santa María de la Isla","Santa María de Ordás","Santa María del Monte de Cea","Santa María del Páramo","Santa Marina del Rey","Santas Martas","Santiago Millas","Santovenia de la Valdoncina","Sariegos","Sena de Luna","Sobrado","Soto de la Vega","Soto y Amío","Toral de los Guzmanes","Toral de los Vados","Toreno","Torre del Bierzo","Trabadelo","Truchas","Turcia","Urdiales del Páramo","Val de San Lorenzo","Valdefresno","Valdefuentes del Páramo","Valdelugueros","Valdemora","Valdepiélago","Valdepolo","Valderas","Valderrey","Valderrueda","Valdesamario","Valdevimbre","Valencia de Don Juan","Vallecillo","Valverde de la Virgen","Valverde-Enrique","Vecilla, La","Vega de Espinareda","Vega de Infanzones","Vega de Valcarce","Vegacervera","Vegaquemada","Vegas del Condado","Villablino","Villabraz","Villadangos del Páramo","Villademor de la Vega","Villafranca del Bierzo","Villagatón","Villamandos","Villamanín","Villamañán","Villamartín de Don Sancho","Villamejil","Villamol","Villamontán de la Valduerna","Villanueva de las Manzanas","Villaobispo de Otero","Villaornate y Castro","Villaquejida","Villaquilambre","Villarejo de Órbigo","Villares de Órbigo","Villasabariego","Villaselán","Villaturiel","Villazala","Villazanzo de Valderaduey","Zotes del Páramo"];
 const ICONOS_IMAGEN = {'arco':'arco','arco_muy_nuevo':'arco_muy_nuevo','carpa_hinchable':'carpa_hinchable','carpa_metalica':'carpa_metalica','podio':'podio','pancarta':'pancarta','mesa_pingpon':'mesa_pingpon','tatami':'tatami','balon':'balon','red':'red','cono':'cono','motor_inflador':'motor_inflador','estaca':'estaca'};
 const ICONOS_EMOJI = {'arco':'🏁','arco_muy_nuevo':'🏁','carpa_hinchable':'🎪','carpa_metalica':'⛺','podio':'🏆','pancarta':'🪧','mesa_pingpon':'🏓','tatami':'🥋','balon':'⚽','red':'🥅','cono':'🔶','motor_inflador':'🔌','estaca':'🚩','default':'📦'};
 function iconoError(el, tipo) { el.outerHTML = '<span class="icono-articulo emoji">' + (ICONOS_EMOJI[tipo] || ICONOS_EMOJI.default) + '</span>'; }
@@ -725,7 +720,7 @@ const inv = [
 { nombre: "Pancartas", tipo: "pancarta", cantidad: 20, descripcion: "" },
 { nombre: "Tatami", tipo: "tatami", cantidad: 1, descripcion: "Alfombra/colchoneta para lucha leonesa" },
 { nombre: "Mesas de ping pong", tipo: "mesa_pingpon", cantidad: 5, descripcion: "" },
-{ nombre: "Motor inflador", tipo: "motor_inflador", cantidad: 2, descripcion: "Compresor para inflar arcos y carpas" },
+{ nombre: "Motor inflador arco nuevo", tipo: "motor_inflador", cantidad: 3, descripcion: "Compresor para inflar arcos nuevos (uno por cada arco)" },
 { nombre: "Estacas de balizar", tipo: "estaca", cantidad: 30, descripcion: "Estacas naranjas para balizar circuitos" },
 ];
 inv.forEach(function(a) {
@@ -799,12 +794,13 @@ document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove
 document.getElementById(id).classList.add('active');
 btn.classList.add('active');
 renderTodo();
-if (id === 'qr') generarTodosQR();
+if (id === 'listados') generarTodosQR();
 if (id === 'calendario') renderCalendario();
 if (id === 'prestamo') { setTimeout(initCanvasFirma, 100); cargarAsociaciones('p_asociacion'); }
+if (id === 'materialnuevo') renderMaterialNuevo();
 if (id === 'ajustes') renderEstadoEmail();
 }
-function renderTodo() { renderDashboard(); renderSelectUnidades(); renderGestionDevoluciones(); renderHistorico(); renderInventario(); cargarAyuntamientos('p_ayuntamiento'); renderEstadoFirebase(); }
+function renderTodo() { renderDashboard(); renderSelectUnidades(); renderGestionDevoluciones(); renderHistorico(); renderInventario(); renderMaterialNuevo(); cargarAyuntamientos('p_ayuntamiento'); renderEstadoFirebase(); }
 function getPrestamoActivo(uId) { return datos.prestamos.find(function(p) { return p.unidadId === uId && !p.fechaDevolucion && p.estado !== 'cedido'; }); }
 function toggleGrupo(id, btn) { const c = document.getElementById(id); const a = c.classList.toggle('abierto'); btn.classList.toggle('abierto', a); }
 function renderDashboard() {
@@ -881,6 +877,18 @@ if (va && datos.unidades.find(function(u) { return u.id === parseInt(va) && u.es
 const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
 const ps = document.getElementById('p_salida'); if (ps) ps.value = now.toISOString().slice(0,16);
 }
+// ===== MOTOR VINCULADO A ARCOS NUEVOS =====
+function getMotorVinculado(unidad) {
+const art = datos.articulos.find(function(a) { return a.id === unidad.articuloId; });
+if (!art || art.tipo !== 'arco_muy_nuevo') return null;
+const match = unidad.identificador.match(/#(\d+)\s*$/);
+if (!match) return null;
+const num = match[1];
+const motorArt = datos.articulos.find(function(a) { return a.tipo === 'motor_inflador'; });
+if (!motorArt) return null;
+const motor = datos.unidades.find(function(u) { return u.articuloId === motorArt.id && u.identificador.match(new RegExp('#' + num + '\\s*$')); });
+return motor || null;
+}
 function agregarUnidad() {
 const sel = document.getElementById('p_unidad');
 const uId = parseInt(sel.value);
@@ -888,7 +896,22 @@ if (!uId) { notificar('Seleccione una unidad del desplegable.', 'aviso', 'Unidad
 const u = datos.unidades.find(function(x) { return x.id === uId; });
 if (!u || u.estado !== 'almacen') { notificar('Esta unidad no está disponible para préstamo.', 'error', 'No disponible'); return; }
 if (unidadesPrestamo.find(function(x) { return x.id === uId; })) { notificar('Esta unidad ya forma parte del préstamo actual.', 'aviso', 'Unidad duplicada'); return; }
-unidadesPrestamo.push(u); sel.value = ''; renderUnidadesSeleccionadas(); renderSelectUnidades();
+unidadesPrestamo.push(u);
+const avisoMotor = document.getElementById('avisoMotor');
+const motor = getMotorVinculado(u);
+if (motor) {
+if (motor.estado === 'almacen' && !unidadesPrestamo.find(function(x) { return x.id === motor.id; })) {
+unidadesPrestamo.push(motor);
+if (avisoMotor) avisoMotor.innerHTML = '<div class="aviso-motor">🔌 Se ha añadido automáticamente el <strong>' + motor.identificador + '</strong> vinculado a este arco nuevo.</div>';
+} else if (motor.estado !== 'almacen') {
+if (avisoMotor) avisoMotor.innerHTML = '<div class="aviso-motor">⚠️ El motor vinculado <strong>' + motor.identificador + '</strong> no está disponible (' + (motor.estado === 'prestado' ? 'ya prestado' : 'averiado') + ').</div>';
+}
+} else {
+if (avisoMotor) avisoMotor.innerHTML = '';
+}
+sel.value = '';
+renderUnidadesSeleccionadas();
+renderSelectUnidades();
 }
 function quitarUnidad(uId) { unidadesPrestamo = unidadesPrestamo.filter(function(u) { return u.id !== uId; }); renderUnidadesSeleccionadas(); renderSelectUnidades(); }
 function renderUnidadesSeleccionadas() {
@@ -896,7 +919,10 @@ const cont = document.getElementById('unidadesSeleccionadas');
 if (!cont) return;
 if (unidadesPrestamo.length === 0) { cont.innerHTML = ''; return; }
 let html = '<div class="unidades-lista"><strong style="font-size:0.9rem;">📋 Unidades a prestar (' + unidadesPrestamo.length + '):</strong><ul>';
-unidadesPrestamo.forEach(function(u) { html += '<li>' + u.identificador + ' <button type="button" class="btn small danger" onclick="quitarUnidad(' + u.id + ')" style="padding:2px 6px; font-size:0.7rem;">✕</button></li>'; });
+unidadesPrestamo.forEach(function(u) {
+const esMotor = (datos.articulos.find(function(a) { return a.id === u.articuloId; }) || {}).tipo === 'motor_inflador';
+html += '<li>' + (esMotor ? '🔌 ' : '') + u.identificador + ' <button type="button" class="btn small danger" onclick="quitarUnidad(' + u.id + ')" style="padding:2px 6px; font-size:0.7rem;">✕</button></li>';
+});
 html += '</ul></div>';
 cont.innerHTML = html;
 }
@@ -918,32 +944,303 @@ html += '<button class="btn outline" onclick="generarAlbaran(' + p.id + ')" styl
 });
 cont.innerHTML = html;
 }
-
-// ===== FUNCIONES UNIFICADAS DE AYUNTAMIENTOS Y ASOCIACIONES =====
 function cargarAyuntamientos(selectId) {
-    const s = document.getElementById(selectId);
-    if (!s || s.options.length > 1) return;
-    s.innerHTML = '<option value="">-- Seleccione --</option>';
-    AYUNTAMIENTOS_LEON.forEach(function(a) { s.innerHTML += '<option value="'+a+'">'+a+'</option>'; });
+const s = document.getElementById(selectId);
+if (!s || s.options.length > 1) return;
+s.innerHTML = '<option value="">-- Seleccione --</option>';
+AYUNTAMIENTOS_LEON.forEach(function(a) { s.innerHTML += '<option value="'+a+'">'+a+'</option>'; });
 }
 function cargarAsociaciones(selectId) {
-    const sel = document.getElementById(selectId);
-    if (!sel) return;
-    const asociaciones = {};
-    datos.prestamos.forEach(function(p) { if (p.tipoSolicitante === 'asociacion' && p.solicitante) asociaciones[p.solicitante] = true; });
-    const keys = Object.keys(asociaciones).sort();
-    sel.innerHTML = '<option value="">-- Seleccione --</option>';
-    keys.forEach(function(k) { sel.innerHTML += '<option value="'+k+'">'+k+'</option>'; });
-    sel.innerHTML += '<option value="__nueva__">➕ Otra (escribir nueva)...</option>';
+const sel = document.getElementById(selectId);
+if (!sel) return;
+const asociaciones = {};
+datos.prestamos.forEach(function(p) { if (p.tipoSolicitante === 'asociacion' && p.solicitante) asociaciones[p.solicitante] = true; });
+const keys = Object.keys(asociaciones).sort();
+sel.innerHTML = '<option value="">-- Seleccione --</option>';
+keys.forEach(function(k) { sel.innerHTML += '<option value="'+k+'">'+k+'</option>'; });
+sel.innerHTML += '<option value="__nueva__">➕ Otra (escribir nueva)...</option>';
 }
 function cambioAsociacion(selectId, inputId) {
-    const sel = document.getElementById(selectId);
-    const inputNueva = document.getElementById(inputId);
-    if (sel.value === '__nueva__') { inputNueva.classList.remove('campo-oculto'); inputNueva.value = ''; inputNueva.focus(); }
-    else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
+const sel = document.getElementById(selectId);
+const inputNueva = document.getElementById(inputId);
+if (sel.value === '__nueva__') { inputNueva.classList.remove('campo-oculto'); inputNueva.value = ''; inputNueva.focus(); }
+else { inputNueva.classList.add('campo-oculto'); inputNueva.value = ''; }
 }
-// ===== FIN FUNCIONES UNIFICADAS =====
-
+function calcularLetraNIF(numeroCompleto) {
+const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+return letras.charAt(numeroCompleto % 23);
+}
+function obtenerNIFAyuntamiento(nombreAyuntamiento) {
+const codigoINE = CODIGOS_INE_AYUNTAMIENTOS[nombreAyuntamiento];
+if (!codigoINE) return null;
+const numeroCompleto = parseInt(codigoINE + '00');
+const letra = calcularLetraNIF(numeroCompleto);
+return 'P' + codigoINE + '00' + letra;
+}
+function autocompletarNIFAyuntamiento() {
+const nombreAyto = document.getElementById('p_ayuntamiento').value;
+if (!nombreAyto) { document.getElementById('p_nif_numero').value = ''; document.getElementById('p_nif_letra').value = ''; return; }
+const nif = obtenerNIFAyuntamiento(nombreAyto);
+if (nif) {
+const codigoINE = nif.substring(1, 6);
+const letra = nif.substring(8);
+document.getElementById('p_nif_numero').value = codigoINE;
+document.getElementById('p_nif_letra').value = letra;
+document.getElementById('nif_error').style.display = 'none';
+} else {
+document.getElementById('p_nif_numero').value = '';
+document.getElementById('p_nif_letra').value = '';
+notificar('NIF no encontrado en la lista. Introdúzcalo manualmente.', 'aviso', 'NIF desconocido');
+}
+}
+function cambiarTipoSolicitante() {
+const t = document.getElementById('p_tipo_solicitante').value;
+const ca = document.getElementById('campo_ayuntamiento');
+const cas = document.getElementById('campo_asociacion');
+const cl = document.getElementById('campo_nombre_libre');
+const ll = document.getElementById('label_nombre_libre');
+const il = document.getElementById('p_nombre_libre');
+ca.classList.add('campo-oculto'); cas.classList.add('campo-oculto'); cl.classList.add('campo-oculto');
+document.getElementById('p_ayuntamiento').value = '';
+document.getElementById('p_asociacion').value = '';
+document.getElementById('p_asociacion_nueva').value = '';
+il.value = '';
+const selectorDoc = document.getElementById('selector_tipo_doc');
+const prefijoInput = document.getElementById('p_nif_prefijo');
+if (t === 'ayuntamiento') {
+ca.classList.remove('campo-oculto'); cargarAyuntamientos('p_ayuntamiento');
+if (selectorDoc) selectorDoc.style.display = 'none';
+document.querySelector('input[name="tipo_doc"][value="nif"]').checked = true;
+cambiarTipoDocumento();
+if (prefijoInput) prefijoInput.value = 'P24';
+document.getElementById('p_nif_numero').placeholder = '5 dígitos';
+}
+else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociaciones('p_asociacion'); restaurarSelectorDoc(); }
+else if (t === 'otro') { ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto'); restaurarSelectorDoc(); }
+else { restaurarSelectorDoc(); }
+}
+function restaurarSelectorDoc() {
+const selectorDoc = document.getElementById('selector_tipo_doc');
+const radioDni = document.querySelector('input[name="tipo_doc"][value="dni"]');
+const prefijoInput = document.getElementById('p_nif_prefijo');
+if (selectorDoc) selectorDoc.style.display = 'block';
+if (radioDni) radioDni.checked = true;
+cambiarTipoDocumento();
+if (prefijoInput) prefijoInput.value = '24';
+const nifInput = document.getElementById('p_nif_numero');
+if (nifInput) nifInput.placeholder = '12345';
+}
+function cambiarTipoSolicitanteCesion() {
+const t = document.getElementById('c_tipo_solicitante').value;
+const ca = document.getElementById('c_campo_ayuntamiento');
+const cas = document.getElementById('c_campo_asociacion');
+const cl = document.getElementById('c_campo_nombre_libre');
+const ll = document.getElementById('c_label_nombre_libre');
+const il = document.getElementById('c_nombre_libre');
+ca.classList.add('campo-oculto'); cas.classList.add('campo-oculto'); cl.classList.add('campo-oculto');
+document.getElementById('c_ayuntamiento').value = ''; document.getElementById('c_asociacion').value = '';
+document.getElementById('c_asociacion_nueva').value = ''; il.value = '';
+if (t === 'ayuntamiento') { ca.classList.remove('campo-oculto'); cargarAyuntamientos('c_ayuntamiento'); }
+else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociaciones('c_asociacion'); }
+else if (t === 'otro') { ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto'); }
+}
+function cargarAyuntamientosCesion() { const s = document.getElementById('c_ayuntamiento'); if (!s) return; s.innerHTML = '<option value="">-- Seleccione --</option>'; AYUNTAMIENTOS_LEON.forEach(function(a) { s.innerHTML += '<option value="'+a+'">'+a+'</option>'; }); }
+function obtenerSolicitante() {
+const t = document.getElementById('p_tipo_solicitante').value;
+if (t === 'ayuntamiento') return 'Ayto. de ' + document.getElementById('p_ayuntamiento').value;
+else if (t === 'asociacion') {
+const sel = document.getElementById('p_asociacion').value;
+const nueva = document.getElementById('p_asociacion_nueva').value.trim();
+if (sel === '__nueva__' && nueva) return nueva;
+if (sel && sel !== '__nueva__') return sel;
+return nueva || '';
+}
+else if (t === 'otro') return document.getElementById('p_nombre_libre').value.trim();
+return '';
+}
+function obtenerSolicitanteCesion() {
+const t = document.getElementById('c_tipo_solicitante').value;
+if (t === 'ayuntamiento') return 'Ayto. de ' + document.getElementById('c_ayuntamiento').value;
+else if (t === 'asociacion') {
+const sel = document.getElementById('c_asociacion').value;
+const nueva = document.getElementById('c_asociacion_nueva').value.trim();
+if (sel === '__nueva__' && nueva) return nueva;
+if (sel && sel !== '__nueva__') return sel;
+return nueva || '';
+}
+else if (t === 'otro') return document.getElementById('c_nombre_libre').value.trim();
+return '';
+}
+function cambiarTipoDocumento() {
+const tipo = document.querySelector('input[name="tipo_doc"]:checked').value;
+document.getElementById('campo_dni').style.display = tipo === 'dni' ? 'flex' : 'none';
+document.getElementById('campo_nif').style.display = tipo === 'nif' ? 'flex' : 'none';
+document.getElementById('dni_error').style.display = 'none';
+document.getElementById('nif_error').style.display = 'none';
+document.getElementById('p_dni_numero').value = ''; document.getElementById('p_dni_letra').value = '';
+document.getElementById('p_nif_numero').value = ''; document.getElementById('p_nif_letra').value = '';
+}
+function calcularLetraDNI() {
+const input = document.getElementById('p_dni_numero');
+const letraInput = document.getElementById('p_dni_letra');
+const errorDiv = document.getElementById('dni_error');
+let valor = input.value.replace(/[^0-9]/g, ''); input.value = valor;
+if (valor.length === 8) { const letras = 'TRWAGMYFPDXBNJZSQVHLCKE'; letraInput.value = letras.charAt(parseInt(valor) % 23); errorDiv.style.display = 'none'; }
+else if (valor.length > 0 && valor.length < 8) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (8 - valor.length) + ' número' + (8 - valor.length !== 1 ? 's' : ''); }
+else { letraInput.value = ''; errorDiv.style.display = 'none'; }
+}
+function validarNIF() {
+const input = document.getElementById('p_nif_numero');
+const letraInput = document.getElementById('p_nif_letra');
+const errorDiv = document.getElementById('nif_error');
+const prefijoInput = document.getElementById('p_nif_prefijo');
+let valor = input.value.replace(/[^0-9]/g, ''); input.value = valor;
+if (valor.length === 5) {
+const digitosPrefijo = prefijoInput.value.replace(/[^0-9]/g, '');
+const numeroCompleto = parseInt(digitosPrefijo + valor);
+const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+letraInput.value = letras.charAt(numeroCompleto % 23);
+errorDiv.style.display = 'none';
+}
+else if (valor.length > 0 && valor.length < 5) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (5 - valor.length) + ' número' + (5 - valor.length !== 1 ? 's' : ''); }
+else { letraInput.value = ''; errorDiv.style.display = 'none'; }
+}
+function obtenerDNIfull() {
+const tipo = document.querySelector('input[name="tipo_doc"]:checked').value;
+if (tipo === 'dni') {
+let numero = document.getElementById('p_dni_numero').value.trim();
+const letra = document.getElementById('p_dni_letra').value.trim();
+while (numero.length < 8 && numero.length > 0) { numero = '0' + numero; }
+if (numero.length === 8 && letra) return numero + letra;
+return numero;
+} else {
+const prefijo = document.getElementById('p_nif_prefijo').value;
+const numero = document.getElementById('p_nif_numero').value.trim();
+const letra = document.getElementById('p_nif_letra').value.trim().toUpperCase();
+if (numero.length === 5 && letra) return prefijo + numero + letra;
+return prefijo + numero;
+}
+}
+function initCanvasFirma() {
+canvasFirma = document.getElementById('canvasFirma');
+if (!canvasFirma || !canvasFirma.getContext) return;
+const rect = canvasFirma.getBoundingClientRect(); if (rect.width === 0) return;
+canvasFirma.width = rect.width * 2; canvasFirma.height = rect.height * 2;
+ctxFirma = canvasFirma.getContext('2d'); ctxFirma.scale(2, 2);
+ctxFirma.strokeStyle = '#15407a'; ctxFirma.lineWidth = 2; ctxFirma.lineCap = 'round'; ctxFirma.lineJoin = 'round';
+if (canvasFirma.dataset.inicializado) return; canvasFirma.dataset.inicializado = '1';
+canvasFirma.addEventListener('mousedown', firmaInicio); canvasFirma.addEventListener('mousemove', firmaMov);
+canvasFirma.addEventListener('mouseup', firmaFin); canvasFirma.addEventListener('mouseout', firmaFin);
+canvasFirma.addEventListener('touchstart', function(e) { e.preventDefault(); firmaInicio(e.touches[0]); }, {passive:false});
+canvasFirma.addEventListener('touchmove', function(e) { e.preventDefault(); firmaMov(e.touches[0]); }, {passive:false});
+canvasFirma.addEventListener('touchend', function(e) { e.preventDefault(); firmaFin(); }, {passive:false});
+}
+function obtenerPosFirma(e) { const rect = canvasFirma.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; }
+function firmaInicio(e) { firmando = true; const pos = obtenerPosFirma(e); ultimaX = pos.x; ultimaY = pos.y; ctxFirma.beginPath(); ctxFirma.moveTo(ultimaX, ultimaY); }
+function firmaMov(e) { if (!firmando) return; const pos = obtenerPosFirma(e); ctxFirma.lineTo(pos.x, pos.y); ctxFirma.stroke(); ultimaX = pos.x; ultimaY = pos.y; }
+function firmaFin() { if (firmando) { firmando = false; ctxFirma.closePath(); guardarFirma(); } }
+function guardarFirma() {
+if (!canvasFirma) return;
+const pixelData = ctxFirma.getImageData(0, 0, canvasFirma.width, canvasFirma.height).data;
+let hayTrazo = false; for (let i = 3; i < pixelData.length; i += 4) { if (pixelData[i] > 0) { hayTrazo = true; break; } }
+if (hayTrazo) { firmaData = canvasFirma.toDataURL('image/png'); const preview = document.getElementById('firmaPreview'); preview.src = firmaData; preview.classList.remove('campo-oculto'); }
+else { firmaData = null; document.getElementById('firmaPreview').classList.add('campo-oculto'); }
+}
+function limpiarFirma() { if (!ctxFirma || !canvasFirma) return; const rect = canvasFirma.getBoundingClientRect(); ctxFirma.clearRect(0, 0, rect.width, rect.height); firmaData = null; document.getElementById('firmaPreview').classList.add('campo-oculto'); }
+function initCanvasFirmaDev() {
+canvasFirmaDev = document.getElementById('canvasFirmaDev');
+if (!canvasFirmaDev || !canvasFirmaDev.getContext) return;
+const rect = canvasFirmaDev.getBoundingClientRect(); if (rect.width === 0) return;
+canvasFirmaDev.width = rect.width * 2; canvasFirmaDev.height = rect.height * 2;
+ctxFirmaDev = canvasFirmaDev.getContext('2d'); ctxFirmaDev.scale(2, 2);
+ctxFirmaDev.strokeStyle = '#15407a'; ctxFirmaDev.lineWidth = 2; ctxFirmaDev.lineCap = 'round'; ctxFirmaDev.lineJoin = 'round';
+if (canvasFirmaDev.dataset.inicializado) return; canvasFirmaDev.dataset.inicializado = '1';
+canvasFirmaDev.addEventListener('mousedown', firmaDevInicio); canvasFirmaDev.addEventListener('mousemove', firmaDevMov);
+canvasFirmaDev.addEventListener('mouseup', firmaDevFin); canvasFirmaDev.addEventListener('mouseout', firmaDevFin);
+canvasFirmaDev.addEventListener('touchstart', function(e) { e.preventDefault(); firmaDevInicio(e.touches[0]); }, {passive:false});
+canvasFirmaDev.addEventListener('touchmove', function(e) { e.preventDefault(); firmaDevMov(e.touches[0]); }, {passive:false});
+canvasFirmaDev.addEventListener('touchend', function(e) { e.preventDefault(); firmaDevFin(); }, {passive:false});
+}
+function obtenerPosFirmaDev(e) { const rect = canvasFirmaDev.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; }
+function firmaDevInicio(e) { firmandoDev = true; const pos = obtenerPosFirmaDev(e); ultimaXDev = pos.x; ultimaYDev = pos.y; ctxFirmaDev.beginPath(); ctxFirmaDev.moveTo(ultimaXDev, ultimaYDev); }
+function firmaDevMov(e) { if (!firmandoDev) return; const pos = obtenerPosFirmaDev(e); ctxFirmaDev.lineTo(pos.x, pos.y); ctxFirmaDev.stroke(); ultimaXDev = pos.x; ultimaYDev = pos.y; }
+function firmaDevFin() { if (firmandoDev) { firmandoDev = false; ctxFirmaDev.closePath(); guardarFirmaDev(); } }
+function guardarFirmaDev() {
+if (!canvasFirmaDev) return;
+const pixelData = ctxFirmaDev.getImageData(0, 0, canvasFirmaDev.width, canvasFirmaDev.height).data;
+let hayTrazo = false; for (let i = 3; i < pixelData.length; i += 4) { if (pixelData[i] > 0) { hayTrazo = true; break; } }
+if (hayTrazo) { firmaDevolucionData = canvasFirmaDev.toDataURL('image/png'); const preview = document.getElementById('firmaDevPreview'); preview.src = firmaDevolucionData; preview.classList.remove('campo-oculto'); }
+else { firmaDevolucionData = null; document.getElementById('firmaDevPreview').classList.add('campo-oculto'); }
+}
+function limpiarFirmaDev() { if (!ctxFirmaDev || !canvasFirmaDev) return; const rect = canvasFirmaDev.getBoundingClientRect(); ctxFirmaDev.clearRect(0, 0, rect.width, rect.height); firmaDevolucionData = null; document.getElementById('firmaDevPreview').classList.add('campo-oculto'); }
+function initCanvasFirmaDevMult() {
+canvasFirmaDevMult = document.getElementById('canvasFirmaDevMult');
+if (!canvasFirmaDevMult || !canvasFirmaDevMult.getContext) return;
+const rect = canvasFirmaDevMult.getBoundingClientRect(); if (rect.width === 0) return;
+canvasFirmaDevMult.width = rect.width * 2; canvasFirmaDevMult.height = rect.height * 2;
+ctxFirmaDevMult = canvasFirmaDevMult.getContext('2d'); ctxFirmaDevMult.scale(2, 2);
+ctxFirmaDevMult.strokeStyle = '#15407a'; ctxFirmaDevMult.lineWidth = 2; ctxFirmaDevMult.lineCap = 'round'; ctxFirmaDevMult.lineJoin = 'round';
+if (canvasFirmaDevMult.dataset.inicializado) return; canvasFirmaDevMult.dataset.inicializado = '1';
+canvasFirmaDevMult.addEventListener('mousedown', firmaDevMultInicio); canvasFirmaDevMult.addEventListener('mousemove', firmaDevMultMov);
+canvasFirmaDevMult.addEventListener('mouseup', firmaDevMultFin); canvasFirmaDevMult.addEventListener('mouseout', firmaDevMultFin);
+canvasFirmaDevMult.addEventListener('touchstart', function(e) { e.preventDefault(); firmaDevMultInicio(e.touches[0]); }, {passive:false});
+canvasFirmaDevMult.addEventListener('touchmove', function(e) { e.preventDefault(); firmaDevMultMov(e.touches[0]); }, {passive:false});
+canvasFirmaDevMult.addEventListener('touchend', function(e) { e.preventDefault(); firmaDevMultFin(); }, {passive:false});
+}
+function obtenerPosFirmaDevMult(e) { const rect = canvasFirmaDevMult.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; }
+function firmaDevMultInicio(e) { firmandoDevMult = true; const pos = obtenerPosFirmaDevMult(e); ctxFirmaDevMult.beginPath(); ctxFirmaDevMult.moveTo(pos.x, pos.y); }
+function firmaDevMultMov(e) { if (!firmandoDevMult) return; const pos = obtenerPosFirmaDevMult(e); ctxFirmaDevMult.lineTo(pos.x, pos.y); ctxFirmaDevMult.stroke(); }
+function firmaDevMultFin() { if (firmandoDevMult) { firmandoDevMult = false; ctxFirmaDevMult.closePath(); guardarFirmaDevMult(); } }
+function guardarFirmaDevMult() {
+if (!canvasFirmaDevMult) return;
+const pixelData = ctxFirmaDevMult.getImageData(0, 0, canvasFirmaDevMult.width, canvasFirmaDevMult.height).data;
+let hayTrazo = false; for (let i = 3; i < pixelData.length; i += 4) { if (pixelData[i] > 0) { hayTrazo = true; break; } }
+if (hayTrazo) { firmaDevolucionMultData = canvasFirmaDevMult.toDataURL('image/png'); const preview = document.getElementById('firmaDevMultPreview'); preview.src = firmaDevolucionMultData; preview.classList.remove('campo-oculto'); }
+else { firmaDevolucionMultData = null; document.getElementById('firmaDevMultPreview').classList.add('campo-oculto'); }
+}
+function limpiarFirmaDevMult() { if (!ctxFirmaDevMult || !canvasFirmaDevMult) return; const rect = canvasFirmaDevMult.getBoundingClientRect(); ctxFirmaDevMult.clearRect(0, 0, rect.width, rect.height); firmaDevolucionMultData = null; document.getElementById('firmaDevMultPreview').classList.add('campo-oculto'); }
+document.getElementById('formPrestamo').addEventListener('submit', function(e) {
+e.preventDefault();
+if (unidadesPrestamo.length === 0) { const uId = parseInt(document.getElementById('p_unidad').value); if (uId) { const u = datos.unidades.find(function(x) { return x.id === uId; }); if (u && u.estado === 'almacen') unidadesPrestamo.push(u); } }
+if (unidadesPrestamo.length === 0) { notificar('Debe añadir al menos una unidad al préstamo.', 'aviso', 'Préstamo vacío'); return; }
+const ts = document.getElementById('p_tipo_solicitante').value;
+const sol = obtenerSolicitante();
+const con = document.getElementById('p_contacto').value.trim();
+const dni = obtenerDNIfull();
+const tel = document.getElementById('p_telefono').value.trim();
+const email = document.getElementById('p_email').value.trim();
+const calidad = document.getElementById('p_calidad').value.trim();
+const sal = document.getElementById('p_salida').value;
+const pre = document.getElementById('p_prevista').value;
+const prueba = document.getElementById('p_prueba').value.trim();
+const localidad = document.getElementById('p_localidad').value.trim();
+const not = document.getElementById('p_notas').value.trim();
+if (!ts || !sol || !con || !sal) { notificar('Complete los campos obligatorios: solicitante, contacto y fecha de salida.', 'aviso', 'Datos incompletos'); return; }
+if (tel && tel.replace(/\D/g,'').length < 9) { notificar('El teléfono debe contener al menos 9 dígitos.', 'aviso', 'Teléfono no válido'); return; }
+const prestamoIds = [];
+unidadesPrestamo.forEach(function(u) {
+if (u.estado !== 'almacen') return;
+const id = datos.nextId.prestamo++;
+datos.prestamos.push({ id: id, unidadId: u.id, tipoSolicitante: ts, solicitante: sol, contacto: con, dni: dni, telefono: tel, email: email, calidad: calidad, fechaSalida: sal, fechaPrevista: pre || null, fechaDevolucion: null, estado: 'activo', estadoMaterial: null, incidencias: '', notas: not, prueba: prueba, localidad: localidad, firma: firmaData, firmaDevolucion: null, cesiones: [] });
+u.estado = 'prestado'; prestamoIds.push(id);
+});
+guardar(); renderTodo();
+e.target.reset(); unidadesPrestamo = []; renderUnidadesSeleccionadas();
+document.getElementById('avisoMotor').innerHTML = '';
+document.getElementById('campo_ayuntamiento').classList.add('campo-oculto');
+document.getElementById('campo_asociacion').classList.add('campo-oculto');
+document.getElementById('campo_nombre_libre').classList.add('campo-oculto');
+restaurarSelectorDoc(); limpiarFirma();
+notificar('<strong>' + prestamoIds.length + ' unidad(es)</strong> registrada(s) correctamente.', 'exito', 'Préstamo registrado');
+setTimeout(function() { generarAlbaranMultiple(prestamoIds); }, 300);
+const fechaSalida = new Date(sal);
+const MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fechaFormateada = 'León, ' + fechaSalida.getDate() + ' de ' + MESES_ES[fechaSalida.getMonth()] + ' de ' + fechaSalida.getFullYear();
+confirmarApp('Préstamo registrado correctamente.\n\n¿Desea enviar el albarán por email?', { titulo:'📧 Enviar email', textoAceptar:'Sí, enviar email', textoCancelar:'No, gracias', claseAceptar:'success' }).then(function(enviar) {
+if (enviar) { enviarEmailAlbaran(prestamoIds, sol, 'ENTREGA', fechaFormateada); }
+else { notificar('Préstamo registrado sin envío de email.', 'info', 'Email omitido'); }
+});
+});
 // ===== GESTIÓN DEVOLUCIONES =====
 function renderGestionDevoluciones() {
 const cont = document.getElementById('gestListaAlbaranes');
@@ -991,11 +1288,12 @@ grupo.prestamos.forEach(function(p, idxP) {
 const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
 const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null;
 const itemId = 'gest-item-' + idx + '-' + idxP;
+const esMotor = a && a.tipo === 'motor_inflador';
 html += '<div class="gest-unidad-item" id="' + itemId + '" data-prestamo-id="' + p.id + '">';
 html += '<div class="gest-unidad-cabecera">';
 html += '<input type="checkbox" id="check-' + itemId + '" onchange="actualizarResumenGest(\'' + detalleId + '\')">';
 html += '<div style="flex:1;">';
-html += '<div class="gest-unidad-nombre">' + (u ? u.identificador : '?') + '</div>';
+html += '<div class="gest-unidad-nombre">' + (esMotor ? '🔌 ' : '') + (u ? u.identificador : '?') + '</div>';
 html += '<div class="gest-unidad-articulo">' + (a ? a.nombre : '') + ' · Prestado hace ' + Math.floor((new Date() - new Date(p.fechaSalida)) / 86400000) + ' día(s)</div>';
 html += '</div></div>';
 html += '<div class="gest-unidad-acciones">';
@@ -1123,8 +1421,7 @@ const filaId = detalleId.replace('gest-detalle-', 'gest-fila-');
 const fila = document.getElementById(filaId);
 if (fila) fila.classList.remove('expandido');
 }
-
-// ===== HISTÓRICO (SOLO LECTURA) =====
+// ===== HISTÓRICO (dentro de Listados) =====
 function renderHistorico() {
 const tbody = document.querySelector('#tablaHistorico tbody');
 if (!tbody) return;
@@ -1172,35 +1469,55 @@ tbody.innerHTML += '<tr><td>' + formatFecha(p0.fechaSalida) + '</td><td>' + p0.s
 });
 if (listaGrupos.length === 0) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Sin registros</td></tr>';
 }
-
-// ===== FUNCIONES DE CESIÓN =====
-function cambiarTipoSolicitanteCesion() {
-const t = document.getElementById('c_tipo_solicitante').value;
-const ca = document.getElementById('c_campo_ayuntamiento');
-const cas = document.getElementById('c_campo_asociacion');
-const cl = document.getElementById('c_campo_nombre_libre');
-const ll = document.getElementById('c_label_nombre_libre');
-const il = document.getElementById('c_nombre_libre');
-ca.classList.add('campo-oculto'); cas.classList.add('campo-oculto'); cl.classList.add('campo-oculto');
-document.getElementById('c_ayuntamiento').value = ''; document.getElementById('c_asociacion').value = '';
-document.getElementById('c_asociacion_nueva').value = ''; il.value = '';
-if (t === 'ayuntamiento') { ca.classList.remove('campo-oculto'); cargarAyuntamientos('c_ayuntamiento'); }
-else if (t === 'asociacion') { cas.classList.remove('campo-oculto'); cargarAsociaciones('c_asociacion'); }
-else if (t === 'otro') { ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto'); }
+// ===== MATERIAL NUEVO =====
+function renderMaterialNuevo() {
+const sel = document.getElementById('mn_articulo');
+if (!sel) return;
+const va = sel.value;
+sel.innerHTML = '<option value="">-- Seleccione artículo --</option>';
+datos.articulos.forEach(function(a) { if (a.activo) sel.innerHTML += '<option value="' + a.id + '">' + getIconoTexto(a.tipo) + ' ' + a.nombre + '</option>'; });
+if (va) sel.value = va;
+const lista = document.getElementById('listaArticulosMN');
+if (lista) {
+let html = '<table style="width:100%;"><thead><tr><th>Artículo</th><th>Tipo</th><th>Unidades actuales</th></tr></thead><tbody>';
+datos.articulos.forEach(function(a) {
+if (!a.activo) return;
+const total = datos.unidades.filter(function(u) { return u.articuloId === a.id; }).length;
+html += '<tr><td>' + getIconoHTML(a.tipo) + ' ' + a.nombre + '</td><td>' + (a.tipo||'-') + '</td><td style="text-align:center;"><strong>' + total + '</strong></td></tr>';
+});
+html += '</tbody></table>';
+lista.innerHTML = html;
 }
-function obtenerSolicitanteCesion() {
-const t = document.getElementById('c_tipo_solicitante').value;
-if (t === 'ayuntamiento') return 'Ayto. de ' + document.getElementById('c_ayuntamiento').value;
-else if (t === 'asociacion') {
-const sel = document.getElementById('c_asociacion').value;
-const nueva = document.getElementById('c_asociacion_nueva').value.trim();
-if (sel === '__nueva__' && nueva) return nueva;
-if (sel && sel !== '__nueva__') return sel;
-return nueva || '';
 }
-else if (t === 'otro') return document.getElementById('c_nombre_libre').value.trim();
-return '';
+function actualizarInfoArticulo() {
+const sel = document.getElementById('mn_articulo');
+const info = document.getElementById('mn_info');
+const a = datos.articulos.find(function(x) { return x.id === parseInt(sel.value); });
+if (!a) { info.innerHTML = ''; return; }
+const total = datos.unidades.filter(function(u) { return u.articuloId === a.id; }).length;
+info.innerHTML = '<strong>' + getIconoHTML(a.tipo) + ' ' + a.nombre + '</strong><br>Tipo: <code>' + (a.tipo||'-') + '</code> · Actualmente tiene <strong>' + total + '</strong> unidad(es).';
 }
+document.getElementById('formMaterialNuevo').addEventListener('submit', function(e) {
+e.preventDefault();
+const idA = parseInt(document.getElementById('mn_articulo').value);
+const cantidad = parseInt(document.getElementById('mn_cantidad').value);
+const notas = document.getElementById('mn_notas').value.trim();
+const a = datos.articulos.find(function(x) { return x.id === idA; });
+if (!a || !cantidad || cantidad < 1) { notificar('Seleccione un artículo y una cantidad válida.', 'aviso', 'Datos incorrectos'); return; }
+const total = datos.unidades.filter(function(u) { return u.articuloId === idA; }).length;
+for (let i = 0; i < cantidad; i++) {
+const idU = datos.nextId.unidad++;
+const nuevoNum = total + i + 1;
+datos.unidades.push({ id: idU, articuloId: idA, identificador: a.nombre + ' #' + nuevoNum, estado: 'almacen', observaciones: notas || '' });
+}
+a.cantidad = total + cantidad;
+if (notas) a.descripcion = (a.descripcion ? a.descripcion + ' | ' : '') + 'Añadidas ' + cantidad + ' unidad(es). ' + notas;
+guardar(); renderTodo();
+e.target.reset();
+document.getElementById('mn_info').innerHTML = '';
+notificar('<strong>' + cantidad + '</strong> unidad(es) de "' + a.nombre + '" añadidas correctamente.', 'exito', 'Material registrado');
+});
+// ===== CESIÓN =====
 async function guardarCesion() {
 if (cesionPrestamoIds.length === 0) return;
 const p0 = datos.prestamos.find(function(x) { return x.id === cesionPrestamoIds[0]; });
@@ -1232,19 +1549,18 @@ guardar(); cerrarModalCesion(); renderTodo();
 notificar('Material cedido de <strong>' + solicitanteAnterior + '</strong> a <strong>' + nuevoSolicitante + '</strong>.', 'exito', 'Cesión registrada');
 const fechaFormateada = 'León, ' + new Date(fechaCesion).getDate() + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][new Date(fechaCesion).getMonth()] + ' de ' + new Date(fechaCesion).getFullYear();
 confirmarApp('Cesión registrada correctamente.\n\n¿Desea generar el albarán de cesión?', { titulo:'📄 Albarán de cesión', textoAceptar:'Sí, generar albarán', textoCancelar:'No, gracias', claseAceptar:'success' }).then(function(generar) {
-if (generar) { generarAlbaranesCesion(cesionPrestamoIds, solicitanteAnterior, nuevoSolicitante, fechaFormateada); }
+if (generar) { generarAlbaranesCesion(cesionPrestamoIds, solicitanteAnterior, nuevoSolicitante); }
 });
 cesionPrestamoIds = []; cesionUnidadesPendiente = null;
 }
 function cerrarModalCesion() { document.getElementById('modalCesion').classList.remove('show'); cesionPrestamoIds = []; cesionUnidadesPendiente = null; }
-function generarAlbaranesCesion(idsCedidos, solicitanteAnterior, nuevoSolicitante, fechaFormateada) {
+function generarAlbaranesCesion(idsCedidos, solicitanteAnterior, nuevoSolicitante) {
 const prestamosCedidos = idsCedidos.map(function(id) { return datos.prestamos.find(function(x) { return x.id === id; }); }).filter(function(p) { return p; });
 if (prestamosCedidos.length === 0) return;
 const p0 = prestamosCedidos[0];
 const fechaCesion = new Date(p0.fechaCesion);
-const dia = fechaCesion.getDate(); const anio = fechaCesion.getFullYear();
 const MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fechaCesionFormateada = 'León, ' + dia + ' de ' + MESES_ES[fechaCesion.getMonth()] + ' de ' + anio;
+const fechaCesionFormateada = 'León, ' + fechaCesion.getDate() + ' de ' + MESES_ES[fechaCesion.getMonth()] + ' de ' + fechaCesion.getFullYear();
 const firmaArturo = 'img/firma_arturo.png';
 const conteo = {};
 prestamosCedidos.forEach(function(p) {
@@ -1271,7 +1587,6 @@ html += '<div style="background:#ede9fe; border:1px solid #8b5cf6; padding:10px;
 html += '<div class="albaran-seccion"><h3>MATERIAL CEDIDO</h3>';
 html += '<div class="campo-linea"><strong>Nuevo titular:</strong><span class="linea">' + nuevoSolicitante + '</span></div>';
 html += '<div class="campo-linea"><strong>Contacto:</strong><span class="linea">' + (p0.contacto || '') + '</span><strong style="margin-left:6px;">Teléfono:</strong><span class="linea">' + (p0.telefono || '') + '</span></div>';
-html += '<div class="campo-linea"><strong>e-mail:</strong><span class="linea">' + (p0.email || '') + '</span><strong style="margin-left:6px;">En calidad de:</strong><span class="linea">' + (p0.calidad || '') + '</span></div>';
 if (p0.cesiones && p0.cesiones.length > 0) {
 const ultimaCesion = p0.cesiones[p0.cesiones.length - 1];
 html += '<div class="campo-linea"><strong>Procede de:</strong><span class="linea">' + ultimaCesion.de + '</span><strong style="margin-left:6px;">Cedido el:</strong><span class="linea">' + formatFecha(ultimaCesion.fecha) + '</span></div>';
@@ -1289,7 +1604,7 @@ document.getElementById('albaranTab').classList.add('active');
 document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
 setTimeout(function() { window.print(); }, 500);
 }
-
+// ===== INVENTARIO =====
 function renderInventario() {
 const tbody = document.getElementById('tbodyInventario'), tabla = document.getElementById('tablaInventario'), vacio = document.getElementById('inventarioVacio');
 if (!tbody) return;
@@ -1361,17 +1676,17 @@ function renderEstadoEmail() {
 const el = document.getElementById('estadoEmailInfo');
 if (!el) return;
 const configurado = EMAILJS_TEMPLATE && EMAILJS_TEMPLATE !== 'TU_TEMPLATE_ID_AQUI' && EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'TU_PUBLIC_KEY_AQUI';
-el.innerHTML = configurado ? '<p style="color:var(--success);font-weight:600;">✅ EmailJS configurado. Los albaranes se enviarán a arturo.fernandez@dipuleon.es</p>' : '<p style="color:var(--danger);font-weight:600;">⚠️ EmailJS NO configurado. Edite EMAILJS_TEMPLATE y EMAILJS_PUBLIC_KEY en el código.</p>';
+el.innerHTML = configurado ? '<p style="color:var(--success);font-weight:600;">✅ EmailJS configurado. Los albaranes se enviarán a arturo.fernandez@dipuleon.es</p>' : '<p style="color:var(--danger);font-weight:600;">⚠️ EmailJS NO configurado.</p>';
 }
 function probarEmail() {
 const configurado = EMAILJS_TEMPLATE && EMAILJS_TEMPLATE !== 'TU_TEMPLATE_ID_AQUI' && EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'TU_PUBLIC_KEY_AQUI';
 if (!configurado) { notificar('Configure primero las claves de EmailJS en el código.', 'aviso', 'EmailJS no configurado'); return; }
 notificar('Enviando email de prueba...', 'info', 'Prueba');
-const tablaHTML = '<tr><td style="padding:8px;text-align:center;border:1px solid #ddd;font-weight:bold;">2</td><td style="padding:8px;border:1px solid #ddd;">Arcos hinchables</td><td style="padding:8px;border:1px solid #ddd;color:#6b7280;">Arcos hinchables #1, Arcos hinchables #2</td></tr><tr><td style="padding:8px;text-align:center;border:1px solid #ddd;font-weight:bold;">1</td><td style="padding:8px;border:1px solid #ddd;">Carpas metálicas</td><td style="padding:8px;border:1px solid #ddd;color:#6b7280;">Carpas metálicas #3</td></tr>';
-const templateParams = { solicitante: 'TEST - Ayto. de Prueba', tipo: 'PRUEBA', fecha: 'León, ' + new Date().getDate() + ' de noviembre de 2026', contacto: 'Persona de contacto (prueba)', tabla_productos: tablaHTML, to_email: 'arturo.fernandez@dipuleon.es', name: 'Control de Préstamos - Diputación de León', email: '' };
+const tablaHTML = '<tr><td style="padding:8px;text-align:center;border:1px solid #ddd;font-weight:bold;">2</td><td style="padding:8px;border:1px solid #ddd;">Arcos hinchables</td><td style="padding:8px;border:1px solid #ddd;color:#6b7280;">Arcos hinchables #1, #2</td></tr>';
+const templateParams = { solicitante: 'TEST - Ayto. de Prueba', tipo: 'PRUEBA', fecha: 'León, ' + new Date().getDate() + ' de diciembre de 2026', contacto: 'Persona de contacto (prueba)', tabla_productos: tablaHTML, to_email: 'arturo.fernandez@dipuleon.es', name: 'Control de Préstamos - Diputación de León', email: '' };
 emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, templateParams)
-.then(function() { notificar('Email de prueba enviado correctamente. Revise su bandeja de entrada.', 'exito', 'Email enviado'); })
-.catch(function(err) { notificar('Error al enviar el email. Revise la configuración de EmailJS.', 'error', 'Error de envío'); });
+.then(function() { notificar('Email de prueba enviado correctamente.', 'exito', 'Email enviado'); })
+.catch(function(err) { notificar('Error al enviar el email.', 'error', 'Error de envío'); });
 }
 function enviarEmailAlbaran(prestamoIds, solicitante, tipo, fechaFormateada) {
 const configurado = EMAILJS_TEMPLATE && EMAILJS_TEMPLATE !== 'TU_TEMPLATE_ID_AQUI' && EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'TU_PUBLIC_KEY_AQUI';
@@ -1404,267 +1719,13 @@ tablaHTML += '</tr>';
 const incidencias = prestamos.filter(function(p) { return p.incidencias; });
 if (incidencias.length > 0) {
 tablaHTML += '<tr><td colspan="3" style="padding:8px;border:1px solid #ddd;background:#fef2f2;color:#d32f2f;"><strong>⚠️ Incidencias detectadas:</strong><br>' +
-incidencias.map(function(p) {
-const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
-return '• ' + (u ? u.identificador : '?') + ': ' + p.incidencias;
-}).join('<br>') + '</td></tr>';
+incidencias.map(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); return '• ' + (u ? u.identificador : '?') + ': ' + p.incidencias; }).join('<br>') + '</td></tr>';
 }
 const templateParams = { solicitante: solicitante, tipo: tipo, fecha: fechaFormateada, contacto: p0.contacto || '-', tabla_productos: tablaHTML, to_email: 'arturo.fernandez@dipuleon.es', name: 'Control de Préstamos - Diputación de León', email: p0.email || '' };
 emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, templateParams)
 .then(function() { console.log('✅ Email enviado: ' + tipo + ' - ' + solicitante); notificar('Email enviado correctamente.', 'exito', 'Email enviado'); })
 .catch(function(err) { console.error('❌ Error enviando email:', err); notificar('Error al enviar el email.', 'error', 'Error de envío'); });
 }
-
-// ===== NUEVO: cambiarTipoSolicitante con NIF automático para ayuntamientos =====
-function cambiarTipoSolicitante() {
-const t = document.getElementById('p_tipo_solicitante').value;
-const ca = document.getElementById('campo_ayuntamiento');
-const cas = document.getElementById('campo_asociacion');
-const cl = document.getElementById('campo_nombre_libre');
-const ll = document.getElementById('label_nombre_libre');
-const il = document.getElementById('p_nombre_libre');
-ca.classList.add('campo-oculto'); cas.classList.add('campo-oculto'); cl.classList.add('campo-oculto');
-document.getElementById('p_ayuntamiento').value = '';
-document.getElementById('p_asociacion').value = '';
-document.getElementById('p_asociacion_nueva').value = '';
-il.value = '';
-const selectorDoc = document.getElementById('selector_tipo_doc');
-const radioDni = document.querySelector('input[name="tipo_doc"][value="dni"]');
-const radioNif = document.querySelector('input[name="tipo_doc"][value="nif"]');
-const prefijoInput = document.getElementById('p_nif_prefijo');
-if (t === 'ayuntamiento') {
-    ca.classList.remove('campo-oculto'); cargarAyuntamientos('p_ayuntamiento');
-    if (selectorDoc) selectorDoc.style.display = 'none';
-    if (radioNif) radioNif.checked = true;
-    cambiarTipoDocumento();
-    if (prefijoInput) prefijoInput.value = 'P24';
-    document.getElementById('p_nif_numero').placeholder = '5 cifras';
-    document.getElementById('p_nif_numero').focus();
-}
-else if (t === 'asociacion') {
-    cas.classList.remove('campo-oculto'); cargarAsociaciones('p_asociacion');
-    restaurarSelectorDoc();
-}
-else if (t === 'otro') {
-    ll.textContent = 'Nombre / Entidad'; il.placeholder = 'Ej: Colegio, empresa...'; cl.classList.remove('campo-oculto');
-    restaurarSelectorDoc();
-}
-else {
-    restaurarSelectorDoc();
-}
-}
-function restaurarSelectorDoc() {
-const selectorDoc = document.getElementById('selector_tipo_doc');
-const radioDni = document.querySelector('input[name="tipo_doc"][value="dni"]');
-const prefijoInput = document.getElementById('p_nif_prefijo');
-if (selectorDoc) selectorDoc.style.display = 'block';
-if (radioDni) radioDni.checked = true;
-cambiarTipoDocumento();
-if (prefijoInput) prefijoInput.value = '24';
-const nifInput = document.getElementById('p_nif_numero');
-if (nifInput) nifInput.placeholder = '12345';
-}
-// ===== FIN NUEVO cambiarTipoSolicitante =====
-
-function obtenerSolicitante() {
-const t = document.getElementById('p_tipo_solicitante').value;
-if (t === 'ayuntamiento') return 'Ayto. de ' + document.getElementById('p_ayuntamiento').value;
-else if (t === 'asociacion') {
-const sel = document.getElementById('p_asociacion').value;
-const nueva = document.getElementById('p_asociacion_nueva').value.trim();
-if (sel === '__nueva__' && nueva) return nueva;
-if (sel && sel !== '__nueva__') return sel;
-return nueva || '';
-}
-else if (t === 'otro') return document.getElementById('p_nombre_libre').value.trim();
-return '';
-}
-function initCanvasFirma() {
-canvasFirma = document.getElementById('canvasFirma');
-if (!canvasFirma || !canvasFirma.getContext) return;
-const rect = canvasFirma.getBoundingClientRect(); if (rect.width === 0) return;
-canvasFirma.width = rect.width * 2; canvasFirma.height = rect.height * 2;
-ctxFirma = canvasFirma.getContext('2d'); ctxFirma.scale(2, 2);
-ctxFirma.strokeStyle = '#15407a'; ctxFirma.lineWidth = 2; ctxFirma.lineCap = 'round'; ctxFirma.lineJoin = 'round';
-if (canvasFirma.dataset.inicializado) return; canvasFirma.dataset.inicializado = '1';
-canvasFirma.addEventListener('mousedown', firmaInicio); canvasFirma.addEventListener('mousemove', firmaMov);
-canvasFirma.addEventListener('mouseup', firmaFin); canvasFirma.addEventListener('mouseout', firmaFin);
-canvasFirma.addEventListener('touchstart', function(e) { e.preventDefault(); firmaInicio(e.touches[0]); }, {passive:false});
-canvasFirma.addEventListener('touchmove', function(e) { e.preventDefault(); firmaMov(e.touches[0]); }, {passive:false});
-canvasFirma.addEventListener('touchend', function(e) { e.preventDefault(); firmaFin(); }, {passive:false});
-}
-function obtenerPosFirma(e) { const rect = canvasFirma.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; }
-function firmaInicio(e) { firmando = true; const pos = obtenerPosFirma(e); ultimaX = pos.x; ultimaY = pos.y; ctxFirma.beginPath(); ctxFirma.moveTo(ultimaX, ultimaY); }
-function firmaMov(e) { if (!firmando) return; const pos = obtenerPosFirma(e); ctxFirma.lineTo(pos.x, pos.y); ctxFirma.stroke(); ultimaX = pos.x; ultimaY = pos.y; }
-function firmaFin() { if (firmando) { firmando = false; ctxFirma.closePath(); guardarFirma(); } }
-function guardarFirma() {
-if (!canvasFirma) return;
-const pixelData = ctxFirma.getImageData(0, 0, canvasFirma.width, canvasFirma.height).data;
-let hayTrazo = false; for (let i = 3; i < pixelData.length; i += 4) { if (pixelData[i] > 0) { hayTrazo = true; break; } }
-if (hayTrazo) { firmaData = canvasFirma.toDataURL('image/png'); const preview = document.getElementById('firmaPreview'); preview.src = firmaData; preview.classList.remove('campo-oculto'); }
-else { firmaData = null; document.getElementById('firmaPreview').classList.add('campo-oculto'); }
-}
-function limpiarFirma() { if (!ctxFirma || !canvasFirma) return; const rect = canvasFirma.getBoundingClientRect(); ctxFirma.clearRect(0, 0, rect.width, rect.height); firmaData = null; document.getElementById('firmaPreview').classList.add('campo-oculto'); }
-function initCanvasFirmaDev() {
-canvasFirmaDev = document.getElementById('canvasFirmaDev');
-if (!canvasFirmaDev || !canvasFirmaDev.getContext) return;
-const rect = canvasFirmaDev.getBoundingClientRect(); if (rect.width === 0) return;
-canvasFirmaDev.width = rect.width * 2; canvasFirmaDev.height = rect.height * 2;
-ctxFirmaDev = canvasFirmaDev.getContext('2d'); ctxFirmaDev.scale(2, 2);
-ctxFirmaDev.strokeStyle = '#15407a'; ctxFirmaDev.lineWidth = 2; ctxFirmaDev.lineCap = 'round'; ctxFirmaDev.lineJoin = 'round';
-if (canvasFirmaDev.dataset.inicializado) return; canvasFirmaDev.dataset.inicializado = '1';
-canvasFirmaDev.addEventListener('mousedown', firmaDevInicio); canvasFirmaDev.addEventListener('mousemove', firmaDevMov);
-canvasFirmaDev.addEventListener('mouseup', firmaDevFin); canvasFirmaDev.addEventListener('mouseout', firmaDevFin);
-canvasFirmaDev.addEventListener('touchstart', function(e) { e.preventDefault(); firmaDevInicio(e.touches[0]); }, {passive:false});
-canvasFirmaDev.addEventListener('touchmove', function(e) { e.preventDefault(); firmaDevMov(e.touches[0]); }, {passive:false});
-canvasFirmaDev.addEventListener('touchend', function(e) { e.preventDefault(); firmaDevFin(); }, {passive:false});
-}
-function obtenerPosFirmaDev(e) { const rect = canvasFirmaDev.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; }
-function firmaDevInicio(e) { firmandoDev = true; const pos = obtenerPosFirmaDev(e); ultimaXDev = pos.x; ultimaYDev = pos.y; ctxFirmaDev.beginPath(); ctxFirmaDev.moveTo(ultimaXDev, ultimaYDev); }
-function firmaDevMov(e) { if (!firmandoDev) return; const pos = obtenerPosFirmaDev(e); ctxFirmaDev.lineTo(pos.x, pos.y); ctxFirmaDev.stroke(); ultimaXDev = pos.x; ultimaYDev = pos.y; }
-function firmaDevFin() { if (firmandoDev) { firmandoDev = false; ctxFirmaDev.closePath(); guardarFirmaDev(); } }
-function guardarFirmaDev() {
-if (!canvasFirmaDev) return;
-const pixelData = ctxFirmaDev.getImageData(0, 0, canvasFirmaDev.width, canvasFirmaDev.height).data;
-let hayTrazo = false; for (let i = 3; i < pixelData.length; i += 4) { if (pixelData[i] > 0) { hayTrazo = true; break; } }
-if (hayTrazo) { firmaDevolucionData = canvasFirmaDev.toDataURL('image/png'); const preview = document.getElementById('firmaDevPreview'); preview.src = firmaDevolucionData; preview.classList.remove('campo-oculto'); }
-else { firmaDevolucionData = null; document.getElementById('firmaDevPreview').classList.add('campo-oculto'); }
-}
-function limpiarFirmaDev() { if (!ctxFirmaDev || !canvasFirmaDev) return; const rect = canvasFirmaDev.getBoundingClientRect(); ctxFirmaDev.clearRect(0, 0, rect.width, rect.height); firmaDevolucionData = null; document.getElementById('firmaDevPreview').classList.add('campo-oculto'); }
-function cambiarTipoDocumento() {
-const tipo = document.querySelector('input[name="tipo_doc"]:checked').value;
-document.getElementById('campo_dni').style.display = tipo === 'dni' ? 'flex' : 'none';
-document.getElementById('campo_nif').style.display = tipo === 'nif' ? 'flex' : 'none';
-document.getElementById('dni_error').style.display = 'none';
-document.getElementById('nif_error').style.display = 'none';
-document.getElementById('p_dni_numero').value = ''; document.getElementById('p_dni_letra').value = '';
-document.getElementById('p_nif_numero').value = ''; document.getElementById('p_nif_letra').value = '';
-}
-function calcularLetraDNI() {
-const input = document.getElementById('p_dni_numero');
-const letraInput = document.getElementById('p_dni_letra');
-const errorDiv = document.getElementById('dni_error');
-let valor = input.value.replace(/[^0-9]/g, ''); input.value = valor;
-if (valor.length === 8) { const letras = 'TRWAGMYFPDXBNJZSQVHLCKE'; letraInput.value = letras.charAt(parseInt(valor) % 23); errorDiv.style.display = 'none'; }
-else if (valor.length > 0 && valor.length < 8) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (8 - valor.length) + ' número' + (8 - valor.length !== 1 ? 's' : ''); }
-else { letraInput.value = ''; errorDiv.style.display = 'none'; }
-}
-// ===== NUEVO: validarNIF con cálculo automático de letra =====
-function validarNIF() {
-const input = document.getElementById('p_nif_numero');
-const letraInput = document.getElementById('p_nif_letra');
-const errorDiv = document.getElementById('nif_error');
-const prefijoInput = document.getElementById('p_nif_prefijo');
-let valor = input.value.replace(/[^0-9]/g, ''); input.value = valor;
-if (valor.length === 5) {
-    const digitosPrefijo = prefijoInput.value.replace(/[^0-9]/g, '');
-    const numeroCompleto = parseInt(digitosPrefijo + valor);
-    const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
-    letraInput.value = letras.charAt(numeroCompleto % 23);
-    errorDiv.style.display = 'none';
-}
-else if (valor.length > 0 && valor.length < 5) { letraInput.value = ''; errorDiv.style.display = 'block'; errorDiv.textContent = '⚠️ Faltan ' + (5 - valor.length) + ' número' + (5 - valor.length !== 1 ? 's' : ''); }
-else { letraInput.value = ''; errorDiv.style.display = 'none'; }
-}
-// ===== FIN validarNIF =====
-function obtenerDNIfull() {
-const tipo = document.querySelector('input[name="tipo_doc"]:checked').value;
-if (tipo === 'dni') {
-let numero = document.getElementById('p_dni_numero').value.trim();
-const letra = document.getElementById('p_dni_letra').value.trim();
-while (numero.length < 8 && numero.length > 0) { numero = '0' + numero; }
-if (numero.length === 8 && letra) return numero + letra;
-return numero;
-} else {
-const prefijo = document.getElementById('p_nif_prefijo').value;
-const numero = document.getElementById('p_nif_numero').value.trim();
-const letra = document.getElementById('p_nif_letra').value.trim().toUpperCase();
-if (numero.length === 5 && letra) return prefijo + numero + letra;
-return prefijo + numero;
-}
-}
-function abrirModalCamaraQR(selectElement) {
-if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') { notificar('El escaneo QR requiere conexión segura (HTTPS).', 'error', 'Conexión no segura'); return; }
-if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { notificar('Su navegador no permite el acceso a la cámara.', 'error', 'Cámara no disponible'); return; }
-detenerLectorRapido();
-const modalQR = document.createElement('div');
-modalQR.className = 'modal-bg show'; modalQR.id = 'modalQRRapido';
-modalQR.innerHTML = '<div class="modal" style="max-width:500px;"><h3>📷 Escanear código QR</h3><p style="font-size:0.9rem;color:var(--muted);margin-bottom:0.5rem;">Apunte la cámara al código QR de la unidad.</p><p id="qr-status" style="font-size:0.85rem;color:var(--primary);margin-bottom:0.5rem;font-weight:600;">🔍 Buscando cámaras disponibles...</p><div id="qr-reader-rapido" style="width:100%;max-width:400px;margin:0 auto;min-height:250px;background:#111;border-radius:8px;"></div><div id="qr-sin-camara" style="display:none;margin-top:1rem;padding:1rem;background:#fef3c7;border-radius:6px;font-size:0.85rem;color:#92400e;"><strong>⚠️ No se detectó ninguna cámara.</strong><br>Seleccione la unidad manualmente o use un móvil con cámara.</div><div style="margin-top:1rem;text-align:center;"><button class="btn danger" id="btnCancelarQR">❌ Cerrar</button></div></div>';
-document.body.appendChild(modalQR);
-document.getElementById('btnCancelarQR').addEventListener('click', function() { cerrarModalQR(); });
-setTimeout(function() {
-const statusEl = document.getElementById('qr-status');
-Html5Qrcode.getCameras().then(function(cameras) {
-if (!cameras || cameras.length === 0) { if (statusEl) statusEl.textContent = '❌ No hay cámaras disponibles'; const sinCamara = document.getElementById('qr-sin-camara'); if (sinCamara) sinCamara.style.display = 'block'; const readerDiv = document.getElementById('qr-reader-rapido'); if (readerDiv) readerDiv.style.display = 'none'; return; }
-let camElegida = cameras[0];
-const camTrasera = cameras.find(function(c) { const label = (c.label || '').toLowerCase(); return label.indexOf('back') !== -1 || label.indexOf('rear') !== -1 || label.indexOf('environment') !== -1 || label.indexOf('trasera') !== -1; });
-if (camTrasera) camElegida = camTrasera;
-if (statusEl) statusEl.textContent = '📹 Iniciando: ' + (camElegida.label || 'Cámara') + '...';
-lectorRapido = new Html5Qrcode("qr-reader-rapido", { verbose: false });
-lectorRapidoIniciado = false;
-lectorRapido.start(camElegida.id, { fps: 10, qrbox: { width: 250, height: 250 } },
-function(decodedText) { if (statusEl) statusEl.textContent = '✅ QR detectado'; setTimeout(function() { procesarQR(decodedText, selectElement); }, 300); },
-function() {}
-).then(function() { lectorRapidoIniciado = true; if (statusEl) statusEl.textContent = '📹 Cámara activa. Apunte al QR.'; })
-.catch(function(err) { if (statusEl) statusEl.textContent = '❌ Error: ' + err; const sinCamara = document.getElementById('qr-sin-camara'); if (sinCamara) sinCamara.style.display = 'block'; });
-}).catch(function(err) { if (statusEl) statusEl.textContent = '❌ No se pudo acceder a la cámara'; const sinCamara = document.getElementById('qr-sin-camara'); if (sinCamara) sinCamara.style.display = 'block'; const readerDiv = document.getElementById('qr-reader-rapido'); if (readerDiv) readerDiv.style.display = 'none'; });
-}, 400);
-}
-function detenerLectorRapido() { if (lectorRapido && lectorRapidoIniciado) { try { lectorRapido.stop().then(function() { try { lectorRapido.clear(); } catch(e) {} }).catch(function() {}); } catch(e) {} } lectorRapido = null; lectorRapidoIniciado = false; }
-function procesarQR(decodedText, selectElement) {
-const match = decodedText.match(/unidad=(\d+)/);
-if (match) {
-const uId = parseInt(match[1]);
-const unidad = datos.unidades.find(function(u) { return u.id === uId; });
-if (unidad && unidad.estado === 'almacen') { selectElement.value = uId; notificar('Unidad identificada: <strong>' + unidad.identificador + '</strong>', 'exito', 'QR leído correctamente'); }
-else { notificar('La unidad escaneada no está disponible en este momento.', 'error', 'No disponible'); selectElement.value = ''; }
-} else { notificar('Código QR no reconocido por el sistema.', 'aviso', 'QR desconocido'); selectElement.value = ''; }
-cerrarModalQR();
-}
-function cerrarModalQR() { detenerLectorRapido(); const modal = document.getElementById('modalQRRapido'); if (modal) modal.remove(); }
-document.getElementById('formPrestamo').addEventListener('submit', function(e) {
-e.preventDefault();
-if (unidadesPrestamo.length === 0) { const uId = parseInt(document.getElementById('p_unidad').value); if (uId) { const u = datos.unidades.find(function(x) { return x.id === uId; }); if (u && u.estado === 'almacen') unidadesPrestamo.push(u); } }
-if (unidadesPrestamo.length === 0) { notificar('Debe añadir al menos una unidad al préstamo.', 'aviso', 'Préstamo vacío'); return; }
-const ts = document.getElementById('p_tipo_solicitante').value;
-const sol = obtenerSolicitante();
-const con = document.getElementById('p_contacto').value.trim();
-const dni = obtenerDNIfull();
-const tel = document.getElementById('p_telefono').value.trim();
-const email = document.getElementById('p_email').value.trim();
-const calidad = document.getElementById('p_calidad').value.trim();
-const sal = document.getElementById('p_salida').value;
-const pre = document.getElementById('p_prevista').value;
-const prueba = document.getElementById('p_prueba').value.trim();
-const localidad = document.getElementById('p_localidad').value.trim();
-const not = document.getElementById('p_notas').value.trim();
-if (!ts || !sol || !con || !sal) { notificar('Complete los campos obligatorios: solicitante, contacto y fecha de salida.', 'aviso', 'Datos incompletos'); return; }
-if (tel && tel.replace(/\D/g,'').length < 9) { notificar('El teléfono debe contener al menos 9 dígitos.', 'aviso', 'Teléfono no válido'); return; }
-const prestamoIds = [];
-unidadesPrestamo.forEach(function(u) {
-if (u.estado !== 'almacen') return;
-const id = datos.nextId.prestamo++;
-datos.prestamos.push({ id: id, unidadId: u.id, tipoSolicitante: ts, solicitante: sol, contacto: con, dni: dni, telefono: tel, email: email, calidad: calidad, fechaSalida: sal, fechaPrevista: pre || null, fechaDevolucion: null, estado: 'activo', estadoMaterial: null, incidencias: '', notas: not, prueba: prueba, localidad: localidad, firma: firmaData, firmaDevolucion: null, cesiones: [] });
-u.estado = 'prestado'; prestamoIds.push(id);
-});
-guardar(); renderTodo();
-e.target.reset(); unidadesPrestamo = []; renderUnidadesSeleccionadas();
-document.getElementById('campo_ayuntamiento').classList.add('campo-oculto');
-document.getElementById('campo_asociacion').classList.add('campo-oculto');
-document.getElementById('campo_nombre_libre').classList.add('campo-oculto');
-document.getElementById('dni_error').style.display = 'none';
-document.getElementById('nif_error').style.display = 'none';
-restaurarSelectorDoc(); limpiarFirma();
-notificar('<strong>' + prestamoIds.length + ' unidad(es)</strong> registrada(s) correctamente.', 'exito', 'Préstamo registrado');
-setTimeout(function() { generarAlbaranMultiple(prestamoIds); }, 300);
-const fechaSalida = new Date(sal);
-const MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fechaFormateada = 'León, ' + fechaSalida.getDate() + ' de ' + MESES_ES[fechaSalida.getMonth()] + ' de ' + fechaSalida.getFullYear();
-confirmarApp('Préstamo registrado correctamente.\n\n¿Desea enviar el albarán por email?', { titulo:'📧 Enviar email', textoAceptar:'Sí, enviar email', textoCancelar:'No, gracias', claseAceptar:'success' }).then(function(enviar) {
-if (enviar) { enviarEmailAlbaran(prestamoIds, sol, 'ENTREGA', fechaFormateada); }
-else { notificar('Préstamo registrado sin envío de email.', 'info', 'Email omitido'); }
-});
-});
 function generarAlbaran(prestamoId) {
 const p = datos.prestamos.find(function(x) { return x.id === prestamoId; });
 if (!p) return;
@@ -1676,9 +1737,8 @@ const prestamos = prestamoIds.map(function(id) { return datos.prestamos.find(fun
 if (prestamos.length === 0) return;
 const p0 = prestamos[0];
 const fechaSalida = new Date(p0.fechaSalida);
-const dia = fechaSalida.getDate(); const anio = fechaSalida.getFullYear();
 const MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fechaFormateada = 'León, ' + dia + ' de ' + MESES_ES[fechaSalida.getMonth()] + ' de ' + anio;
+const fechaFormateada = 'León, ' + fechaSalida.getDate() + ' de ' + MESES_ES[fechaSalida.getMonth()] + ' de ' + fechaSalida.getFullYear();
 const firmaArturo = 'img/firma_arturo.png';
 const estaDevuelto = !!p0.fechaDevolucion;
 const esCedido = p0.estado === 'cedido';
@@ -1688,7 +1748,7 @@ html += '<div class="albaran-seccion"><h3>ENTREGA</h3>';
 html += '<div class="campo-linea"><strong>D. / Dª.</strong><span class="linea">' + (p0.contacto || '') + '</span><strong style="margin-left:6px;">D.N.I.:</strong><span class="linea">' + (p0.dni || '') + '</span></div>';
 html += '<div class="campo-linea"><strong>en calidad de</strong><span class="linea">' + (p0.calidad || '') + '</span><strong style="margin-left:6px;">del</strong><span class="linea">' + p0.solicitante + '</span></div>';
 html += '<div class="campo-linea"><strong>N.I.F.:</strong><span class="linea"></span><strong style="margin-left:6px;">Teléfono:</strong><span class="linea">' + (p0.telefono || '') + '</span><strong style="margin-left:6px;">e-mail:</strong><span class="linea">' + (p0.email || '') + '</span></div>';
-html += '<div class="campo-linea"><strong>RETIRA</strong> el material para la prueba <span class="linea">' + (p0.prueba || '') + '</span> a celebrar el día <span class="linea"></span> en la localidad de <span class="linea">' + (p0.localidad || '') + '</span></div>';
+html += '<div class="campo-linea"><strong>RETIRA</strong> el material para la prueba <span class="linea">' + (p0.prueba || '') + '</span> en la localidad de <span class="linea">' + (p0.localidad || '') + '</span></div>';
 html += '<table><thead><tr><th style="width:10%;">UNIDADES</th><th style="width:40%;">ARTÍCULO</th><th style="width:50%;">MATERIAL</th></tr></thead><tbody>';
 const tiposAlbaran = [
 { tipo: 'pancarta', nombre: 'PANCARTAS (nº de logos y leyendas)' },
@@ -1730,7 +1790,6 @@ html += '<div style="background:#ede9fe; border:1px solid #8b5cf6; padding:10px;
 } else {
 html += '<div class="campo-linea"><strong>D. / Dª.</strong><span class="linea"></span><strong style="margin-left:6px;">D.N.I.:</strong><span class="linea"></span></div>';
 html += '<div class="campo-linea"><strong>en calidad de</strong><span class="linea"></span><strong style="margin-left:6px;">del</strong><span class="linea"></span></div>';
-html += '<div class="campo-linea"><strong>N.I.F.:</strong><span class="linea"></span><strong style="margin-left:6px;">Teléfono:</strong><span class="linea"></span><strong style="margin-left:6px;">e-mail:</strong><span class="linea"></span></div>';
 html += '<div class="campo-linea"><strong>DEVUELVE</strong> el material cedido para la prueba <span class="linea"></span>:</div>';
 html += '<table><thead><tr><th style="width:10%;">UNIDADES</th><th style="width:40%;">ARTÍCULO</th><th style="width:50%;">MATERIAL</th></tr></thead><tbody>';
 tiposOrdenados.forEach(function(t) { html += '<tr><td></td><td></td><td>' + t.nombre + '</td></tr>'; });
@@ -1766,7 +1825,7 @@ function abrirDevolucion(pId) {
 const p = datos.prestamos.find(function(x) { return x.id === pId; }); if (!p) return;
 const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
 document.getElementById('d_prestamoId').value = pId;
-document.getElementById('devInfo').innerHTML = '<strong style="font-size:1.05rem;">' + u.identificador + '</strong><br><span style="color:var(--muted);">Prestado a:</span> ' + p.solicitante + '<br><span style="color:var(--muted);">Contacto:</span> ' + (p.contacto||'-') + (p.telefono?' ('+p.telefono+')':'') + '<br><span style="color:var(--muted);">Salida:</span> ' + formatFecha(p.fechaSalida) + (p.fechaPrevista?'<br><span style="color:var(--muted);">Prevista:</span> '+formatFecha(p.fechaPrevista):'') + (p.notas?'<br><span style="color:var(--muted);">Notas:</span> '+p.notas:'');
+document.getElementById('devInfo').innerHTML = '<strong style="font-size:1.05rem;">' + u.identificador + '</strong><br><span style="color:var(--muted);">Prestado a:</span> ' + p.solicitante;
 const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
 document.getElementById('d_fecha').value = now.toISOString().slice(0,16);
 document.getElementById('d_estado').value = 'correcto';
@@ -1786,28 +1845,10 @@ p.fechaDevolucion = document.getElementById('d_fecha').value; p.estadoMaterial =
 p.firmaDevolucion = firmaDevolucionData || null;
 const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
 if (p.estadoMaterial === 'averiado') { u.estado = 'averiado'; u.observaciones = p.incidencias; notificar('Devolución registrada con incidencias.', 'aviso', 'Incidencia detectada'); }
-else { u.estado = 'almacen'; u.observaciones = ''; notificar('<strong>' + u.identificador + '</strong> devuelto correctamente al almacén.', 'exito', 'Devolución registrada'); }
+else { u.estado = 'almacen'; u.observaciones = ''; notificar('<strong>' + u.identificador + '</strong> devuelto correctamente.', 'exito', 'Devolución registrada'); }
 guardar(); cerrarModal(); renderTodo();
 });
 function cerrarModal() { document.getElementById('modalDevolucion').classList.remove('show'); }
-function eliminarPrestamo(id) {
-const p = datos.prestamos.find(function(x) { return x.id === id; });
-if (!p) { notificar('No se ha encontrado el préstamo en el sistema.', 'error', 'Error'); return; }
-const u = datos.unidades.find(function(x) { return x.id === p.unidadId; });
-let msg = 'Se eliminará del histórico:\n';
-msg += '• Material: ' + (u ? u.identificador : 'desconocido') + '\n';
-msg += '• Solicitante: ' + p.solicitante + '\n';
-msg += '• Salida: ' + formatFecha(p.fechaSalida);
-if (!p.fechaDevolucion) msg += '\n⚠️ El material ESTÁ PRESTADO.\nAl eliminar, la unidad volverá AL ALMACÉN.';
-else msg += '\n✅ El préstamo ya fue devuelto.\nSe eliminará solo del histórico.';
-confirmarApp(msg, { titulo:'🗑️ Eliminar préstamo', textoAceptar:'Sí, eliminar', claseAceptar:'danger' }).then(function(ok) {
-if (!ok) return;
-if (!p.fechaDevolucion) { if (u) u.estado = 'almacen'; notificar('Préstamo eliminado. Unidad devuelta al almacén.', 'info', 'Registro eliminado'); }
-else notificar('Registro eliminado del histórico.', 'info', 'Registro eliminado');
-datos.prestamos = datos.prestamos.filter(function(x) { return x.id !== id; });
-guardar(); renderTodo();
-});
-}
 function exportarDatos() { const b = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = 'prestamos_backup_' + new Date().toISOString().slice(0,10) + '.json'; a.click(); URL.revokeObjectURL(u); notificar('Copia de seguridad descargada correctamente.', 'exito', 'Exportación completada'); }
 function importarDatos(ev) {
 const f = ev.target.files[0]; if (!f) return;
@@ -1816,43 +1857,31 @@ r.onload = function(e) {
 try {
 const imp = JSON.parse(e.target.result);
 if (!imp.articulos || !imp.unidades || !imp.prestamos) { notificar('El archivo no tiene el formato correcto.', 'error', 'Archivo no válido'); return; }
-const msg = 'Se reemplazarán TODOS los datos actuales por los del archivo:\n';
-msg += '• ' + (imp.articulos||[]).length + ' artículo(s)\n';
-msg += '• ' + (imp.unidades||[]).length + ' unidad(es)\n';
-msg += '• ' + (imp.prestamos||[]).length + ' préstamo(s)\n';
-msg += 'Esta acción no se puede deshacer.';
+const msg = 'Se reemplazarán TODOS los datos actuales por los del archivo:\n• ' + (imp.articulos||[]).length + ' artículo(s)\n• ' + (imp.unidades||[]).length + ' unidad(es)\n• ' + (imp.prestamos||[]).length + ' préstamo(s)\nEsta acción no se puede deshacer.';
 confirmarApp(msg, { titulo:'📤 Importar datos', textoAceptar:'Sí, importar', claseAceptar:'warning' }).then(function(ok) {
 if (!ok) return;
-datos = imp; guardar(); renderTodo(); notificar('Datos importados correctamente en el sistema.', 'exito', 'Importación completada');
+datos = imp; guardar(); renderTodo(); notificar('Datos importados correctamente.', 'exito', 'Importación completada');
 });
 } catch(err) { notificar('Error al procesar el archivo: ' + err.message, 'error', 'Error de importación'); }
 };
 r.readAsText(f); ev.target.value = '';
 }
 function borrarPrestamos() {
-const msg1 = 'Se eliminarán TODOS los préstamos del histórico.\n';
-msg1 += '✅ Los materiales del inventario se mantienen.\n';
-msg1 += '📍 El material prestado volverá al almacén.\n';
-msg1 += '⚠️ Esta acción no se puede deshacer.';
+const msg1 = 'Se eliminarán TODOS los préstamos del histórico.\n✅ Los materiales del inventario se mantienen.\n📍 El material prestado volverá al almacén.\n⚠️ Esta acción no se puede deshacer.';
 confirmarApp(msg1, { titulo:'🗑️ Borrar histórico', textoAceptar:'Sí, borrar histórico', claseAceptar:'warning' }).then(function(ok1) {
 if (!ok1) return;
 confirmarApp('⛔ CONFIRMACIÓN FINAL: ¿Eliminar todos los préstamos del histórico?', { titulo:'Confirmación final', textoAceptar:'Eliminar definitivamente', claseAceptar:'danger' }).then(function(ok2) {
 if (!ok2) return;
-const articulosGuardados = datos.articulos.slice();
 const unidadesGuardadas = datos.unidades.slice();
 datos.prestamos = []; datos.nextId.prestamo = 1;
 unidadesGuardadas.forEach(function(u) { u.estado = 'almacen'; u.observaciones = ''; });
 guardar(); renderTodo();
-notificar('Histórico de préstamos borrado. Inventario mantenido (' + articulosGuardados.length + ' artículos).', 'exito', 'Histórico limpiado');
+notificar('Histórico de préstamos borrado. Inventario mantenido.', 'exito', 'Histórico limpiado');
 });
 });
 }
 function borrarTodo() {
-const msg1 = 'Va a borrar ABSOLUTAMENTE TODO:\n';
-msg1 += '• Todos los préstamos del histórico\n';
-msg1 += '• Todo el inventario personalizado\n';
-msg1 += '• Se restaurará el inventario inicial\n';
-msg1 += '⚠️ Esta acción NO se puede deshacer.';
+const msg1 = 'Va a borrar ABSOLUTAMENTE TODO:\n• Todos los préstamos del histórico\n• Todo el inventario personalizado\n• Se restaurará el inventario inicial\n⚠️ Esta acción NO se puede deshacer.';
 confirmarApp(msg1, { titulo:'💣 Borrar TODO', textoAceptar:'Sí, borrar todo', claseAceptar:'danger' }).then(function(ok1) {
 if (!ok1) return;
 confirmarApp('⛔ ÚLTIMA CONFIRMACIÓN: ¿Reiniciar la aplicación de fábrica?', { titulo:'Confirmación final', textoAceptar:'Reiniciar aplicación', claseAceptar:'danger' }).then(function(ok2) {
@@ -1860,7 +1889,7 @@ if (!ok2) return;
 localStorage.removeItem(STORAGE_KEY);
 datos = { articulos: [], unidades: [], prestamos: [], nextId: { articulo: 1, unidad: 1, prestamo: 1 } };
 inicializarInventario(); guardar(); renderTodo();
-notificar('Aplicación reiniciada. Inventario inicial restaurado.', 'aviso', 'Sistema reiniciado');
+notificar('Aplicación reiniciada.', 'aviso', 'Sistema reiniciado');
 });
 });
 }
@@ -1872,7 +1901,7 @@ document.addEventListener('mouseover', function(e) { const i = e.target.closest(
 document.addEventListener('mouseout', function(e) { const i = e.target.closest('.icono-articulo'); if (i) p.style.display = 'none'; });
 document.addEventListener('mousemove', function(e) { if (p.style.display === 'block') { let x = e.clientX + 15, y = e.clientY + 15; if (x + 180 > window.innerWidth) x = e.clientX - 195; if (y + 180 > window.innerHeight) y = e.clientY - 195; p.style.left = x + 'px'; p.style.top = y + 'px'; } });
 })();
-function seleccionarListado(tipo, el) { listadoSeleccionado = tipo; document.querySelectorAll('.listado-opcion').forEach(function(e) { e.classList.remove('seleccionada'); }); el.classList.add('seleccionada'); const c = document.getElementById('listadoConfig'), ch = document.getElementById('configHistorico'); c.classList.remove('campo-oculto'); ch.classList.toggle('campo-oculto', tipo !== 'historico' && tipo !== 'cesiones'); }
+function seleccionarListado(tipo, el) { listadoSeleccionado = tipo; document.querySelectorAll('.listado-opcion').forEach(function(e) { e.classList.remove('seleccionada'); }); el.classList.add('seleccionada'); const c = document.getElementById('listadoConfig'), ch = document.getElementById('configHistorico'); c.classList.remove('campo-oculto'); ch.classList.toggle('campo-oculto', tipo !== 'historico'); }
 function generarListado() {
 if (!listadoSeleccionado) { notificar('Seleccione un tipo de listado.', 'aviso', 'Selección requerida'); return; }
 let contenido = '', titulo = '';
@@ -1897,8 +1926,8 @@ p.cesiones.forEach(function(c) { cesiones.push({ unidad: u ? u.identificador : '
 });
 if (cesiones.length === 0) return '<p style="text-align:center;padding:2rem;color:var(--muted)">No hay cesiones registradas.</p>';
 cesiones.sort(function(a,b) { return new Date(b.fecha) - new Date(a.fecha); });
-let h = '<p style="font-size:10pt;color:#666;margin-bottom:1rem">Total de cesiones registradas: <strong>' + cesiones.length + '</strong> · Generado el ' + new Date().toLocaleString('es-ES') + '</p>';
-h += '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:9pt"><thead><tr style="background:#8b5cf6;color:white"><th style="padding:6px;text-align:left">#</th><th style="padding:6px;text-align:left">Material</th><th style="padding:6px;text-align:left">Fecha cesión</th><th style="padding:6px;text-align:left">De (titular anterior)</th><th style="padding:6px;text-align:left">A (nuevo titular)</th><th style="padding:6px;text-align:left">Motivo</th></tr></thead><tbody>';
+let h = '<p style="font-size:10pt;color:#666;margin-bottom:1rem">Total de cesiones: <strong>' + cesiones.length + '</strong></p>';
+h += '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:9pt"><thead><tr style="background:#8b5cf6;color:white"><th style="padding:6px;text-align:left">#</th><th style="padding:6px;text-align:left">Material</th><th style="padding:6px;text-align:left">Fecha cesión</th><th style="padding:6px;text-align:left">De</th><th style="padding:6px;text-align:left">A</th><th style="padding:6px;text-align:left">Motivo</th></tr></thead><tbody>';
 cesiones.forEach(function(c, idx) {
 const fila = idx % 2 === 0 ? ' style="background:#f9fafb"' : '';
 h += '<tr' + fila + '><td style="padding:5px 6px;border:1px solid #ccc">' + (idx + 1) + '</td>';
@@ -1908,27 +1937,27 @@ h += '<td style="padding:5px 6px;border:1px solid #ccc">' + c.de + '</td>';
 h += '<td style="padding:5px 6px;border:1px solid #ccc;color:#6d28d9;font-weight:bold">' + c.a + '</td>';
 h += '<td style="padding:5px 6px;border:1px solid #ccc">' + c.motivo + '</td></tr>';
 });
-h += '</tbody></table><p style="font-size:9pt;color:#666;margin-top:1rem;text-align:right">Diputación de León - Servicio de Deportes · Control de Préstamos</p>';
+h += '</tbody></table>';
 return h;
 }
-function genListadoInventario() { let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#f0f0f0;"><th style="text-align:left;">Artículo</th><th>Tipo</th><th>Total</th><th>Disp.</th><th>Prest.</th><th>Aver.</th><th style="text-align:left;">Descripción</th></tr></thead><tbody>'; let tT=0,tD=0,tP=0,tA=0; datos.articulos.forEach(function(a) { if (!a.activo) return; const u = datos.unidades.filter(function(x) { return x.articuloId === a.id; }); const d = u.filter(function(x) { return x.estado==='almacen'; }).length, p = u.filter(function(x) { return x.estado==='prestado'; }).length, av = u.filter(function(x) { return x.estado==='averiado'; }).length; tT+=u.length; tD+=d; tP+=p; tA+=av; h += '<tr><td style="text-align:left;"><strong>'+a.nombre+'</strong></td><td>'+(a.tipo||'-')+'</td><td style="text-align:center;">'+u.length+'</td><td style="text-align:center;color:green;">'+d+'</td><td style="text-align:center;color:orange;">'+p+'</td><td style="text-align:center;color:red;">'+av+'</td><td style="text-align:left;">'+(a.descripcion||'-')+'</td></tr>'; }); h += '<tr style="background:#f0f0f0;font-weight:bold;"><td style="text-align:left;">TOTALES</td><td></td><td style="text-align:center;">'+tT+'</td><td style="text-align:center;">'+tD+'</td><td style="text-align:center;">'+tP+'</td><td style="text-align:center;">'+tA+'</td><td></td></tr></tbody></table>'; return h; }
-function genListadoSolicitante() { const agrupado = {}; datos.prestamos.forEach(function(p) { const k = p.solicitante; if (!agrupado[k]) agrupado[k] = []; agrupado[k].push(p); }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#e0e7ff;"><th style="text-align:left;">Solicitante</th><th>Nº préstamos</th><th>En curso</th><th>Devueltos</th><th>Cedidos</th><th>Con incidencias</th></tr></thead><tbody>'; const keys = Object.keys(agrupado).sort(); let tP=0,tC=0,tD=0,tI=0,tCe=0; keys.forEach(function(k) { const ps = agrupado[k]; const enCurso = ps.filter(function(p) { return !p.fechaDevolucion && p.estado !== 'cedido'; }).length; const devueltos = ps.filter(function(p) { return p.fechaDevolucion && p.estadoMaterial === 'correcto'; }).length; const incidencias = ps.filter(function(p) { return p.fechaDevolucion && p.estadoMaterial === 'averiado'; }).length; const cedidos = ps.filter(function(p) { return p.estado === 'cedido'; }).length; tP += ps.length; tC += enCurso; tD += devueltos; tI += incidencias; tCe += cedidos; h += '<tr><td style="text-align:left;"><strong>'+k+'</strong></td><td style="text-align:center;">'+ps.length+'</td><td style="text-align:center;color:orange;">'+enCurso+'</td><td style="text-align:center;color:green;">'+devueltos+'</td><td style="text-align:center;color:#6d28d9;">'+cedidos+'</td><td style="text-align:center;color:red;">'+incidencias+'</td></tr>'; }); h += '<tr style="background:#e0e7ff;font-weight:bold;"><td style="text-align:left;">TOTALES</td><td style="text-align:center;">'+tP+'</td><td style="text-align:center;">'+tC+'</td><td style="text-align:center;">'+tD+'</td><td style="text-align:center;">'+tCe+'</td><td style="text-align:center;">'+tI+'</td></tr></tbody></table>'; return h; }
-function genListadoMaterial() { const agrupado = {}; datos.prestamos.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null; const key = a ? a.nombre : 'Desconocido'; if (!agrupado[key]) agrupado[key] = { total: 0, enCurso: 0, devueltos: 0, incidencias: 0, cedidos: 0, tipo: a ? a.tipo : '-' }; agrupado[key].total++; if (p.estado === 'cedido') agrupado[key].cedidos++; else if (!p.fechaDevolucion) agrupado[key].enCurso++; else if (p.estadoMaterial === 'correcto') agrupado[key].devueltos++; else agrupado[key].incidencias++; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#dbeafe;"><th style="text-align:left;">Material</th><th>Tipo</th><th>Total préstamos</th><th>En curso</th><th>Cedidos</th><th>Devueltos OK</th><th>Con incidencias</th></tr></thead><tbody>'; const keys = Object.keys(agrupado).sort(); let tT=0,tC=0,tD=0,tI=0,tCe=0; keys.forEach(function(k) { const d = agrupado[k]; tT+=d.total; tC+=d.enCurso; tD+=d.devueltos; tI+=d.incidencias; tCe+=d.cedidos; h += '<tr><td style="text-align:left;"><strong>'+k+'</strong></td><td>'+d.tipo+'</td><td style="text-align:center;">'+d.total+'</td><td style="text-align:center;color:orange;">'+d.enCurso+'</td><td style="text-align:center;color:#6d28d9;">'+d.cedidos+'</td><td style="text-align:center;color:green;">'+d.devueltos+'</td><td style="text-align:center;color:red;">'+d.incidencias+'</td></tr>'; }); h += '<tr style="background:#dbeafe;font-weight:bold;"><td style="text-align:left;">TOTALES</td><td></td><td style="text-align:center;">'+tT+'</td><td style="text-align:center;">'+tC+'</td><td style="text-align:center;">'+tCe+'</td><td style="text-align:center;">'+tD+'</td><td style="text-align:center;">'+tI+'</td></tr></tbody></table>'; return h; }
-function genListadoEstado() { const almacen = datos.unidades.filter(function(u) { return u.estado === 'almacen'; }); const prestados = datos.unidades.filter(function(u) { return u.estado === 'prestado'; }); const averiados = datos.unidades.filter(function(u) { return u.estado === 'averiado'; }); let h = ''; h += '<h3 style="color:green;margin-top:15px;">📍 En almacén (' + almacen.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#d4edda;"><th>Unidad</th><th>Artículo</th><th>Tipo</th></tr></thead><tbody>'; almacen.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td><td>'+(a?a.tipo:'-')+'</td></tr>'; }); h += '</tbody></table><h3 style="color:orange;margin-top:15px;">👤 Prestados (' + prestados.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#fff3cd;"><th>Unidad</th><th>Artículo</th><th>Solicitante</th><th>Desde</th></tr></thead><tbody>'; prestados.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); const p = getPrestamoActivo(u.id); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td><td>'+(p?p.solicitante:'?')+'</td><td>'+(p?formatFecha(p.fechaSalida):'-')+'</td></tr>'; }); h += '</tbody></table><h3 style="color:red;margin-top:15px;">🔧 Averiados (' + averiados.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#f8d7da;"><th>Unidad</th><th>Artículo</th><th>Incidencia</th></tr></thead><tbody>'; averiados.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td><td>'+(u.observaciones||'-')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
-function genListadoHistorico(fd, fh) { let f = datos.prestamos.slice(); if (fd) { const d = new Date(fd); f = f.filter(function(p) { return new Date(p.fechaSalida) >= d; }); } if (fh) { const h = new Date(fh); h.setHours(23,59,59); f = f.filter(function(p) { return new Date(p.fechaSalida) <= h; }); } f.sort(function(a,b) { return new Date(b.fechaSalida) - new Date(a.fechaSalida); }); let h = ''; if (fd || fh) h += '<p style="font-size:10pt;color:#666;">Período: ' + (fd?formatFechaCorta(fd):'inicio') + ' → ' + (fh?formatFechaCorta(fh):'actual') + '</p>'; h += '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#f0f0f0;"><th>Artículo</th><th>Solicitante</th><th>Contacto</th><th>Teléfono</th><th>Salida</th><th>Devuelto</th><th>Estado</th><th>Incidencias</th><th>Notas</th></tr></thead><tbody>'; f.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); let et = 'EN CURSO'; if (p.estado === 'cedido') et = '🔄 CEDIDO'; else if (p.fechaDevolucion) et = p.estadoMaterial==='correcto'?'OK':'INCIDENCIA'; h += '<tr><td>'+(u?u.identificador:'?')+'</td><td>'+p.solicitante+'</td><td>'+(p.contacto||'-')+'</td><td>'+(p.telefono||'-')+'</td><td>'+formatFecha(p.fechaSalida)+'</td><td>'+(p.fechaDevolucion?formatFecha(p.fechaDevolucion):(p.fechaCesion?formatFecha(p.fechaCesion):'-'))+'</td><td style="text-align:center;">'+et+'</td><td>'+(p.incidencias||'-')+'</td><td>'+(p.notas||'-')+'</td></tr>'; }); h += '</tbody></table><p style="font-size:10pt;margin-top:10px;"><strong>Total: ' + f.length + ' registros</strong></p>'; return h; }
-function genListadoPrestado() { const a = datos.prestamos.filter(function(p) { return !p.fechaDevolucion && p.estado !== 'cedido'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#fff3cd;"><th>Artículo</th><th>Solicitante</th><th>Contacto</th><th>Teléfono</th><th>Salida</th><th>Prevista</th><th>Días</th><th>Notas</th></tr></thead><tbody>'; const ahora = new Date(); a.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); const dp = Math.floor((ahora - new Date(p.fechaSalida)) / 86400000); h += '<tr><td><strong>'+(u?u.identificador:'?')+'</strong></td><td>'+p.solicitante+'</td><td>'+(p.contacto||'-')+'</td><td>'+(p.telefono||'-')+'</td><td>'+formatFecha(p.fechaSalida)+'</td><td>'+(p.fechaPrevista?formatFecha(p.fechaPrevista):'-')+'</td><td style="text-align:center;">'+dp+'d</td><td>'+(p.notas||'-')+'</td></tr>'; }); h += '</tbody></table><p style="font-size:10pt;margin-top:10px;"><strong>Total prestados: ' + a.length + '</strong></p>'; return h; }
-function genListadoAveriado() { const av = datos.unidades.filter(function(u) { return u.estado === 'averiado'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#f8d7da;"><th>Unidad</th><th>Artículo</th><th>Tipo</th><th>Incidencia</th></tr></thead><tbody>'; av.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td><td>'+(a?a.tipo:'-')+'</td><td>'+(u.observaciones||'-')+'</td></tr>'; }); h += '</tbody></table><p style="font-size:10pt;margin-top:10px;"><strong>Total averiados: ' + av.length + '</strong></p>'; return h; }
-function genListadoAlmacen() { const al = datos.unidades.filter(function(u) { return u.estado === 'almacen'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#d4edda;"><th>Unidad</th><th>Artículo</th><th>Tipo</th></tr></thead><tbody>'; al.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td><td>'+(a?a.tipo:'-')+'</td></tr>'; }); h += '</tbody></table><p style="font-size:10pt;margin-top:10px;"><strong>Total en almacén: ' + al.length + '</strong></p>'; return h; }
-function abrirVentanaListado(titulo, contenido) { const ahora = new Date(); const fg = ahora.toLocaleString('es-ES', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }); const v = window.open('', '_blank', 'width=900,height=700'); if (!v) { notificar('Permita las ventanas emergentes en su navegador.', 'error', 'Ventana bloqueada'); return; } v.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+titulo+'</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#1f2937;}h1{color:#15407a;border-bottom:2px solid #1e5aa8;padding-bottom:10px;font-size:18pt;}h2{color:#1e5aa8;font-size:14pt;margin-top:5px;}.meta{color:#6b7280;font-size:10pt;margin-bottom:20px;}table{width:100%;border-collapse:collapse;margin-top:15px;}th{background:#f0f0f0;padding:8px;text-align:left;border:1px solid #ccc;font-size:10pt;}td{padding:6px 8px;border:1px solid #ccc;font-size:10pt;}tr:nth-child(even){background:#f9fafb;}.pie{margin-top:20px;font-size:9pt;color:#6b7280;border-top:1px solid #ccc;padding-top:10px;}@media print{body{padding:10px;}.no-print{display:none;}}</style></head><body><h1>🏛️ Control de Préstamos - Diputación de León</h1><h2>'+titulo+'</h2><p class="meta">Generado el '+fg+'</p>'+contenido+'<div class="pie">Documento generado automáticamente.</div><div class="no-print" style="margin-top:20px;text-align:center;"><button onclick="window.print()" style="padding:10px 20px;font-size:12pt;background:#1e5aa8;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Imprimir / PDF</button> <button onclick="window.close()" style="padding:10px 20px;font-size:12pt;background:#6b7280;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-left:10px;">Cerrar</button></div></body></html>'); v.document.close(); }
+function genListadoInventario() { let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#f0f0f0;"><th style="text-align:left;">Artículo</th><th>Tipo</th><th>Total</th><th>Disp.</th><th>Prest.</th><th>Aver.</th></tr></thead><tbody>'; datos.articulos.forEach(function(a) { if (!a.activo) return; const u = datos.unidades.filter(function(x) { return x.articuloId === a.id; }); const d = u.filter(function(x) { return x.estado==='almacen'; }).length, p = u.filter(function(x) { return x.estado==='prestado'; }).length, av = u.filter(function(x) { return x.estado==='averiado'; }).length; h += '<tr><td style="text-align:left;"><strong>'+a.nombre+'</strong></td><td>'+(a.tipo||'-')+'</td><td style="text-align:center;">'+u.length+'</td><td style="text-align:center;color:green;">'+d+'</td><td style="text-align:center;color:orange;">'+p+'</td><td style="text-align:center;color:red;">'+av+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoSolicitante() { const agrupado = {}; datos.prestamos.forEach(function(p) { const k = p.solicitante; if (!agrupado[k]) agrupado[k] = []; agrupado[k].push(p); }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#e0e7ff;"><th style="text-align:left;">Solicitante</th><th>Nº préstamos</th><th>En curso</th><th>Devueltos</th><th>Cedidos</th></tr></thead><tbody>'; const keys = Object.keys(agrupado).sort(); keys.forEach(function(k) { const ps = agrupado[k]; const enCurso = ps.filter(function(p) { return !p.fechaDevolucion && p.estado !== 'cedido'; }).length; const devueltos = ps.filter(function(p) { return p.fechaDevolucion; }).length; const cedidos = ps.filter(function(p) { return p.estado === 'cedido'; }).length; h += '<tr><td style="text-align:left;"><strong>'+k+'</strong></td><td style="text-align:center;">'+ps.length+'</td><td style="text-align:center;color:orange;">'+enCurso+'</td><td style="text-align:center;color:green;">'+devueltos+'</td><td style="text-align:center;color:#6d28d9;">'+cedidos+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoMaterial() { const agrupado = {}; datos.prestamos.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); const a = u ? datos.articulos.find(function(x) { return x.id === u.articuloId; }) : null; const key = a ? a.nombre : 'Desconocido'; if (!agrupado[key]) agrupado[key] = { total: 0, enCurso: 0, devueltos: 0, cedidos: 0 }; agrupado[key].total++; if (p.estado === 'cedido') agrupado[key].cedidos++; else if (!p.fechaDevolucion) agrupado[key].enCurso++; else agrupado[key].devueltos++; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#dbeafe;"><th style="text-align:left;">Material</th><th>Total</th><th>En curso</th><th>Cedidos</th><th>Devueltos</th></tr></thead><tbody>'; const keys = Object.keys(agrupado).sort(); keys.forEach(function(k) { const d = agrupado[k]; h += '<tr><td style="text-align:left;"><strong>'+k+'</strong></td><td style="text-align:center;">'+d.total+'</td><td style="text-align:center;color:orange;">'+d.enCurso+'</td><td style="text-align:center;color:#6d28d9;">'+d.cedidos+'</td><td style="text-align:center;color:green;">'+d.devueltos+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoEstado() { const almacen = datos.unidades.filter(function(u) { return u.estado === 'almacen'; }); const prestados = datos.unidades.filter(function(u) { return u.estado === 'prestado'; }); const averiados = datos.unidades.filter(function(u) { return u.estado === 'averiado'; }); let h = ''; h += '<h3 style="color:green;">📍 En almacén (' + almacen.length + ')</h3><table border="1" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#d4edda;"><th>Unidad</th><th>Artículo</th></tr></thead><tbody>'; almacen.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoHistorico(fd, fh) { let f = datos.prestamos.slice(); if (fd) { const d = new Date(fd); f = f.filter(function(p) { return new Date(p.fechaSalida) >= d; }); } if (fh) { const h = new Date(fh); h.setHours(23,59,59); f = f.filter(function(p) { return new Date(p.fechaSalida) <= h; }); } f.sort(function(a,b) { return new Date(b.fechaSalida) - new Date(a.fechaSalida); }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10pt;"><thead><tr style="background:#f0f0f0;"><th>Artículo</th><th>Solicitante</th><th>Salida</th><th>Devuelto</th><th>Estado</th><th>Incidencias</th></tr></thead><tbody>'; f.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); let et = 'EN CURSO'; if (p.estado === 'cedido') et = '🔄 CEDIDO'; else if (p.fechaDevolucion) et = p.estadoMaterial==='correcto'?'OK':'INCIDENCIA'; h += '<tr><td>'+(u?u.identificador:'?')+'</td><td>'+p.solicitante+'</td><td>'+formatFecha(p.fechaSalida)+'</td><td>'+(p.fechaDevolucion?formatFecha(p.fechaDevolucion):'-')+'</td><td style="text-align:center;">'+et+'</td><td>'+(p.incidencias||'-')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoPrestado() { const a = datos.prestamos.filter(function(p) { return !p.fechaDevolucion && p.estado !== 'cedido'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#fff3cd;"><th>Artículo</th><th>Solicitante</th><th>Contacto</th><th>Salida</th><th>Prevista</th></tr></thead><tbody>'; a.forEach(function(p) { const u = datos.unidades.find(function(x) { return x.id === p.unidadId; }); h += '<tr><td><strong>'+(u?u.identificador:'?')+'</strong></td><td>'+p.solicitante+'</td><td>'+(p.contacto||'-')+'</td><td>'+formatFecha(p.fechaSalida)+'</td><td>'+(p.fechaPrevista?formatFecha(p.fechaPrevista):'-')+'</td></tr>'; }); h += '</tbody></table><p><strong>Total: ' + a.length + '</strong></p>'; return h; }
+function genListadoAveriado() { const av = datos.unidades.filter(function(u) { return u.estado === 'averiado'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#f8d7da;"><th>Unidad</th><th>Artículo</th><th>Incidencia</th></tr></thead><tbody>'; av.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td><td>'+(u.observaciones||'-')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function genListadoAlmacen() { const al = datos.unidades.filter(function(u) { return u.estado === 'almacen'; }); let h = '<table border="1" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:11pt;"><thead><tr style="background:#d4edda;"><th>Unidad</th><th>Artículo</th></tr></thead><tbody>'; al.forEach(function(u) { const a = datos.articulos.find(function(x) { return x.id === u.articuloId; }); h += '<tr><td><strong>'+u.identificador+'</strong></td><td>'+(a?a.nombre:'?')+'</td></tr>'; }); h += '</tbody></table>'; return h; }
+function abrirVentanaListado(titulo, contenido) { const ahora = new Date(); const fg = ahora.toLocaleString('es-ES'); const v = window.open('', '_blank', 'width=900,height=700'); if (!v) { notificar('Permita las ventanas emergentes en su navegador.', 'error', 'Ventana bloqueada'); return; } v.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+titulo+'</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#1f2937;}h1{color:#15407a;border-bottom:2px solid #1e5aa8;padding-bottom:10px;font-size:18pt;}h2{color:#1e5aa8;font-size:14pt;margin-top:5px;}.meta{color:#6b7280;font-size:10pt;margin-bottom:20px;}table{width:100%;border-collapse:collapse;margin-top:15px;}th{background:#f0f0f0;padding:8px;text-align:left;border:1px solid #ccc;font-size:10pt;}td{padding:6px 8px;border:1px solid #ccc;font-size:10pt;}tr:nth-child(even){background:#f9fafb;}.pie{margin-top:20px;font-size:9pt;color:#6b7280;border-top:1px solid #ccc;padding-top:10px;}@media print{body{padding:10px;}.no-print{display:none;}}</style></head><body><h1>🏛️ Control de Préstamos - Diputación de León</h1><h2>'+titulo+'</h2><p class="meta">Generado el '+fg+'</p>'+contenido+'<div class="no-print" style="margin-top:20px;text-align:center;"><button onclick="window.print()" style="padding:10px 20px;font-size:12pt;background:#1e5aa8;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Imprimir / PDF</button> <button onclick="window.close()" style="padding:10px 20px;font-size:12pt;background:#6b7280;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-left:10px;">Cerrar</button></div></body></html>'); v.document.close(); }
 function generarTodosQR() { const grid = document.getElementById('qrGrid'); if (!grid) return; grid.innerHTML = ''; const urlBase = window.location.href.split('?')[0]; datos.unidades.forEach(function(u) { const card = document.createElement('div'); card.className = 'qr-card'; const qrDiv = document.createElement('div'); qrDiv.className = 'qr-img'; const urlUnidad = urlBase + '?unidad=' + u.id; try { new QRCode(qrDiv, { text: urlUnidad, width: 140, height: 140, colorDark: '#15407a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch(e) { qrDiv.innerHTML = '<p style="color:red;">Error QR</p>'; } card.innerHTML = '<div class="qr-nombre">' + u.identificador + '</div>'; card.insertBefore(qrDiv, card.firstChild); grid.appendChild(card); }); if (datos.unidades.length === 0) grid.innerHTML = '<div class="vacio"><div class="icono">📦</div><div>No hay unidades</div></div>'; }
 function imprimirQR() {
 const tarjetas = document.querySelectorAll('#qrGrid .qr-card');
 if (tarjetas.length === 0) { notificar('Primero debe generar los códigos QR.', 'aviso', 'Sin códigos QR'); return; }
 let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Etiquetas QR - Diputación de León</title>';
-html += '<style>body { font-family: Arial, sans-serif; padding: 10mm; margin: 0; }h1 { text-align: center; font-size: 14pt; margin-bottom: 5px; color: #15407a; }h2 { text-align: center; font-size: 11pt; margin-bottom: 15px; font-weight: normal; color: #6b7280; }.qr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }.qr-card { border: 1px solid #ccc; border-radius: 6px; padding: 8px; text-align: center; page-break-inside: avoid; break-inside: avoid; }.qr-card img { width: 120px; height: 120px; }.qr-nombre { font-weight: bold; font-size: 9pt; margin-top: 5px; color: #1f2937; }@media print { body { padding: 5mm; } .no-print { display: none; } }@page { size: A4; margin: 8mm; }</style></head><body>';
-html += '<h1>🏛️ Control de Préstamos - Diputación de León</h1><h2>Etiquetas QR de unidades</h2><div class="qr-grid">';
+html += '<style>body { font-family: Arial, sans-serif; padding: 10mm; margin: 0; }h1 { text-align: center; font-size: 14pt; margin-bottom: 5px; color: #15407a; }.qr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }.qr-card { border: 1px solid #ccc; border-radius: 6px; padding: 8px; text-align: center; page-break-inside: avoid; }.qr-card img { width: 120px; height: 120px; }.qr-nombre { font-weight: bold; font-size: 9pt; margin-top: 5px; }@media print { .no-print { display: none; } }@page { size: A4; margin: 8mm; }</style></head><body>';
+html += '<h1>🏛️ Etiquetas QR de unidades</h1><div class="qr-grid">';
 tarjetas.forEach(function(card) { const qrImg = card.querySelector('.qr-img img'); const nombre = card.querySelector('.qr-nombre').textContent; html += '<div class="qr-card">'; if (qrImg && qrImg.src) html += '<img src="' + qrImg.src + '" alt="QR ' + nombre + '">'; html += '<div class="qr-nombre">' + nombre + '</div></div>'; });
-html += '</div><div class="no-print" style="text-align:center; margin-top:20px;"><button onclick="window.print()" style="padding:10px 20px; font-size:12pt; background:#1e5aa8; color:white; border:none; border-radius:6px; cursor:pointer;">🖨️ Imprimir</button> <button onclick="window.close()" style="padding:10px 20px; font-size:12pt; background:#6b7280; color:white; border:none; border-radius:6px; cursor:pointer;">Cerrar</button></div></body></html>';
+html += '</div><div class="no-print" style="text-align:center; margin-top:20px;"><button onclick="window.print()" style="padding:10px 20px; font-size:12pt; background:#1e5aa8; color:white; border:none; border-radius:6px; cursor:pointer;">🖨️ Imprimir</button></div></body></html>';
 const ventana = window.open('', '_blank', 'width=900,height=700');
 if (!ventana) { notificar('Permita las ventanas emergentes en su navegador.', 'error', 'Ventana bloqueada'); return; }
 ventana.document.write(html); ventana.document.close();
@@ -1937,15 +1966,15 @@ setTimeout(function() { ventana.print(); }, 500);
 function iniciarLectorQR() {
 if (html5QrCode) { detenerLectorQR(); return; }
 Html5Qrcode.getCameras().then(function(cameras) {
-if (!cameras || cameras.length === 0) { notificar('No se ha detectado ninguna cámara en el dispositivo.', 'error', 'Sin cámara'); return; }
+if (!cameras || cameras.length === 0) { notificar('No se ha detectado ninguna cámara.', 'error', 'Sin cámara'); return; }
 let camElegida = cameras[0];
 const camTrasera = cameras.find(function(c) { const label = (c.label || '').toLowerCase(); return label.indexOf('back') !== -1 || label.indexOf('rear') !== -1 || label.indexOf('environment') !== -1; });
 if (camTrasera) camElegida = camTrasera;
 html5QrCode = new Html5Qrcode("qr-reader");
-html5QrCode.start(camElegida.id, { fps: 10, qrbox: 250 }, function(decodedText) { detenerLectorQR(); if (decodedText.indexOf('unidad=') !== -1) { const m = decodedText.match(/unidad=(\d+)/); if (m) mostrarFichaUnidad(parseInt(m[1])); else notificar('El código QR no corresponde a ninguna unidad.', 'error', 'QR no válido'); } else notificar('Código QR no reconocido por el sistema.', 'aviso', 'QR desconocido'); }, function() {}).catch(function(err) { notificar('No se pudo acceder a la cámara del dispositivo.', 'error', 'Error de cámara'); });
+html5QrCode.start(camElegida.id, { fps: 10, qrbox: 250 }, function(decodedText) { detenerLectorQR(); if (decodedText.indexOf('unidad=') !== -1) { const m = decodedText.match(/unidad=(\d+)/); if (m) mostrarFichaUnidad(parseInt(m[1])); } }, function() {}).catch(function(err) { notificar('No se pudo acceder a la cámara.', 'error', 'Error de cámara'); });
 document.getElementById('btnIniciarLector').style.display = 'none';
 document.getElementById('btnDetenerLector').style.display = 'inline-block';
-}).catch(function(err) { notificar('No se pudo acceder a la cámara del dispositivo.', 'error', 'Error de cámara'); });
+}).catch(function(err) { notificar('No se pudo acceder a la cámara.', 'error', 'Error de cámara'); });
 }
 function detenerLectorQR() { if (html5QrCode) { html5QrCode.stop().then(function() { html5QrCode.clear(); html5QrCode = null; }).catch(function() {}); } const b1 = document.getElementById('btnIniciarLector'); const b2 = document.getElementById('btnDetenerLector'); if (b1) b1.style.display = 'inline-block'; if (b2) b2.style.display = 'none'; }
 function mostrarFichaUnidad(uId) {
@@ -1960,16 +1989,11 @@ let html = '<div class="unidad-ficha"><h4>' + (a ? getIconoHTML(a.tipo) : '') + 
 if (u.observaciones) html += '<p><strong>Observaciones:</strong> ' + u.observaciones + '</p>';
 if (u.estado === 'averiado') html += '<button class="btn success" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');marcarReparada(' + u.id + ');" style="margin-top:.5rem;">🔧 Marcar como Reparada</button>';
 if (prestamoActivo) {
-html += '<div style="background:#fffbeb;padding:.75rem;border-radius:6px;margin-top:.75rem;"><p><strong>👤 Prestado a:</strong> ' + prestamoActivo.solicitante + '</p><p><strong>📞 Contacto:</strong> ' + (prestamoActivo.contacto||'-') + (prestamoActivo.telefono?' ('+prestamoActivo.telefono+')':'') + '</p><p><strong>📅 Desde:</strong> ' + formatFecha(prestamoActivo.fechaSalida) + '</p>';
-if (prestamoActivo.fechaPrevista) html += '<p><strong>📅 Prevista:</strong> ' + formatFecha(prestamoActivo.fechaPrevista) + '</p>';
-if (prestamoActivo.notas) html += '<p><strong>📝 Notas:</strong> ' + prestamoActivo.notas + '</p>';
-html += '<button class="btn success" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');abrirDevolucion(' + prestamoActivo.id + ');" style="margin-top:.5rem;">↩️ Devolver</button> <button class="btn outline" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');generarAlbaran(' + prestamoActivo.id + ');" style="margin-top:.5rem;">📄 Albarán</button></div>';
-} else if (u.estado === 'almacen') {
-html += '<div style="background:#f0fdf4;padding:.75rem;border-radius:6px;margin-top:.75rem;"><p style="color:var(--success);font-weight:600;">✅ Disponible para prestar</p><button class="btn success" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');document.getElementById(\'p_unidad\').value=\'' + u.id + '\';showTab(\'prestamo\',document.querySelectorAll(\'nav button\')[1]);" style="margin-top:.5rem;">➕ Prestar esta unidad</button></div>';
+html += '<div style="background:#fffbeb;padding:.75rem;border-radius:6px;margin-top:.75rem;"><p><strong>👤 Prestado a:</strong> ' + prestamoActivo.solicitante + '</p><p><strong>📅 Desde:</strong> ' + formatFecha(prestamoActivo.fechaSalida) + '</p><button class="btn outline" onclick="document.getElementById(\'modalUnidad\').classList.remove(\'show\');generarAlbaran(' + prestamoActivo.id + ');" style="margin-top:.5rem;">📄 Albarán</button></div>';
 }
 if (historial.length > 0) {
 html += '<h4 style="margin-top:1rem;">📜 Historial (' + historial.length + ')</h4>';
-historial.forEach(function(p) { let et = p.fechaDevolucion ? (p.estadoMaterial==='correcto'?'✅ OK':'⚠️ Incidencia') : '🔄 En curso'; if (p.estado === 'cedido') et = '🔄 Cedido'; html += '<div class="historial-item"><strong>' + et + '</strong><br>📅 Salida: ' + formatFecha(p.fechaSalida); if (p.fechaDevolucion) html += ' → Devuelto: ' + formatFecha(p.fechaDevolucion); if (p.fechaCesion) html += ' → Cedido: ' + formatFecha(p.fechaCesion); html += '<br>👤 ' + p.solicitante; if (p.incidencias) html += '<br>⚠️ ' + p.incidencias; if (p.cesiones && p.cesiones.length > 0) { html += '<br><small style="color:#6d28d9">🔄 Cesiones: ' + p.cesiones.length + '</small>'; } html += ' <button class="btn small" onclick="generarAlbaran(' + p.id + ')">📄 Albarán</button></div>'; });
+historial.forEach(function(p) { let et = p.fechaDevolucion ? (p.estadoMaterial==='correcto'?'✅ OK':'⚠️ Incidencia') : '🔄 En curso'; if (p.estado === 'cedido') et = '🔄 Cedido'; html += '<div class="historial-item"><strong>' + et + '</strong><br>📅 Salida: ' + formatFecha(p.fechaSalida) + '<br>👤 ' + p.solicitante + ' <button class="btn small" onclick="generarAlbaran(' + p.id + ')">📄 Albarán</button></div>'; });
 }
 html += '</div>';
 document.getElementById('modalUnidadTitulo').textContent = 'Ficha: ' + u.identificador;
@@ -1978,48 +2002,49 @@ document.getElementById('modalUnidad').classList.add('show');
 }
 function cambiarMes(delta) { mesCalendario += delta; if (mesCalendario > 11) { mesCalendario = 0; anioCalendario++; } if (mesCalendario < 0) { mesCalendario = 11; anioCalendario--; } renderCalendario(); }
 function irAMesActual() { const h = new Date(); mesCalendario = h.getMonth(); anioCalendario = h.getFullYear(); renderCalendario(); }
+// ===== CALENDARIO POR UNIDAD INDIVIDUAL =====
 function renderCalendario() {
 const tabla = document.getElementById('tablaCalendario');
 const mesLabel = document.getElementById('calendarioMes');
 if (!tabla || !mesLabel) return;
 const nombresMes = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const nombresDia = ['D','L','M','X','J','V','S'];
+const nombresDia = ['D','L','X','J','V','S'];
 mesLabel.textContent = nombresMes[mesCalendario] + ' ' + anioCalendario;
 const diasEnMes = new Date(anioCalendario, mesCalendario + 1, 0).getDate();
-let html = '<thead><tr><th class="fila-articulo">Artículo</th>';
+let html = '<thead><tr><th class="fila-articulo">Unidad</th>';
 for (let d = 1; d <= diasEnMes; d++) { const fecha = new Date(anioCalendario, mesCalendario, d); const ds = fecha.getDay(); const esFS = ds === 0 || ds === 6; html += '<th class="' + (esFS ? 'fin-semana' : '') + '">' + d + '<br><small>' + nombresDia[ds] + '</small></th>'; }
 html += '</tr></thead><tbody>';
 datos.articulos.forEach(function(a) {
 if (!a.activo) return;
 const unidades = datos.unidades.filter(function(u) { return u.articuloId === a.id; });
-if (unidades.length === 0) return;
-html += '<tr><td class="fila-articulo" title="' + a.nombre + '">' + getIconoHTML(a.tipo) + ' ' + a.nombre + '</td>';
+unidades.forEach(function(u) {
+const esMotor = a.tipo === 'motor_inflador';
+html += '<tr><td class="fila-articulo' + (esMotor ? ' motor' : '') + '" title="' + u.identificador + '">' + getIconoHTML(a.tipo) + ' ' + u.identificador + '</td>';
 for (let d = 1; d <= diasEnMes; d++) {
 const fecha = new Date(anioCalendario, mesCalendario, d); fecha.setHours(12,0,0,0);
 const ds = fecha.getDay(); const esFS = ds === 0 || ds === 6;
-let prestados = 0, averiados = 0, total = unidades.length;
-unidades.forEach(function(u) {
 let estadoDia = 'almacen';
 datos.prestamos.filter(function(p) { return p.unidadId === u.id; }).forEach(function(p) {
 const salida = new Date(p.fechaSalida);
 const devolucion = p.fechaDevolucion ? new Date(p.fechaDevolucion) : (p.fechaCesion ? new Date(p.fechaCesion) : new Date());
 if (fecha >= salida && fecha <= devolucion) {
 if (p.fechaDevolucion && p.estadoMaterial === 'averiado' && fecha >= devolucion) estadoDia = 'averiado';
-else if (p.estado === 'cedido') estadoDia = 'cedido';
+else if (p.estado === 'cedido' && !p.fechaDevolucion) estadoDia = 'cedido';
 else if (p.fechaDevolucion) estadoDia = 'almacen';
 else estadoDia = 'prestado';
 }
 });
-if (estadoDia === 'prestado') prestados++; else if (estadoDia === 'averiado') averiados++;
-});
+if (u.estado === 'averiado' && estadoDia === 'almacen' && new Date(fecha) >= new Date() && !datos.prestamos.some(function(p) { return p.unidadId === u.id && new Date(p.fechaSalida) <= fecha && (!p.fechaDevolucion || new Date(p.fechaDevolucion) >= fecha); })) estadoDia = 'averiado';
 let clase = 'dia-vacio', contenido = '';
 if (esFS) clase = 'fin-semana';
-else if (averiados > 0) { clase = 'dia-averiado'; contenido = '🔧'+averiados; }
-else if (prestados > 0) { clase = 'dia-prestado'; contenido = '👤'+prestados; }
-else { clase = 'dia-almacen'; contenido = '📍'+(total-prestados-averiados); }
-html += '<td class="' + clase + '" title="' + contenido + '">' + contenido + '</td>';
+else if (estadoDia === 'averiado') { clase = 'dia-averiado'; contenido = '🔧'; }
+else if (estadoDia === 'cedido') { clase = 'dia-cedido'; contenido = '🔄'; }
+else if (estadoDia === 'prestado') { clase = 'dia-prestado'; contenido = '👤'; }
+else { clase = 'dia-almacen'; contenido = '📍'; }
+html += '<td class="' + clase + '" title="' + u.identificador + ' - ' + contenido + '">' + contenido + '</td>';
 }
 html += '</tr>';
+});
 });
 html += '</tbody>';
 tabla.innerHTML = html;
@@ -2029,11 +2054,9 @@ if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.
 if (e.key === 'Escape') { document.querySelectorAll('.modal-bg.show').forEach(function(m) { m.classList.remove('show'); }); detenerLectorQR(); cerrarModalQR(); cerrarModalCesion(); }
 if (e.key === 'n' || e.key === 'N') showTab('prestamo', document.querySelectorAll('nav button')[1]);
 if (e.key === 'd' || e.key === 'D') showTab('devoluciones', document.querySelectorAll('nav button')[2]);
-if (e.key === 'h' || e.key === 'H') showTab('historico', document.querySelectorAll('nav button')[3]);
-if (e.key === 'i' || e.key === 'I') showTab('inventario', document.querySelectorAll('nav button')[4]);
-if (e.key === 'q' || e.key === 'Q') showTab('qr', document.querySelectorAll('nav button')[5]);
-if (e.key === 'c' || e.key === 'C') showTab('calendario', document.querySelectorAll('nav button')[6]);
-if (e.key === 'l' || e.key === 'L') showTab('listados', document.querySelectorAll('nav button')[7]);
+if (e.key === 'i' || e.key === 'I') showTab('inventario', document.querySelectorAll('nav button')[3]);
+if (e.key === 'c' || e.key === 'C') showTab('calendario', document.querySelectorAll('nav button')[5]);
+if (e.key === 'l' || e.key === 'L') showTab('listados', document.querySelectorAll('nav button')[6]);
 });
 (function() { const params = new URLSearchParams(window.location.search); const uId = params.get('unidad'); if (uId) setTimeout(function() { const uid = parseInt(uId); if (!isNaN(uid)) mostrarFichaUnidad(uid); }, 500); })();
 init();
