@@ -66,11 +66,11 @@ button.btn.secondary { background:#6b7280; }
 button.btn.secondary:hover { background:#4b5563; }
 button.btn.cesion { background:#8b5cf6; }
 button.btn.cesion:hover { background:#7c3aed; }
+button.btn.edit { background:#f59e0b; }
+button.btn.edit:hover { background:#d97706; }
 button.btn.big { padding:.75rem 1.2rem; font-size:1rem; width:100%; margin-top:.5rem; }
 button.btn.outline { background:#fff; color:var(--primary); border:2px solid var(--primary); }
 button.btn.outline:hover { background:var(--primary); color:#fff; }
-button.btn.edit { background:#f59e0b; }
-button.btn.edit:hover { background:#d97706; }
 .row { display:flex; gap:.5rem; flex-wrap:wrap; }
 .row > * { flex:1; min-width:150px; }
 table { width:100%; border-collapse:collapse; font-size:.85rem; }
@@ -538,6 +538,7 @@ th { background:#f9fafb; font-weight:600; }
 </div>
 <div class="card">
 <h2>📋 Artículos existentes</h2>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Pulsa ✏️ para editar el nombre, tipo o descripción de un artículo. Pulsa 🗑️ para eliminarlo.</p>
 <div id="listaArticulosMN" style="font-size:0.9rem;"></div>
 </div>
 <div class="card">
@@ -629,9 +630,7 @@ th { background:#f9fafb; font-weight:600; }
 <div class="instrucciones-contenido">
 <h3>📖 Instrucciones de uso</h3>
 <p>Bienvenido a la aplicación de <strong>Control de Préstamos</strong> de la Diputación de León. Esta guía te explica paso a paso cómo usar cada pestaña y cada opción.</p>
-
 <div class="tip">💡 <strong>Consejo general:</strong> La aplicación guarda automáticamente todos los datos en tu navegador. Si usas varios dispositivos, activa la sincronización en la pestaña ⚙️ Ajustes.</div>
-
 <h3>📊 1. Dashboard</h3>
 <p><strong>¿Para qué sirve?</strong> Para ver de un vistazo el estado de todo el material.</p>
 <p><strong>¿Qué ves?</strong> Cada tipo de artículo (arcos, carpas, pancartas...) con sus unidades individuales.</p>
@@ -650,7 +649,6 @@ th { background:#f9fafb; font-weight:600; }
 <li>Pulsar <strong>⬇️</strong> junto a una unidad para darla de baja (retirarla del servicio)</li>
 <li>Pulsar <strong>🔄</strong> junto a una unidad de baja para reactivarla</li>
 </ul>
-
 <h3>➕ 2. Préstamo</h3>
 <p><strong>¿Para qué sirve?</strong> Para registrar la entrega de material a un ayuntamiento, asociación u otra entidad.</p>
 <p><strong>Paso a paso:</strong></p>
@@ -668,7 +666,6 @@ th { background:#f9fafb; font-weight:600; }
 <li><strong>Guardar:</strong> pulsa "✅ Registrar préstamo". Se generará el albarán y te preguntará si enviarlo por email.</li>
 </ol>
 </div>
-
 <h3>↩️ 3. Devoluciones</h3>
 <p><strong>¿Para qué sirve?</strong> Para gestionar qué unidades se devuelven, cuáles se ceden a otro titular y cuáles siguen prestadas.</p>
 <p><strong>¿Qué ves?</strong> Solo los albaranes con material pendiente de gestionar. Los ya devueltos no aparecen.</p>
@@ -690,9 +687,8 @@ th { background:#f9fafb; font-weight:600; }
 <li><strong>Procesa:</strong> pulsa "✅ Procesar selección". Se generarán los albaranes y se enviarán los emails.</li>
 </ol>
 </div>
-
 <h3>📦 4. Material</h3>
-<p><strong>¿Para qué sirve?</strong> Para gestionar el inventario: crear nuevos tipos de material, añadir unidades compradas y consultar el estado.</p>
+<p><strong>¿Para qué sirve?</strong> Para gestionar el inventario: crear nuevos tipos de material, añadir unidades compradas, editar descripciones y consultar el estado.</p>
 <p><strong>Opciones disponibles:</strong></p>
 <h4>🆕 Crear nuevo tipo de artículo</h4>
 <p>Úsalo cuando compres un tipo de material que no existe en el sistema (ej: "Balones de baloncesto").</p>
@@ -702,7 +698,6 @@ th { background:#f9fafb; font-weight:600; }
 <li><strong>Cantidad:</strong> número de unidades que compras</li>
 <li><strong>Descripción:</strong> detalles opcionales (marca, modelo, color...)</li>
 </ul>
-
 <h4>📦 Añadir unidades a artículo existente</h4>
 <p>Úsalo cuando compres más unidades de un tipo que ya existe (ej: 5 pancartas más).</p>
 <ul>
@@ -710,13 +705,14 @@ th { background:#f9fafb; font-weight:600; }
 <li>Indica cuántas unidades nuevas añades</li>
 <li>Opcional: añade notas (fecha de compra, proveedor, factura...)</li>
 </ul>
-
 <h4>📋 Artículos existentes</h4>
 <p>Tabla resumen con todos los tipos de material y cuántas unidades hay de cada estado (almacén, prestadas, averiadas, de baja).</p>
-
+<ul>
+<li>Pulsa <strong>✏️</strong> para editar el nombre, tipo, cantidad o <strong>descripción</strong> de un artículo.</li>
+<li>Pulsa <strong>🗑️</strong> para eliminar un tipo de artículo completo (con confirmación doble).</li>
+</ul>
 <h4>⬇️ Unidades dadas de baja</h4>
 <p>Lista de unidades retiradas del servicio. Puedes reactivarlas si te equivocaste o si se repararon.</p>
-
 <h3>📅 5. Calendario</h3>
 <p><strong>¿Para qué sirve?</strong> Para ver día a día dónde está cada unidad durante un mes.</p>
 <p><strong>¿Qué ves?</strong> Cada fila es una unidad individual. Cada columna es un día del mes.</p>
@@ -735,13 +731,11 @@ th { background:#f9fafb; font-weight:600; }
 <li>Volver al mes actual con "Hoy"</li>
 <li>Imprimir el calendario con 🖨️ (se abre en formato horizontal para que quepa todo)</li>
 </ul>
-
 <h3>📄 6. Listados</h3>
 <p><strong>¿Para qué sirve?</strong> Para consultar, imprimir y exportar información.</p>
 <p><strong>Secciones:</strong></p>
 <h4>📜 Histórico de préstamos</h4>
 <p>Tabla con todos los albaranes. Filtra por solicitante, artículo o estado. Pulsa 📄 para ver/imprimir el albarán completo.</p>
-
 <h4>📊 Generar listado</h4>
 <p>10 tipos de informes imprimibles o exportables a PDF:</p>
 <ul>
@@ -756,13 +750,10 @@ th { background:#f9fafb; font-weight:600; }
 <li>⬇️ Unidades dadas de baja</li>
 <li>🔄 Cesiones realizadas</li>
 </ul>
-
 <h4>📱 Códigos QR</h4>
 <p>Genera etiquetas QR para pegar en cada unidad física. Escanéalas con la cámara para identificar unidades rápidamente.</p>
-
 <h3>📖 7. Instrucciones</h3>
 <p>Esta misma página que estás leyendo. Consulta siempre que tengas dudas.</p>
-
 <h3>⚙️ 8. Ajustes</h3>
 <p><strong>Opciones disponibles:</strong></p>
 <ul>
@@ -773,9 +764,7 @@ th { background:#f9fafb; font-weight:600; }
 <li><strong>Borrar TODO:</strong> reinicia la aplicación como el primer día.</li>
 <li><strong>NIFs corregidos:</strong> lista de ayuntamientos cuyo NIF has corregido manualmente.</li>
 </ul>
-
 <div class="aviso">⚠️ <strong>Atención:</strong> Las acciones de borrado no se pueden deshacer. Haz siempre una copia de seguridad antes.</div>
-
 <h3>🔑 Atajos de teclado</h3>
 <p>Cuando no estés escribiendo en un campo, puedes usar:</p>
 <ul>
@@ -785,69 +774,57 @@ th { background:#f9fafb; font-weight:600; }
 <li><kbd>L</kbd> → Ir a Listados</li>
 <li><kbd>Esc</kbd> → Cerrar modales abiertos</li>
 </ul>
-
 <h3>❓ Problemas frecuentes y soluciones</h3>
-
 <div class="problema">
 <strong>🔴 El calendario no muestra todas las unidades</strong>
 <p><strong>Causa:</strong> No hay artículos en el inventario.</p>
 <p><strong>Solución:</strong> Ve a 📦 Material y crea al menos un tipo de artículo con sus unidades.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 No puedo devolver material en la pestaña Devoluciones</strong>
 <p><strong>Causa:</strong> El albarán ya está completamente devuelto o cedido.</p>
 <p><strong>Solución:</strong> Los albaranes ya gestionados no aparecen. Revisa el Histórico si necesitas consultarlos.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 El NIF del ayuntamiento no es correcto</strong>
 <p><strong>Causa:</strong> El cálculo automático no coincide con el oficial.</p>
 <p><strong>Solución:</strong> Selecciona el ayuntamiento y pulsa ✏️ "Corregir NIF". Escribe el NIF oficial y guárdalo. Se recordará para siempre.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 No se envían los emails</strong>
 <p><strong>Causa:</strong> EmailJS no está configurado o las claves son incorrectas.</p>
 <p><strong>Solución:</strong> Ve a ⚙️ Ajustes y verifica el estado de EmailJS. Si no está configurado, contacta con el administrador para que introduzca las claves correctas.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 La sincronización se queda en "Sincronizando..."</strong>
 <p><strong>Causa:</strong> Firebase no responde (problema de red o configuración).</p>
 <p><strong>Solución:</strong> Después de 8 segundos, la app pasa automáticamente a "Modo local". Los datos se guardan en tu navegador. Si necesitas sincronización, revisa la configuración de Firebase en el código.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 No puedo dar de baja una unidad</strong>
 <p><strong>Causa:</strong> La unidad está prestada.</p>
 <p><strong>Solución:</strong> Primero debes devolverla (pestaña ↩️ Devoluciones) y luego podrás darla de baja desde el Dashboard.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 El motor inflador no se añade automáticamente</strong>
 <p><strong>Causa:</strong> El motor vinculado no existe o está prestado/averiado/de baja.</p>
 <p><strong>Solución:</strong> Verifica que tienes motores infladores con nombres "Motor inflador arco nuevo #1", "#2", "#3" que coincidan con los números de los arcos nuevos. Si no, créalos en 📦 Material.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 No puedo imprimir el calendario</strong>
 <p><strong>Causa:</strong> El navegador bloquea las ventanas emergentes o no hay unidades.</p>
 <p><strong>Solución:</strong> Permite las ventanas emergentes en tu navegador. Si no hay unidades, crea al menos un artículo en 📦 Material.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 Perdí los datos al cambiar de navegador o dispositivo</strong>
 <p><strong>Causa:</strong> Los datos se guardan en el navegador local, no en la nube.</p>
 <p><strong>Solución:</strong> Exporta una copia de seguridad regularmente desde ⚙️ Ajustes → "📥 Exportar datos". Si cambias de dispositivo, importa el archivo JSON.</p>
 </div>
-
 <div class="problema">
 <strong>🔴 La cámara QR no funciona</strong>
 <p><strong>Causa:</strong> El navegador no tiene permisos de cámara o la página no usa HTTPS.</p>
 <p><strong>Solución:</strong> Asegúrate de que la página se carga con https:// (no http://). Da permisos de cámara cuando el navegador lo solicite.</p>
 </div>
-
 <div class="tip">💡 <strong>Consejo final:</strong> Si algo no funciona como esperas, prueba a recargar la página con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para forzar la actualización.</div>
 </div>
 </div>
@@ -2012,7 +1989,7 @@ datos.articulos.forEach(function(a) { if (a.activo) sel.innerHTML += '<option va
 if (va) sel.value = va;
 const lista = document.getElementById('listaArticulosMN');
 if (lista) {
-let html = '<table style="width:100%;"><thead><tr><th>Artículo</th><th>Tipo</th><th>En almacén</th><th>Prestadas</th><th>Averiadas</th><th>De baja</th><th>Total</th></tr></thead><tbody>';
+let html = '<table style="width:100%;"><thead><tr><th>Artículo</th><th>Tipo</th><th>En almacén</th><th>Prestadas</th><th>Averiadas</th><th>De baja</th><th>Total</th><th>Acciones</th></tr></thead><tbody>';
 datos.articulos.forEach(function(a) {
 if (!a.activo) return;
 const un = datos.unidades.filter(function(u) { return u.articuloId === a.id; });
@@ -2025,7 +2002,8 @@ html += '<td style="text-align:center;color:green;"><strong>'+d+'</strong></td>'
 html += '<td style="text-align:center;color:orange;"><strong>'+pr+'</strong></td>';
 html += '<td style="text-align:center;color:red;"><strong>'+av+'</strong></td>';
 html += '<td style="text-align:center;color:#6b7280;"><strong>'+bj+'</strong></td>';
-html += '<td style="text-align:center;"><strong>'+un.length+'</strong></td></tr>';
+html += '<td style="text-align:center;"><strong>'+un.length+'</strong></td>';
+html += '<td style="text-align:center;"><button class="btn small warning" onclick="abrirModalEditar('+a.id+')">✏️</button> <button class="btn small danger" onclick="darDeBaja('+a.id+')">🗑️</button></td></tr>';
 });
 html += '</tbody></table>';
 lista.innerHTML = html;
@@ -2572,7 +2550,7 @@ const tabla = document.getElementById('tablaCalendario');
 const mesLabel = document.getElementById('calendarioMes').textContent;
 if (!tabla) { notificar('No hay calendario para imprimir.', 'aviso', 'Calendario vacío'); return; }
 let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Calendario - ' + mesLabel + '</title>';
-html += '<style>body { font-family: Arial, sans-serif; padding: 10mm; margin: 0; @page { size: A4 landscape; margin: 10mm; } }';
+html += '<style>body { font-family: Arial, sans-serif; padding: 10mm; margin: 0; } @page { size: A4 landscape; margin: 10mm; }';
 html += 'h1 { text-align: center; font-size: 16pt; margin-bottom: 5px; color: #15407a; }';
 html += 'h2 { text-align: center; font-size: 12pt; margin-bottom: 15px; font-weight: normal; color: #6b7280; }';
 html += '.leyenda { display: flex; gap: 15px; justify-content: center; margin-bottom: 15px; font-size: 10pt; }';
@@ -2592,7 +2570,7 @@ html += 'td.dia-vacio { background: #fff; }';
 html += '.fila-articulo { font-weight: 600; text-align: left; min-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }';
 html += '.fila-articulo.motor { background: #fef3c7; }';
 html += '.fila-articulo.baja { background: #f3f4f6; opacity: 0.6; }';
-html += '@media print { body { padding: 5mm; } .no-print { display: none; } }';
+html += '@media print { .no-print { display: none; } }';
 html += '</style></head><body>';
 html += '<h1>🏛️ Calendario de Préstamos - Diputación de León</h1>';
 html += '<h2>' + mesLabel + '</h2>';
