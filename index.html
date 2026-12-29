@@ -186,9 +186,6 @@ th { background:#f9fafb; font-weight:600; }
 .unidades-lista { background:#f0f9ff; padding:0.75rem; border-radius:6px; border-left:4px solid var(--primary); margin-top:0.5rem; }
 .unidades-lista ul { margin:0.5rem 0 0 1.5rem; font-size:0.85rem; }
 .unidades-lista li { margin:0.25rem 0; }
-.seleccionar-todas-bar { background:#f9fafb; padding:0.6rem 0.75rem; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
-.seleccionar-todas-bar label { display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-weight:600; font-size:0.9rem; margin:0; }
-.seleccionar-todas-bar input[type="checkbox"] { width:18px; height:18px; cursor:pointer; margin:0; }
 .albaran-print { font-family: Arial, sans-serif; padding: 8px 15px; color: #000; max-width: 800px; margin: 0 auto; font-size: 9pt; line-height: 1.2; }
 .albaran-print h1 { text-align: center; font-size: 11pt; margin-bottom: 2px; }
 .albaran-print h2 { text-align: center; font-size: 9pt; margin-bottom: 6px; font-weight: normal; }
@@ -209,7 +206,7 @@ th { background:#f9fafb; font-weight:600; }
 .albaran-print .incidencias-box { border: 1px solid #000; padding: 3px; margin: 3px 0; min-height: 25px; font-size: 9pt; }
 .albaran-seccion { page-break-inside: avoid; }
 @page { size: A4; margin: 8mm; }
-@media print { body { background: white; padding: 0; margin: 0; } header, nav, main > .tab:not(.albaran-tab):not(.calendario-print), #toast-container, #icono-preview, .no-print { display: none !important; } .albaran-tab, .calendario-print { display: block !important; } .albaran-print { padding: 0; max-width: 100%; } .calendario-print { padding: 5mm; } .calendario-print table { font-size: 8pt; } .calendario-print .calendario th, .calendario-print .calendario td { padding: 2px 3px; min-width: 20px; } }
+@media print { body { background: white; padding: 0; margin: 0; } header, nav, main > .tab:not(.albaran-tab), #toast-container, #icono-preview, .no-print { display: none !important; } .albaran-tab { display: block !important; } .albaran-print { padding: 0; max-width: 100%; } }
 @media (max-width:600px) { .row > * { min-width:100%; } table { font-size:.75rem; } th,td { padding:.35rem; } .contador { display:block; margin-left:0; margin-top:.25rem; } #toast-container { top:auto; bottom:1rem; right:.5rem; left:.5rem; max-width:none; } .devolucion-card .info-grid { grid-template-columns:1fr; } .estado-sync { top:.5rem; right:.5rem; font-size:.65rem; } .inv-tabla { font-size:.72rem; table-layout:auto; } .inv-tabla th,.inv-tabla td { padding:.4rem; } .inv-tabla .descripcion-celda { max-width:100px; } .icono-articulo { width:22px; height:22px; margin-right:4px; } button.btn.small { padding:.25rem .4rem; font-size:.7rem; } #icono-preview img { width:140px; height:140px; } .listado-opciones { grid-template-columns:1fr 1fr; } nav button { font-size:.72rem; min-width:65px; padding:.7rem .3rem; } .firma-canvas { height: 150px; } }
 .gest-albaran-row { display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem; border-bottom:1px solid var(--border); cursor:pointer; transition:background .15s; background:#fff; }
 .gest-albaran-row:hover { background:#f0f9ff; }
@@ -538,7 +535,7 @@ th { background:#f9fafb; font-weight:600; }
 </div>
 <div class="card">
 <h2>📋 Artículos existentes</h2>
-<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Pulsa ✏️ para editar el nombre, tipo o descripción de un artículo. Pulsa 🗑️ para eliminarlo.</p>
+<p style="font-size:.88rem;color:var(--muted);margin-bottom:.75rem;">Pulsa ✏️ para editar nombre, tipo, cantidad o descripción. Pulsa 🗑️ para eliminar el artículo completo.</p>
 <div id="listaArticulosMN" style="font-size:0.9rem;"></div>
 </div>
 <div class="card">
@@ -706,7 +703,7 @@ th { background:#f9fafb; font-weight:600; }
 <li>Opcional: añade notas (fecha de compra, proveedor, factura...)</li>
 </ul>
 <h4>📋 Artículos existentes</h4>
-<p>Tabla resumen con todos los tipos de material y cuántas unidades hay de cada estado (almacén, prestadas, averiadas, de baja).</p>
+<p>Tabla resumen con todos los tipos de material y cuántas unidades hay de cada estado.</p>
 <ul>
 <li>Pulsa <strong>✏️</strong> para editar el nombre, tipo, cantidad o <strong>descripción</strong> de un artículo.</li>
 <li>Pulsa <strong>🗑️</strong> para eliminar un tipo de artículo completo (con confirmación doble).</li>
@@ -793,12 +790,12 @@ th { background:#f9fafb; font-weight:600; }
 <div class="problema">
 <strong>🔴 No se envían los emails</strong>
 <p><strong>Causa:</strong> EmailJS no está configurado o las claves son incorrectas.</p>
-<p><strong>Solución:</strong> Ve a ⚙️ Ajustes y verifica el estado de EmailJS. Si no está configurado, contacta con el administrador para que introduzca las claves correctas.</p>
+<p><strong>Solución:</strong> Ve a ⚙️ Ajustes y verifica el estado de EmailJS.</p>
 </div>
 <div class="problema">
 <strong>🔴 La sincronización se queda en "Sincronizando..."</strong>
 <p><strong>Causa:</strong> Firebase no responde (problema de red o configuración).</p>
-<p><strong>Solución:</strong> Después de 8 segundos, la app pasa automáticamente a "Modo local". Los datos se guardan en tu navegador. Si necesitas sincronización, revisa la configuración de Firebase en el código.</p>
+<p><strong>Solución:</strong> Después de 8 segundos, la app pasa automáticamente a "Modo local". Los datos se guardan en tu navegador.</p>
 </div>
 <div class="problema">
 <strong>🔴 No puedo dar de baja una unidad</strong>
@@ -808,7 +805,7 @@ th { background:#f9fafb; font-weight:600; }
 <div class="problema">
 <strong>🔴 El motor inflador no se añade automáticamente</strong>
 <p><strong>Causa:</strong> El motor vinculado no existe o está prestado/averiado/de baja.</p>
-<p><strong>Solución:</strong> Verifica que tienes motores infladores con nombres "Motor inflador arco nuevo #1", "#2", "#3" que coincidan con los números de los arcos nuevos. Si no, créalos en 📦 Material.</p>
+<p><strong>Solución:</strong> Verifica que tienes un artículo llamado "Motor inflador arco nuevo" con unidades #1, #2, #3 que coincidan con los números de los arcos nuevos.</p>
 </div>
 <div class="problema">
 <strong>🔴 No puedo imprimir el calendario</strong>
@@ -823,7 +820,7 @@ th { background:#f9fafb; font-weight:600; }
 <div class="problema">
 <strong>🔴 La cámara QR no funciona</strong>
 <p><strong>Causa:</strong> El navegador no tiene permisos de cámara o la página no usa HTTPS.</p>
-<p><strong>Solución:</strong> Asegúrate de que la página se carga con https:// (no http://). Da permisos de cámara cuando el navegador lo solicite.</p>
+<p><strong>Solución:</strong> Asegúrate de que la página se carga con https://. Da permisos de cámara cuando el navegador lo solicite.</p>
 </div>
 <div class="tip">💡 <strong>Consejo final:</strong> Si algo no funciona como esperas, prueba a recargar la página con <kbd>Ctrl</kbd> + <kbd>F5</kbd> para forzar la actualización.</div>
 </div>
@@ -862,10 +859,6 @@ th { background:#f9fafb; font-weight:600; }
 <div id="albaranContenido" class="albaran-print"></div>
 <div class="no-print" style="text-align:center; margin-top:20px;"><button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button><button class="btn secondary" onclick="cerrarAlbaran()" style="margin-left:10px;">← Volver</button></div>
 </div>
-<div id="calendarioPrint" class="tab calendario-print">
-<div id="calendarioPrintContenido"></div>
-<div class="no-print" style="text-align:center; margin-top:20px;"><button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button><button class="btn secondary" onclick="cerrarCalendarioPrint()" style="margin-left:10px;">← Volver</button></div>
-</div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -885,10 +878,9 @@ const EMAILJS_PUBLIC_KEY = 'HhTaoxZGy2zC2YXSl';
 let db = null, firebaseActivo = false, listadoSeleccionado = null;
 let mesCalendario = new Date().getMonth(), anioCalendario = new Date().getFullYear();
 let html5QrCode = null, lectorRapido = null, lectorRapidoIniciado = false;
-let firmaData = null, firmaDevolucionData = null, firmaDevolucionMultData = null;
+let firmaData = null, firmaDevolucionData = null;
 let canvasFirma, ctxFirma, firmando = false, ultimaX = 0, ultimaY = 0;
 let canvasFirmaDev, ctxFirmaDev, firmandoDev = false, ultimaXDev = 0, ultimaYDev = 0;
-let canvasFirmaDevMult, ctxFirmaDevMult, firmandoDevMult = false;
 let unidadesPrestamo = [];
 let cesionPrestamoIds = [];
 let cesionUnidadesPendiente = null;
@@ -921,7 +913,7 @@ let datos = { articulos: [], unidades: [], prestamos: [], nextId: { articulo: 1,
 let NIFS_CORREGIDOS = {};
 try { const guardados = localStorage.getItem(NIFS_CORREGIDOS_KEY); if (guardados) NIFS_CORREGIDOS = JSON.parse(guardados); } catch(e) { NIFS_CORREGIDOS = {}; }
 function guardarNIFsCorregidos() { localStorage.setItem(NIFS_CORREGIDOS_KEY, JSON.stringify(NIFS_CORREGIDOS)); }
-const AYUNTAMIENTOS_LEON = ["Acebedo","Algadefe","Alija del Infantado","Almanza","Antigua, La","Ardón","Arganza","Astorga","Balboa","Bañeza, La","Barjas","Barrios de Luna, Los","Bembibre","Benavides","Benuza","Bercianos del Páramo","Bercianos del Real Camino","Berlanga del Bierzo","Boca de Huérgano","Boñar","Borrenes","Brazuelo","Burgo Ranero, El","Burón","Bustillo del Páramo","Cabañas Raras","Cabreros del Río","Cabrillanes","Cacabelos","Calzada del Coto","Campazas","Campo de Villavidel","Camponaraya","Candín","Cármenes","Carracedelo","Carrizo","Carrocera","Carucedo","Castilfalé","Castrillo de Cabrera","Castrillo de la Valduerna","Castrocalbón","Castrocontrigo","Castropodame","Castrotierra de Valmadrigal","Cea","Cebanico","Cebrones del Río","Chozas de Abajo","Cistierna","Congosto","Corbillos de los Oteros","Corullón","Crémenes","Cuadros","Cubillas de los Oteros","Cubillas de Rueda","Cubillos del Sil","Destriana","Encinedo","Ercina, La","Escobar de Campos","Fabero","Folgoso de la Ribera","Fresno de la Vega","Fuentes de Carbajal","Garrafe de Torío","Gordaliza del Pino","Gordoncillo","Gradefes","Grajal de Campos","Gusendos de los Oteros","Hospital de Órbigo","Igüeña","Izagre","Joarilla de las Matas","Laguna Dalga","Laguna de Negrillos","León","Llamas de la Ribera","Lucillo","Luyego","Magaz de Cepeda","Mansilla de las Mulas","Mansilla Mayor","Maraña","Matadeón de los Oteros","Matallana de Torío","Matanza","Molinaseca","Murias de Paredes","Noceda del Bierzo","Oencia","Omañas, Las","Onzonilla","Oseja de Sajambre","Pajares de los Oteros","Palacios de la Valduerna","Palacios del Sil","Páramo del Sil","Peranzanes","Pobladura de Pelayo García","Pola de Gordón, La","Ponferrada","Posada de Valdeón","Pozuelo del Páramo","Prado de la Guzpeña","Priaranza del Bierzo","Prioro","Puebla de Lillo","Puente de Domingo Flórez","Quintana del Castillo","Quintana del Marco","Quintana y Congosto","Regueras de Arriba","Reyero","Riaño","Riego de la Vega","Riello","Rioseco de Tapia","Robla, La","Roperuelos del Páramo","Sabero","Sahagún","San Adrián del Valle","San Andrés del Rabanedo","San Cristóbal de la Polantera","San Emiliano","San Esteban de Nogales","San Justo de la Vega","San Millán de los Caballeros","San Pedro Bercianos","Sancedo","Santa Colomba de Curueño","Santa Colomba de Somoza","Santa Cristina de Valmadrigal","Santa Elena de Jamuz","Santa María de la Isla","Santa María de Ordás","Santa María del Monte de Cea","Santa María del Páramo","Santa Marina del Rey","Santas Martas","Santiago Millas","Santovenia de la Valdoncina","Sariegos","Sena de Luna","Sobrado","Soto de la Vega","Soto y Amío","Toral de los Guzmanes","Toral de los Vados","Toreno","Torre del Bierzo","Trabadelo","Truchas","Turcia","Urdiales del Páramo","Val de San Lorenzo","Valdefresno","Valdefuentes del Páramo","Valdelugueros","Valdemora","Valdepiélago","Valdepolo","Valderas","Valderrey","Valderrueda","Valdesamario","Valdevimbre","Valencia de Don Juan","Vallecillo","Valverde de la Virgen","Valverde-Enrique","Vecilla, La","Vega de Espinareda","Vega de Infanzones","Vega de Valcarce","Vegacervera","Vegaquemada","Vegas del Condado","Villablino","Villabraz","Villadangos del Páramo","Villademor de la Vega","Villafranca del Bierzo","Villagatón","Villamandos","Villamanín","Villamañán","Villamartín de Don Sancho","Villamejil","Villamol","Villamontán de la Valduerna","Villanueva de las Manzanas","Villaobispo de Otero","Villaornate y Castro","Villaquejida","Villaquilambre","Villarejo de Órbigo","Villares de Órbigo","Villasabariego","Villaselán","Villaturiel","Villazala","Villazanzo de Valderaduey","Zotes del Páramo","Cimanes de la Vega","Cimanes del Tejar","Villamoratiel de las Matas"];
+const AYUNTAMIENTOS_LEON = ["Acebedo","Algadefe","Alija del Infantado","Almanza","Antigua, La","Ardón","Arganza","Astorga","Balboa","Bañeza, La","Barjas","Barrios de Luna, Los","Bembibre","Benavides","Benuza","Bercianos del Páramo","Bercianos del Real Camino","Berlanga del Bierzo","Boca de Huérgano","Boñar","Borrenes","Brazuelo","Burgo Ranero, El","Burón","Bustillo del Páramo","Cabañas Raras","Cabreros del Río","Cabrillanes","Cacabelos","Calzada del Coto","Campazas","Campo de Villavidel","Camponaraya","Candín","Cármenes","Carracedelo","Carrizo","Carrocera","Carucedo","Castilfalé","Castrillo de Cabrera","Castrillo de la Valduerna","Castrocalbón","Castrocontrigo","Castropodame","Castrotierra de Valmadrigal","Cea","Cebanico","Cebrones del Río","Chozas de Abajo","Cimanes de la Vega","Cimanes del Tejar","Cistierna","Congosto","Corbillos de los Oteros","Corullón","Crémenes","Cuadros","Cubillas de los Oteros","Cubillas de Rueda","Cubillos del Sil","Destriana","Encinedo","Ercina, La","Escobar de Campos","Fabero","Folgoso de la Ribera","Fresno de la Vega","Fuentes de Carbajal","Garrafe de Torío","Gordaliza del Pino","Gordoncillo","Gradefes","Grajal de Campos","Gusendos de los Oteros","Hospital de Órbigo","Igüeña","Izagre","Joarilla de las Matas","Laguna Dalga","Laguna de Negrillos","León","Llamas de la Ribera","Lucillo","Luyego","Magaz de Cepeda","Mansilla de las Mulas","Mansilla Mayor","Maraña","Matadeón de los Oteros","Matallana de Torío","Matanza","Molinaseca","Murias de Paredes","Noceda del Bierzo","Oencia","Omañas, Las","Onzonilla","Oseja de Sajambre","Pajares de los Oteros","Palacios de la Valduerna","Palacios del Sil","Páramo del Sil","Peranzanes","Pobladura de Pelayo García","Pola de Gordón, La","Ponferrada","Posada de Valdeón","Pozuelo del Páramo","Prado de la Guzpeña","Priaranza del Bierzo","Prioro","Puebla de Lillo","Puente de Domingo Flórez","Quintana del Castillo","Quintana del Marco","Quintana y Congosto","Regueras de Arriba","Reyero","Riaño","Riego de la Vega","Riello","Rioseco de Tapia","Robla, La","Roperuelos del Páramo","Sabero","Sahagún","San Adrián del Valle","San Andrés del Rabanedo","San Cristóbal de la Polantera","San Emiliano","San Esteban de Nogales","San Justo de la Vega","San Millán de los Caballeros","San Pedro Bercianos","Sancedo","Santa Colomba de Curueño","Santa Colomba de Somoza","Santa Cristina de Valmadrigal","Santa Elena de Jamuz","Santa María de la Isla","Santa María de Ordás","Santa María del Monte de Cea","Santa María del Páramo","Santa Marina del Rey","Santas Martas","Santiago Millas","Santovenia de la Valdoncina","Sariegos","Sena de Luna","Sobrado","Soto de la Vega","Soto y Amío","Toral de los Guzmanes","Toral de los Vados","Toreno","Torre del Bierzo","Trabadelo","Truchas","Turcia","Urdiales del Páramo","Val de San Lorenzo","Valdefresno","Valdefuentes del Páramo","Valdelugueros","Valdemora","Valdepiélago","Valdepolo","Valderas","Valderrey","Valderrueda","Valdesamario","Valdevimbre","Valencia de Don Juan","Vallecillo","Valverde de la Virgen","Valverde-Enrique","Vecilla, La","Vega de Espinareda","Vega de Infanzones","Vega de Valcarce","Vegacervera","Vegaquemada","Vegas del Condado","Villablino","Villabraz","Villadangos del Páramo","Villademor de la Vega","Villafranca del Bierzo","Villagatón","Villamandos","Villamanín","Villamañán","Villamartín de Don Sancho","Villamejil","Villamol","Villamontán de la Valduerna","Villamoratiel de las Matas","Villanueva de las Manzanas","Villaobispo de Otero","Villaornate y Castro","Villaquejida","Villaquilambre","Villarejo de Órbigo","Villares de Órbigo","Villasabariego","Villaselán","Villaturiel","Villazala","Villazanzo de Valderaduey","Zotes del Páramo"];
 const CODIGOS_INE_AYUNTAMIENTOS = {
 "Acebedo":"24001","Algadefe":"24002","Alija del Infantado":"24003","Almanza":"24004",
 "Antigua, La":"24005","Ardón":"24006","Arganza":"24007","Astorga":"24008",
@@ -936,65 +928,65 @@ const CODIGOS_INE_AYUNTAMIENTOS = {
 "Castilfalé":"24040","Castrillo de Cabrera":"24041","Castrillo de la Valduerna":"24042",
 "Castrocalbón":"24043","Castrocontrigo":"24044","Castropodame":"24045",
 "Castrotierra de Valmadrigal":"24046","Cea":"24047","Cebanico":"24048",
-"Cebrones del Río":"24049","Chozas de Abajo":"24050","Cistierna":"24051",
-"Congosto":"24052","Corbillos de los Oteros":"24053","Corullón":"24054",
-"Crémenes":"24055","Cuadros":"24056","Cubillas de los Oteros":"24057",
-"Cubillas de Rueda":"24058","Cubillos del Sil":"24059","Destriana":"24060",
-"Encinedo":"24061","Ercina, La":"24062","Escobar de Campos":"24063","Fabero":"24064",
-"Folgoso de la Ribera":"24065","Fresno de la Vega":"24066","Fuentes de Carbajal":"24067",
-"Garrafe de Torío":"24068","Gordaliza del Pino":"24069","Gordoncillo":"24070",
-"Gradefes":"24071","Grajal de Campos":"24072","Gusendos de los Oteros":"24073",
-"Hospital de Órbigo":"24074","Igüeña":"24075","Izagre":"24076","Joarilla de las Matas":"24077",
-"Laguna Dalga":"24078","Laguna de Negrillos":"24079","León":"24080",
-"Llamas de la Ribera":"24081","Lucillo":"24082","Luyego":"24083",
-"Magaz de Cepeda":"24084","Mansilla de las Mulas":"24085","Mansilla Mayor":"24086",
-"Maraña":"24087","Matadeón de los Oteros":"24088","Matallana de Torío":"24089",
-"Matanza":"24090","Molinaseca":"24091","Murias de Paredes":"24092",
-"Noceda del Bierzo":"24093","Oencia":"24094","Omañas, Las":"24095",
-"Onzonilla":"24096","Oseja de Sajambre":"24097","Pajares de los Oteros":"24098",
-"Palacios de la Valduerna":"24099","Palacios del Sil":"24100","Páramo del Sil":"24101",
-"Peranzanes":"24102","Pobladura de Pelayo García":"24103","Pola de Gordón, La":"24104",
-"Ponferrada":"24105","Posada de Valdeón":"24106","Pozuelo del Páramo":"24107",
-"Prado de la Guzpeña":"24108","Priaranza del Bierzo":"24109","Prioro":"24110",
-"Puebla de Lillo":"24111","Puente de Domingo Flórez":"24112","Quintana del Castillo":"24113",
-"Quintana del Marco":"24114","Quintana y Congosto":"24115","Regueras de Arriba":"24116",
-"Reyero":"24117","Riaño":"24118","Riego de la Vega":"24119","Riello":"24120",
-"Rioseco de Tapia":"24121","Robla, La":"24122","Roperuelos del Páramo":"24123",
-"Sabero":"24124","Sahagún":"24125","San Adrián del Valle":"24126",
-"San Andrés del Rabanedo":"24127","San Cristóbal de la Polantera":"24128",
-"San Emiliano":"24129","San Esteban de Nogales":"24130","San Justo de la Vega":"24131",
-"San Millán de los Caballeros":"24132","San Pedro Bercianos":"24133","Sancedo":"24134",
-"Santa Colomba de Curueño":"24135","Santa Colomba de Somoza":"24136",
-"Santa Cristina de Valmadrigal":"24137","Santa Elena de Jamuz":"24138",
-"Santa María de la Isla":"24139","Santa María de Ordás":"24140",
-"Santa María del Monte de Cea":"24141","Santa María del Páramo":"24142",
-"Santa Marina del Rey":"24143","Santas Martas":"24144","Santiago Millas":"24145",
-"Santovenia de la Valdoncina":"24146","Sariegos":"24147","Sena de Luna":"24148",
-"Sobrado":"24149","Soto de la Vega":"24150","Soto y Amío":"24151",
-"Toral de los Guzmanes":"24152","Toral de los Vados":"24153","Toreno":"24154",
-"Torre del Bierzo":"24155","Trabadelo":"24156","Truchas":"24157","Turcia":"24158",
-"Urdiales del Páramo":"24159","Val de San Lorenzo":"24160","Valdefresno":"24161",
-"Valdefuentes del Páramo":"24162","Valdelugueros":"24163","Valdemora":"24164",
-"Valdepiélago":"24165","Valdepolo":"24166","Valderas":"24167","Valderrey":"24168",
-"Valderrueda":"24169","Valdesamario":"24170","Valdevimbre":"24171",
-"Valencia de Don Juan":"24172","Vallecillo":"24173","Valverde de la Virgen":"24174",
-"Valverde-Enrique":"24175","Vecilla, La":"24176","Vega de Espinareda":"24177",
-"Vega de Infanzones":"24178","Vega de Valcarce":"24179","Vegacervera":"24180",
-"Vegaquemada":"24181","Vegas del Condado":"24182","Villablino":"24183",
-"Villabraz":"24184","Villadangos del Páramo":"24185","Villademor de la Vega":"24186",
-"Villafranca del Bierzo":"24187","Villagatón":"24188","Villamandos":"24189",
-"Villamanín":"24190","Villamañán":"24191","Villamartín de Don Sancho":"24192",
-"Villamejil":"24193","Villamol":"24194","Villamontán de la Valduerna":"24195",
-"Villamoratiel de las Matas":"24196","Villanueva de las Manzanas":"24197",
-"Villaobispo de Otero":"24198","Villaornate y Castro":"24199","Villaquejida":"24200",
-"Villaquilambre":"24201","Villarejo de Órbigo":"24202","Villares de Órbigo":"24203",
-"Villasabariego":"24204","Villaselán":"24205","Villaturiel":"24206",
-"Villazala":"24207","Villazanzo de Valderaduey":"24208","Zotes del Páramo":"24209",
-"Cimanes de la Vega":"24210","Cimanes del Tejar":"24211"
+"Cebrones del Río":"24049","Chozas de Abajo":"24050","Cimanes de la Vega":"24051",
+"Cimanes del Tejar":"24052","Cistierna":"24053","Congosto":"24054",
+"Corbillos de los Oteros":"24055","Corullón":"24056","Crémenes":"24057",
+"Cuadros":"24058","Cubillas de los Oteros":"24059","Cubillas de Rueda":"24060",
+"Cubillos del Sil":"24061","Destriana":"24062","Encinedo":"24063",
+"Ercina, La":"24064","Escobar de Campos":"24065","Fabero":"24066",
+"Folgoso de la Ribera":"24067","Fresno de la Vega":"24068","Fuentes de Carbajal":"24069",
+"Garrafe de Torío":"24070","Gordaliza del Pino":"24071","Gordoncillo":"24072",
+"Gradefes":"24073","Grajal de Campos":"24074","Gusendos de los Oteros":"24075",
+"Hospital de Órbigo":"24076","Igüeña":"24077","Izagre":"24078","Joarilla de las Matas":"24079",
+"Laguna Dalga":"24080","Laguna de Negrillos":"24081","León":"24082",
+"Llamas de la Ribera":"24083","Lucillo":"24084","Luyego":"24085",
+"Magaz de Cepeda":"24086","Mansilla de las Mulas":"24087","Mansilla Mayor":"24088",
+"Maraña":"24089","Matadeón de los Oteros":"24090","Matallana de Torío":"24091",
+"Matanza":"24092","Molinaseca":"24093","Murias de Paredes":"24094",
+"Noceda del Bierzo":"24095","Oencia":"24096","Omañas, Las":"24097",
+"Onzonilla":"24098","Oseja de Sajambre":"24099","Pajares de los Oteros":"24100",
+"Palacios de la Valduerna":"24101","Palacios del Sil":"24102","Páramo del Sil":"24103",
+"Peranzanes":"24104","Pobladura de Pelayo García":"24105","Pola de Gordón, La":"24106",
+"Ponferrada":"24107","Posada de Valdeón":"24108","Pozuelo del Páramo":"24109",
+"Prado de la Guzpeña":"24110","Priaranza del Bierzo":"24111","Prioro":"24112",
+"Puebla de Lillo":"24113","Puente de Domingo Flórez":"24114","Quintana del Castillo":"24115",
+"Quintana del Marco":"24116","Quintana y Congosto":"24117","Regueras de Arriba":"24118",
+"Reyero":"24119","Riaño":"24120","Riego de la Vega":"24121","Riello":"24122",
+"Rioseco de Tapia":"24123","Robla, La":"24124","Roperuelos del Páramo":"24125",
+"Sabero":"24126","Sahagún":"24127","San Adrián del Valle":"24128",
+"San Andrés del Rabanedo":"24129","San Cristóbal de la Polantera":"24130",
+"San Emiliano":"24131","San Esteban de Nogales":"24132","San Justo de la Vega":"24133",
+"San Millán de los Caballeros":"24134","San Pedro Bercianos":"24135","Sancedo":"24136",
+"Santa Colomba de Curueño":"24137","Santa Colomba de Somoza":"24138",
+"Santa Cristina de Valmadrigal":"24139","Santa Elena de Jamuz":"24140",
+"Santa María de la Isla":"24141","Santa María de Ordás":"24142",
+"Santa María del Monte de Cea":"24143","Santa María del Páramo":"24144",
+"Santa Marina del Rey":"24145","Santas Martas":"24146","Santiago Millas":"24147",
+"Santovenia de la Valdoncina":"24148","Sariegos":"24149","Sena de Luna":"24150",
+"Sobrado":"24151","Soto de la Vega":"24152","Soto y Amío":"24153",
+"Toral de los Guzmanes":"24154","Toral de los Vados":"24155","Toreno":"24156",
+"Torre del Bierzo":"24157","Trabadelo":"24158","Truchas":"24159","Turcia":"24160",
+"Urdiales del Páramo":"24161","Val de San Lorenzo":"24162","Valdefresno":"24163",
+"Valdefuentes del Páramo":"24164","Valdelugueros":"24165","Valdemora":"24166",
+"Valdepiélago":"24167","Valdepolo":"24168","Valderas":"24169","Valderrey":"24170",
+"Valderrueda":"24171","Valdesamario":"24172","Valdevimbre":"24173",
+"Valencia de Don Juan":"24174","Vallecillo":"24175","Valverde de la Virgen":"24176",
+"Valverde-Enrique":"24177","Vecilla, La":"24178","Vega de Espinareda":"24179",
+"Vega de Infanzones":"24180","Vega de Valcarce":"24181","Vegacervera":"24182",
+"Vegaquemada":"24183","Vegas del Condado":"24184","Villablino":"24185",
+"Villabraz":"24186","Villadangos del Páramo":"24187","Villademor de la Vega":"24188",
+"Villafranca del Bierzo":"24189","Villagatón":"24190","Villamandos":"24191",
+"Villamanín":"24192","Villamañán":"24193","Villamartín de Don Sancho":"24194",
+"Villamejil":"24195","Villamol":"24196","Villamontán de la Valduerna":"24197",
+"Villamoratiel de las Matas":"24198","Villanueva de las Manzanas":"24199",
+"Villaobispo de Otero":"24200","Villaornate y Castro":"24201","Villaquejida":"24202",
+"Villaquilambre":"24203","Villarejo de Órbigo":"24204","Villares de Órbigo":"24205",
+"Villasabariego":"24206","Villaselán":"24207","Villaturiel":"24208",
+"Villazala":"24209","Villazanzo de Valderaduey":"24210","Zotes del Páramo":"24211"
 };
 const NIFS_OFICIALES = {
 "Boñar":"P2402000F",
-"León":"P2408000A"
+"León":"P2408200B"
 };
 const ICONOS_IMAGEN = {'arco':'arco','arco_muy_nuevo':'arco_muy_nuevo','carpa_hinchable':'carpa_hinchable','carpa_metalica':'carpa_metalica','podio':'podio','pancarta':'pancarta','mesa_pingpon':'mesa_pingpon','tatami':'tatami','balon':'balon','red':'red','cono':'cono','motor_inflador':'motor_inflador','estaca':'estaca'};
 const ICONOS_EMOJI = {'arco':'🏁','arco_muy_nuevo':'🏁','carpa_hinchable':'🎪','carpa_metalica':'⛺','podio':'🏆','pancarta':'🪧','mesa_pingpon':'🏓','tatami':'🥋','balon':'⚽','red':'🥅','cono':'🔶','motor_inflador':'🔌','estaca':'🚩','default':'📦'};
@@ -1151,23 +1143,18 @@ grid.innerHTML += '<div class="grupo-articulo"><button class="grupo-btn ' + ec +
 function marcarReparada(uId) {
 const u = datos.unidades.find(function(x) { return x.id === uId; });
 if (!u || u.estado !== 'averiado') { notificar('Esta unidad no tiene ninguna incidencia registrada.', 'aviso', 'No aplica'); return; }
-confirmarApp('¿Confirma que "' + u.identificador + '" ha sido reparada y quiere devolverla al almacén?', { titulo:'🔧 Confirmar reparación', textoAceptar:'Sí, reparada', claseAceptar:'success' }).then(function(ok) {
-if (!ok) return;
+if (!confirm('¿Confirma que "' + u.identificador + '" ha sido reparada y quiere devolverla al almacén?')) return;
 u.estado = 'almacen'; u.observaciones = ''; guardar(); renderTodo();
 notificar('<strong>' + u.identificador + '</strong> devuelta al almacén tras reparación.', 'exito', 'Reparación confirmada');
-});
 }
 function abrirModalAveria(uId) {
 const u = datos.unidades.find(function(x) { return x.id === uId; });
 if (!u || u.estado !== 'almacen') { notificar('Solo se pueden registrar incidencias en unidades disponibles en almacén.', 'aviso', 'No disponible'); return; }
-confirmarApp('¿Quiere registrar una incidencia en "' + u.identificador + '" y retirarla del almacén?', { titulo:'⚠️ Registrar incidencia', textoAceptar:'Sí, registrar', claseAceptar:'warning' }).then(function(ok) {
-if (!ok) return;
 document.getElementById('av_unidadId').value = uId;
 document.getElementById('averiaInfo').innerHTML = '<strong>' + u.identificador + '</strong><br><span style="color:var(--muted);">Describa el daño o incidencia observada:</span>';
 document.getElementById('av_descripcion').value = '';
 document.getElementById('modalAveria').classList.add('show');
 setTimeout(function() { document.getElementById('av_descripcion').focus(); }, 200);
-});
 }
 function cerrarModalAveria() { document.getElementById('modalAveria').classList.remove('show'); }
 document.getElementById('formAveria').addEventListener('submit', function(e) {
@@ -1218,19 +1205,13 @@ notificar('<strong>' + u.identificador + '</strong> dada de baja del almacén.',
 function reactivarUnidad(uId) {
 const u = datos.unidades.find(function(x) { return x.id === uId; });
 if (!u || u.estado !== 'baja') return;
-confirmarApp('¿Quiere reactivar "' + u.identificador + '" y devolverla al almacén?', {
-titulo: '🔄 Reactivar unidad',
-textoAceptar: 'Sí, reactivar',
-claseAceptar: 'success'
-}).then(function(ok) {
-if (!ok) return;
+if (!confirm('¿Quiere reactivar "' + u.identificador + '" y devolverla al almacén?')) return;
 u.estado = 'almacen';
 u.observaciones = (u.observaciones || '').replace(/BAJA:\s*[^|]*/i, '').replace(/\|\s*$/,'').trim();
 delete u.fechaBaja;
 guardar();
 renderTodo();
 notificar('<strong>' + u.identificador + '</strong> reactivada y devuelta al almacén.', 'exito', 'Unidad reactivada');
-});
 }
 function renderListaBajas() {
 const cont = document.getElementById('listaBajas');
@@ -1275,9 +1256,11 @@ if (!art || art.tipo !== 'arco_muy_nuevo') return null;
 const match = unidad.identificador.match(/#(\d+)\s*$/);
 if (!match) return null;
 const num = match[1];
-const motorArt = datos.articulos.find(function(a) { return a.tipo === 'motor_inflador'; });
+const motorArt = datos.articulos.find(function(a) { return a.tipo === 'motor_inflador' && a.activo; });
 if (!motorArt) return null;
-const motor = datos.unidades.find(function(u) { return u.articuloId === motorArt.id && u.identificador.match(new RegExp('#' + num + '\\s*$')); });
+const motor = datos.unidades.find(function(u) {
+return u.articuloId === motorArt.id && u.identificador.endsWith('#' + num);
+});
 return motor || null;
 }
 function agregarUnidad() {
@@ -1450,18 +1433,12 @@ notificar('NIF de <strong>' + nifAyuntamientoActual + '</strong> corregido a <st
 });
 document.getElementById('btnRestaurarNIF').addEventListener('click', function() {
 if (!nifAyuntamientoActual) return;
-confirmarApp('¿Restaurar el NIF calculado automáticamente para ' + nifAyuntamientoActual + '?\n\nSe eliminará la corrección manual.', {
-titulo: '🔄 Restaurar NIF',
-textoAceptar: 'Sí, restaurar',
-claseAceptar: 'warning'
-}).then(function(ok) {
-if (!ok) return;
+if (!confirm('¿Restaurar el NIF calculado automáticamente para ' + nifAyuntamientoActual + '?\n\nSe eliminará la corrección manual.')) return;
 delete NIFS_CORREGIDOS[nifAyuntamientoActual];
 guardarNIFsCorregidos();
 document.getElementById('modalCorregirNIF').classList.remove('show');
 autocompletarNIFAyuntamiento();
 notificar('NIF de <strong>' + nifAyuntamientoActual + '</strong> restaurado al cálculo automático.', 'info', 'NIF restaurado');
-});
 });
 function renderNIFsCorregidos() {
 const cont = document.getElementById('listaNIFsCorregidos');
@@ -1477,7 +1454,7 @@ keys.forEach(function(ayto) {
 html += '<tr>';
 html += '<td><strong>' + ayto + '</strong></td>';
 html += '<td><code style="font-size:1rem;">' + NIFS_CORREGIDOS[ayto] + '</code></td>';
-html += '<td style="text-align:center;"><button class="btn small danger" onclick="eliminarNIFCorregido(\'' + ayto.replace(/'/g,"\\'") + '\')">🗑️ Eliminar corrección</button></td>';
+html += '<td style="text-align:center;"><button class="btn small danger" onclick="eliminarNIFCorregido(\'' + ayto.replace(/'/g,"\\'") + '\')">🗑️ Eliminar</button></td>';
 html += '</tr>';
 });
 html += '</tbody></table>';
@@ -1485,17 +1462,11 @@ html += '<p style="font-size:0.82rem; color:var(--muted); margin-top:0.75rem;">�
 cont.innerHTML = html;
 }
 function eliminarNIFCorregido(ayto) {
-confirmarApp('¿Eliminar la corrección manual del NIF de ' + ayto + '?\n\nSe volverá al cálculo automático.', {
-titulo: '🗑️ Eliminar corrección',
-textoAceptar: 'Sí, eliminar',
-claseAceptar: 'danger'
-}).then(function(ok) {
-if (!ok) return;
+if (!confirm('¿Eliminar la corrección manual del NIF de ' + ayto + '?\n\nSe volverá al cálculo automático.')) return;
 delete NIFS_CORREGIDOS[ayto];
 guardarNIFsCorregidos();
 renderNIFsCorregidos();
 notificar('Corrección de NIF de <strong>' + ayto + '</strong> eliminada.', 'info', 'Corrección eliminada');
-});
 }
 function cambiarTipoSolicitante() {
 const t = document.getElementById('p_tipo_solicitante').value;
@@ -1685,32 +1656,6 @@ if (hayTrazo) { firmaDevolucionData = canvasFirmaDev.toDataURL('image/png'); con
 else { firmaDevolucionData = null; document.getElementById('firmaDevPreview').classList.add('campo-oculto'); }
 }
 function limpiarFirmaDev() { if (!ctxFirmaDev || !canvasFirmaDev) return; const rect = canvasFirmaDev.getBoundingClientRect(); ctxFirmaDev.clearRect(0, 0, rect.width, rect.height); firmaDevolucionData = null; document.getElementById('firmaDevPreview').classList.add('campo-oculto'); }
-function initCanvasFirmaDevMult() {
-canvasFirmaDevMult = document.getElementById('canvasFirmaDevMult');
-if (!canvasFirmaDevMult || !canvasFirmaDevMult.getContext) return;
-const rect = canvasFirmaDevMult.getBoundingClientRect(); if (rect.width === 0) return;
-canvasFirmaDevMult.width = rect.width * 2; canvasFirmaDevMult.height = rect.height * 2;
-ctxFirmaDevMult = canvasFirmaDevMult.getContext('2d'); ctxFirmaDevMult.scale(2, 2);
-ctxFirmaDevMult.strokeStyle = '#15407a'; ctxFirmaDevMult.lineWidth = 2; ctxFirmaDevMult.lineCap = 'round'; ctxFirmaDevMult.lineJoin = 'round';
-if (canvasFirmaDevMult.dataset.inicializado) return; canvasFirmaDevMult.dataset.inicializado = '1';
-canvasFirmaDevMult.addEventListener('mousedown', firmaDevMultInicio); canvasFirmaDevMult.addEventListener('mousemove', firmaDevMultMov);
-canvasFirmaDevMult.addEventListener('mouseup', firmaDevMultFin); canvasFirmaDevMult.addEventListener('mouseout', firmaDevMultFin);
-canvasFirmaDevMult.addEventListener('touchstart', function(e) { e.preventDefault(); firmaDevMultInicio(e.touches[0]); }, {passive:false});
-canvasFirmaDevMult.addEventListener('touchmove', function(e) { e.preventDefault(); firmaDevMultMov(e.touches[0]); }, {passive:false});
-canvasFirmaDevMult.addEventListener('touchend', function(e) { e.preventDefault(); firmaDevMultFin(); }, {passive:false});
-}
-function obtenerPosFirmaDevMult(e) { const rect = canvasFirmaDevMult.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; }
-function firmaDevMultInicio(e) { firmandoDevMult = true; const pos = obtenerPosFirmaDevMult(e); ctxFirmaDevMult.beginPath(); ctxFirmaDevMult.moveTo(pos.x, pos.y); }
-function firmaDevMultMov(e) { if (!firmandoDevMult) return; const pos = obtenerPosFirmaDevMult(e); ctxFirmaDevMult.lineTo(pos.x, pos.y); ctxFirmaDevMult.stroke(); }
-function firmaDevMultFin() { if (firmandoDevMult) { firmandoDevMult = false; ctxFirmaDevMult.closePath(); guardarFirmaDevMult(); } }
-function guardarFirmaDevMult() {
-if (!canvasFirmaDevMult) return;
-const pixelData = ctxFirmaDevMult.getImageData(0, 0, canvasFirmaDevMult.width, canvasFirmaDevMult.height).data;
-let hayTrazo = false; for (let i = 3; i < pixelData.length; i += 4) { if (pixelData[i] > 0) { hayTrazo = true; break; } }
-if (hayTrazo) { firmaDevolucionMultData = canvasFirmaDevMult.toDataURL('image/png'); const preview = document.getElementById('firmaDevMultPreview'); preview.src = firmaDevolucionMultData; preview.classList.remove('campo-oculto'); }
-else { firmaDevolucionMultData = null; document.getElementById('firmaDevMultPreview').classList.add('campo-oculto'); }
-}
-function limpiarFirmaDevMult() { if (!ctxFirmaDevMult || !canvasFirmaDevMult) return; const rect = canvasFirmaDevMult.getBoundingClientRect(); ctxFirmaDevMult.clearRect(0, 0, rect.width, rect.height); firmaDevolucionMultData = null; document.getElementById('firmaDevMultPreview').classList.add('campo-oculto'); }
 document.getElementById('formPrestamo').addEventListener('submit', function(e) {
 e.preventDefault();
 if (unidadesPrestamo.length === 0) { const uId = parseInt(document.getElementById('p_unidad').value); if (uId) { const u = datos.unidades.find(function(x) { return x.id === uId; }); if (u && u.estado === 'almacen') unidadesPrestamo.push(u); } }
@@ -2003,7 +1948,7 @@ html += '<td style="text-align:center;color:orange;"><strong>'+pr+'</strong></td
 html += '<td style="text-align:center;color:red;"><strong>'+av+'</strong></td>';
 html += '<td style="text-align:center;color:#6b7280;"><strong>'+bj+'</strong></td>';
 html += '<td style="text-align:center;"><strong>'+un.length+'</strong></td>';
-html += '<td style="text-align:center;"><button class="btn small warning" onclick="abrirModalEditar('+a.id+')">✏️</button> <button class="btn small danger" onclick="darDeBaja('+a.id+')">🗑️</button></td></tr>';
+html += '<td style="text-align:center;white-space:nowrap;"><button class="btn small warning" onclick="abrirModalEditar('+a.id+')">✏️</button> <button class="btn small danger" onclick="darDeBaja('+a.id+')">🗑️</button></td></tr>';
 });
 html += '</tbody></table>';
 lista.innerHTML = html;
@@ -2048,6 +1993,59 @@ guardar(); renderTodo();
 e.target.reset();
 document.getElementById('mn_info').innerHTML = '';
 notificar('<strong>' + cantidad + '</strong> unidad(es) de "' + a.nombre + '" añadidas correctamente.', 'exito', 'Material registrado');
+});
+function abrirModalEditar(id) {
+const a = datos.articulos.find(function(x) { return x.id === id; });
+if (!a) { alert('Error: artículo no encontrado'); return; }
+const un = datos.unidades.filter(function(u) { return u.articuloId === id; });
+const pr = un.filter(function(u) { return u.estado === 'prestado'; }).length;
+document.getElementById('e_id').value = id;
+document.getElementById('e_nombre').value = a.nombre;
+document.getElementById('e_tipo').value = a.tipo || '';
+document.getElementById('e_cantidad').value = un.length;
+document.getElementById('e_cantidad').min = pr;
+document.getElementById('e_descripcion').value = a.descripcion || '';
+document.getElementById('e_cantidad_ayuda').textContent = 'Tiene ' + un.length + ' unidad(es).' + (pr > 0 ? ' ⚠️ No puede bajar de ' + pr + '.' : '');
+document.getElementById('editInfo').innerHTML = 'Editando: <strong>' + getIconoTexto(a.tipo) + ' ' + a.nombre + '</strong>';
+document.getElementById('modalEditar').classList.add('show');
+}
+function cerrarModalEditar() { document.getElementById('modalEditar').classList.remove('show'); }
+function darDeBaja(id) {
+const a = datos.articulos.find(function(x) { return x.id === id; });
+if (!a) { alert('Error: artículo no encontrado'); return; }
+const un = datos.unidades.filter(function(u) { return u.articuloId === id; });
+const pr = un.filter(function(u) { return u.estado === 'prestado'; }).length;
+if (pr > 0) {
+notificar('No se puede eliminar: tiene ' + pr + ' unidad(es) prestada(s). Devuélvelas primero.', 'error', 'Operación no permitida');
+return;
+}
+if (!confirm('⚠️ ¿Seguro que quieres eliminar "' + a.nombre + '" y sus ' + un.length + ' unidad(es)?\n\nEsta acción NO se puede deshacer.')) {
+return;
+}
+if (!confirm('🔴 CONFIRMACIÓN FINAL: ¿Eliminar PERMANENTEMENTE "' + a.nombre + '"?')) {
+return;
+}
+datos.articulos = datos.articulos.filter(function(x) { return x.id !== id; });
+datos.unidades = datos.unidades.filter(function(u) { return u.articuloId !== id; });
+guardar();
+renderTodo();
+notificar('Artículo "' + a.nombre + '" eliminado del inventario.', 'exito', 'Artículo eliminado');
+}
+document.getElementById('formEditar').addEventListener('submit', function(e) {
+e.preventDefault();
+const id = parseInt(document.getElementById('e_id').value);
+const a = datos.articulos.find(function(x) { return x.id === id; }); if (!a) return;
+const nn = document.getElementById('e_nombre').value.trim(), tn = document.getElementById('e_tipo').value.trim(), cn = parseInt(document.getElementById('e_cantidad').value), dn = document.getElementById('e_descripcion').value.trim();
+if (!nn || !cn || cn < 1) { notificar('Introduzca un nombre y una cantidad válida.', 'aviso', 'Datos incorrectos'); return; }
+const un = datos.unidades.filter(function(u) { return u.articuloId === id; });
+const pr = un.filter(function(u) { return u.estado === 'prestado'; }).length;
+if (cn < pr) { notificar('No se puede reducir la cantidad: hay ' + pr + ' unidad(es) prestada(s).', 'error', 'Cantidad no válida'); return; }
+a.nombre = nn; a.tipo = tn; a.cantidad = cn; a.descripcion = dn;
+const ca = un.length;
+if (cn > ca) { for (let i = 0; i < cn - ca; i++) { const idU = datos.nextId.unidad++; datos.unidades.push({ id: idU, articuloId: id, identificador: nn + ' #' + (ca + i + 1), estado: 'almacen', observaciones: '' }); } notificar('Añadidas <strong>' + (cn-ca) + '</strong> unidad(es) al inventario.', 'exito', 'Unidades incorporadas'); }
+else if (cn < ca) { const ord = un.slice().sort(function(x,y) { const o = {almacen:0,averiado:1,prestado:2}; return (o[x.estado]||0)-(o[y.estado]||0); }); const bor = ord.slice(0, ca-cn).map(function(u) { return u.id; }); datos.unidades = datos.unidades.filter(function(u) { return bor.indexOf(u.id) === -1; }); notificar('Eliminadas <strong>' + (ca-cn) + '</strong> unidad(es) del inventario.', 'aviso', 'Unidades retiradas'); }
+datos.unidades.filter(function(u) { return u.articuloId === id; }).forEach(function(u, i) { u.identificador = nn + ' #' + (i+1); });
+guardar(); cerrarModalEditar(); renderTodo(); notificar('Artículo actualizado correctamente.', 'exito', 'Cambios guardados');
 });
 async function guardarCesion() {
 if (cesionPrestamoIds.length === 0) return;
@@ -2312,42 +2310,30 @@ try {
 const imp = JSON.parse(e.target.result);
 if (!imp.articulos || !imp.unidades || !imp.prestamos) { notificar('El archivo no tiene el formato correcto.', 'error', 'Archivo no válido'); return; }
 const msg = 'Se reemplazarán TODOS los datos actuales por los del archivo:\n• ' + (imp.articulos||[]).length + ' artículo(s)\n• ' + (imp.unidades||[]).length + ' unidad(es)\n• ' + (imp.prestamos||[]).length + ' préstamo(s)\nEsta acción no se puede deshacer.';
-confirmarApp(msg, { titulo:'📤 Importar datos', textoAceptar:'Sí, importar', claseAceptar:'warning' }).then(function(ok) {
-if (!ok) return;
+if (!confirm(msg)) { r = null; return; }
 datos = imp; guardar(); renderTodo(); notificar('Datos importados correctamente.', 'exito', 'Importación completada');
-});
 } catch(err) { notificar('Error al procesar el archivo: ' + err.message, 'error', 'Error de importación'); }
 };
 r.readAsText(f); ev.target.value = '';
 }
 function borrarPrestamos() {
-const msg1 = 'Se eliminarán TODOS los préstamos del histórico.\n✅ Los materiales del inventario se mantienen.\n📍 El material prestado volverá al almacén.\n⚠️ Esta acción no se puede deshacer.';
-confirmarApp(msg1, { titulo:'🗑️ Borrar histórico', textoAceptar:'Sí, borrar histórico', claseAceptar:'warning' }).then(function(ok1) {
-if (!ok1) return;
-confirmarApp('⛔ CONFIRMACIÓN FINAL: ¿Eliminar todos los préstamos del histórico?', { titulo:'Confirmación final', textoAceptar:'Eliminar definitivamente', claseAceptar:'danger' }).then(function(ok2) {
-if (!ok2) return;
+if (!confirm('Se eliminarán TODOS los préstamos del histórico.\n\n✅ Los materiales del inventario se mantienen.\n📍 El material prestado volverá al almacén.\n⚠️ Esta acción NO se puede deshacer.\n\n¿Continuar?')) return;
+if (!confirm('⛔ CONFIRMACIÓN FINAL: ¿Eliminar todos los préstamos del histórico?')) return;
 const unidadesGuardadas = datos.unidades.slice();
 datos.prestamos = []; datos.nextId.prestamo = 1;
-unidadesGuardadas.forEach(function(u) { u.estado = 'almacen'; u.observaciones = ''; });
+unidadesGuardadas.forEach(function(u) { if (u.estado === 'prestado') { u.estado = 'almacen'; u.observaciones = ''; } });
 guardar(); renderTodo();
 notificar('Histórico de préstamos borrado.', 'exito', 'Histórico limpiado');
-});
-});
 }
 function borrarTodo() {
-const msg1 = 'Va a borrar ABSOLUTAMENTE TODO:\n• Todos los préstamos del histórico\n• Todo el inventario personalizado\n• Se restaurará el inventario inicial\n⚠️ Esta acción NO se puede deshacer.';
-confirmarApp(msg1, { titulo:'💣 Borrar TODO', textoAceptar:'Sí, borrar todo', claseAceptar:'danger' }).then(function(ok1) {
-if (!ok1) return;
-confirmarApp('⛔ ÚLTIMA CONFIRMACIÓN: ¿Reiniciar la aplicación de fábrica?', { titulo:'Confirmación final', textoAceptar:'Reiniciar aplicación', claseAceptar:'danger' }).then(function(ok2) {
-if (!ok2) return;
+if (!confirm('Va a borrar ABSOLUTAMENTE TODO:\n\n• Todos los préstamos del histórico\n• Todo el inventario personalizado\n• Se restaurará el inventario inicial\n\n⚠️ Esta acción NO se puede deshacer.')) return;
+if (!confirm('⛔ ÚLTIMA CONFIRMACIÓN: ¿Reiniciar la aplicación de fábrica?')) return;
 localStorage.removeItem(STORAGE_KEY);
 localStorage.removeItem(NIFS_CORREGIDOS_KEY);
 datos = { articulos: [], unidades: [], prestamos: [], nextId: { articulo: 1, unidad: 1, prestamo: 1 } };
 NIFS_CORREGIDOS = {};
 inicializarInventario(); guardar(); renderTodo();
 notificar('Aplicación reiniciada.', 'aviso', 'Sistema reiniciado');
-});
-});
 }
 function formatFecha(iso) { if (!iso) return '-'; const d = new Date(iso); return d.toLocaleString('es-ES', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
 function formatFechaCorta(iso) { if (!iso) return '-'; const d = new Date(iso); return d.toLocaleDateString('es-ES', { day:'2-digit', month:'2-digit', year:'numeric' }); }
@@ -2548,18 +2534,18 @@ tabla.innerHTML = html;
 function imprimirCalendario() {
 const tabla = document.getElementById('tablaCalendario');
 const mesLabel = document.getElementById('calendarioMes').textContent;
-if (!tabla) { notificar('No hay calendario para imprimir.', 'aviso', 'Calendario vacío'); return; }
+if (!tabla || !tabla.innerHTML) { notificar('No hay calendario para imprimir.', 'aviso', 'Calendario vacío'); return; }
 let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Calendario - ' + mesLabel + '</title>';
 html += '<style>body { font-family: Arial, sans-serif; padding: 10mm; margin: 0; } @page { size: A4 landscape; margin: 10mm; }';
 html += 'h1 { text-align: center; font-size: 16pt; margin-bottom: 5px; color: #15407a; }';
 html += 'h2 { text-align: center; font-size: 12pt; margin-bottom: 15px; font-weight: normal; color: #6b7280; }';
-html += '.leyenda { display: flex; gap: 15px; justify-content: center; margin-bottom: 15px; font-size: 10pt; }';
+html += '.leyenda { display: flex; gap: 15px; justify-content: center; margin-bottom: 15px; font-size: 10pt; flex-wrap: wrap; }';
 html += '.leyenda span { display: flex; align-items: center; gap: 5px; }';
 html += '.leyenda .box { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #ccc; }';
-html += 'table { width: 100%; border-collapse: collapse; font-size: 8pt; }';
-html += 'th, td { border: 1px solid #ccc; padding: 2px 3px; text-align: center; }';
-html += 'th { background: #f9fafb; font-weight: 600; font-size: 7pt; }';
-html += 'th.fin-semana { background: #e5e7eb; }';
+html += 'table { width: 100%; border-collapse: collapse; font-size: 7pt; }';
+html += 'th, td { border: 1px solid #999; padding: 2px 3px; text-align: center; }';
+html += 'th { background: #f0f0f0; font-weight: 600; font-size: 6.5pt; }';
+html += 'th.fin-semana { background: #e0e0e0; }';
 html += 'td.fin-semana { background: #f3f4f6; }';
 html += 'td.dia-almacen { background: #d4edda; }';
 html += 'td.dia-prestado { background: #fff3cd; }';
@@ -2567,10 +2553,10 @@ html += 'td.dia-averiado { background: #f8d7da; }';
 html += 'td.dia-cedido { background: #ede9fe; }';
 html += 'td.dia-baja { background: #e5e7eb; }';
 html += 'td.dia-vacio { background: #fff; }';
-html += '.fila-articulo { font-weight: 600; text-align: left; min-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }';
+html += '.fila-articulo { font-weight: 600; text-align: left; min-width: 130px; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }';
 html += '.fila-articulo.motor { background: #fef3c7; }';
-html += '.fila-articulo.baja { background: #f3f4f6; opacity: 0.6; }';
-html += '@media print { .no-print { display: none; } }';
+html += '.fila-articulo.baja { background: #f3f4f6; opacity: 0.7; }';
+html += '@media print { .no-print { display: none !important; } body { padding: 5mm; } }';
 html += '</style></head><body>';
 html += '<h1>🏛️ Calendario de Préstamos - Diputación de León</h1>';
 html += '<h2>' + mesLabel + '</h2>';
@@ -2586,12 +2572,11 @@ html += tabla.outerHTML;
 html += '<div class="no-print" style="text-align:center; margin-top:20px;"><button onclick="window.print()" style="padding:10px 20px; font-size:12pt; background:#1e5aa8; color:white; border:none; border-radius:6px; cursor:pointer;">🖨️ Imprimir</button> <button onclick="window.close()" style="padding:10px 20px; font-size:12pt; background:#6b7280; color:white; border:none; border-radius:6px; cursor:pointer; margin-left:10px;">Cerrar</button></div>';
 html += '</body></html>';
 const ventana = window.open('', '_blank', 'width=1200,height=800');
-if (!ventana) { notificar('Permita las ventanas emergentes en su navegador.', 'error', 'Ventana bloqueada'); return; }
+if (!ventana) { notificar('Permita las ventanas emergentes en su navegador para imprimir.', 'error', 'Ventana bloqueada'); return; }
 ventana.document.write(html);
 ventana.document.close();
-setTimeout(function() { ventana.print(); }, 500);
+setTimeout(function() { ventana.print(); }, 600);
 }
-function cerrarCalendarioPrint() { document.getElementById('calendarioPrint').classList.remove('active'); document.getElementById('dashboard').classList.add('active'); document.querySelector('nav button').classList.add('active'); }
 function abrirModalCamaraQR(selectElement) {
 if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') { notificar('El escaneo QR requiere conexión segura (HTTPS).', 'error', 'Conexión no segura'); return; }
 if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { notificar('Su navegador no permite el acceso a la cámara.', 'error', 'Cámara no disponible'); return; }
@@ -2633,7 +2618,7 @@ cerrarModalQR();
 function cerrarModalQR() { detenerLectorRapido(); const modal = document.getElementById('modalQRRapido'); if (modal) modal.remove(); }
 document.addEventListener('keydown', function(e) {
 if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-if (e.key === 'Escape') { document.querySelectorAll('.modal-bg.show').forEach(function(m) { m.classList.remove('show'); }); detenerLectorQR(); cerrarModalQR(); cerrarModalCesion(); document.getElementById('modalCorregirNIF').classList.remove('show'); }
+if (e.key === 'Escape') { document.querySelectorAll('.modal-bg.show').forEach(function(m) { m.classList.remove('show'); }); detenerLectorQR(); cerrarModalQR(); cerrarModalCesion(); }
 if (e.key === 'n' || e.key === 'N') showTab('prestamo', document.querySelectorAll('nav button')[1]);
 if (e.key === 'd' || e.key === 'D') showTab('devoluciones', document.querySelectorAll('nav button')[2]);
 if (e.key === 'c' || e.key === 'C') showTab('calendario', document.querySelectorAll('nav button')[4]);
